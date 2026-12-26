@@ -35,18 +35,17 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Getting started</h1>
-      <p class="lede">There are no prebuilt downloads yet, so you build the compiler from source. It takes a few seconds and needs almost nothing installed.</p>
+      <p class="lede">Build the compiler, run a single file and create a project. If you already have the compiler, skip the build steps.</p>
     </div>
 
     <div class="prose">
       <h2 id="requirements"><a class="anchor" href="#requirements">What you need</a></h2>
       <ul>
-        <li>A 64-bit Linux machine (x86_64) with <code>git</code>, <code>make</code> and GNU binutils (<code>as</code> and <code>ld</code>), <strong>or</strong></li>
-        <li>A macOS machine (Apple Silicon or Intel x86_64) with Xcode Command Line Tools (<code>clang</code> assembles the pure-ASM compiler directly), <strong>or</strong></li>
-        <li>A Windows x64 machine (MSYS2/MinGW <code>as</code> + <code>gcc -nostdlib -lkernel32</code> builds native <code>build/luma.exe</code> from pure ASM with zero C/libc), <strong>or</strong></li>
-        <li>Any of the 10 pre-built native self-hosted host compiler binaries produced by <code>make dist-compilers</code> in <code>build/dist/</code> (64-bit &amp; 32-bit Linux, macOS, and Windows).</li>
+        <li><strong>Linux x86_64</strong> requires Git, Make and GNU binutils (<code>as</code> and <code>ld</code>).</li>
+        <li><strong>macOS</strong> requires the Xcode Command Line Tools. On Apple Silicon the full compiler runs under Rosetta and generates ARM64 programs by default.</li>
+        <li><strong>Windows x64</strong> requires Git, Make, GNU binutils and GCC in the MSYS2 UCRT64 shell.</li>
       </ul>
-      <p>From any host, Luma cross-compiles directly for Linux x86_64, ARM64, ARM32, x86 (i386), RISC-V 64/32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64 PE32+ and 32-bit Windows x86 PE32, ARM Cortex-M UF2 (<code>pico</code>), UEFI PE32+, relocatable C FFI / <code>linux-kernel</code> <code>.o</code> objects, native <code>.so</code> shared libraries, and 512-byte BIOS boot sectors. On Linux, install tools if needed:</p>
+      <p>On Linux, choose the command for your distribution.</p>
 <pre><code class="lang-sh"># Debian, Ubuntu
 sudo apt install git make binutils
 
@@ -61,7 +60,7 @@ sudo pacman -S git make binutils</code></pre>
 <pre><code class="lang-sh">git clone https://github.com/PopsukKlinmonta/luma.git
 cd luma
 make</code></pre>
-      <p>This produces <code>build/luma</code>, a single static executable. Check that it works:</p>
+      <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
 <pre class="out"><code class="lang-out">$ ./build/luma --version
 luma 0.8.0 (d806507 2026-12-25)</code></pre>
       <p>Run <code>luma -vV</code> for full build details including host architecture and detected CPU count.</p>

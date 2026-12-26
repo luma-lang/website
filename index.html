@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luma programming language</title>
-  <meta name="description" content="Luma is a low-level programming language designed to be clear to both humans and AI models: familiar syntax, nothing implicit, and errors that say how to fix them.">
+  <meta name="description" content="Luma is a systems programming language with TypeScript-style syntax. Build native programs for Linux, macOS and Windows, or write firmware and boot sectors.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,13 +34,13 @@
   <main id="main">
     <div class="wrap hero">
       <div class="hero-text">
-        <h1>Empowering humans and machines to build small, fast, and clear software.</h1>
-        <p class="lede">Luma is a low-level programming language with syntax you already know from TypeScript. Overflow and out-of-bounds bugs stop the program and tell you the line. The compiler itself is written in x86_64 assembly.</p>
+        <h1>Systems programming with TypeScript-style syntax</h1>
+        <p class="lede">Luma compiles to native code for Linux, macOS and Windows. Start with a single file, call a C library or build a boot sector that fits in 512 bytes.</p>
         <div class="actions">
           <a class="button" href="/learn/get-started/">Get started</a>
           <a class="button quiet" href="/learn/tour/">Take the tour</a>
         </div>
-        <p class="hero-status">Version 0.8.0 — 12 zero-dependency native compilers (Linux x86_64/ARM64/ARM32/x86/RISC-V 64 &amp; 32, macOS ARM64/x86_64, Windows x64/x86/ARM64/ARM32) + UEFI x86_64/ARM64 &amp; ARM Cortex-M UF2. <a href="/roadmap/">See what works today</a> or grab the <a href="https://github.com/blueskychan-dev/luma-vscode">VS Code extension</a>.</p>
+        <p class="hero-status">Luma is in development. <a href="/roadmap/">Check platform support</a> or <a href="https://github.com/blueskychan-dev/luma-vscode">install the VS Code extension</a>.</p>
       </div>
 
       <div>
@@ -80,8 +80,8 @@ function main() {
       <div class="wrap">
         <div class="feature-head">
           <div>
-            <h2 id="clear">Clear code for humans and AI</h2>
-            <p class="section-intro">More and more code is written and read by humans and AI models together. Luma is designed for both: nothing important is left implicit, and every error says what went wrong, where, and what to do about it. The same rules that let a human read a program at a glance also leave a model less room to guess.</p>
+            <h2 id="clear">Reading Luma code</h2>
+            <p class="section-intro">In the sorting example, <code>key</code> stays fixed while <code>j</code> moves left. The declarations tell you which one can change.</p>
           </div>
           <svg class="illo" viewBox="0 0 480 296" role="img" aria-labelledby="illo-title">
             <title id="illo-title">A human and a robot pointing at the same piece of code, which has passed its checks</title>
@@ -129,28 +129,28 @@ function main() {
 
         <div class="principles">
           <div>
-            <h3>Nothing important is implicit</h3>
-            <p>Values never wrap around or lose bits silently. Use <code>const</code> vs <code>let</code>, <code>readonly T[]</code> vs <code>T[]</code>, <code>+%</code> or <code>as</code> when you mean it, and raw memory access sits inside <code>unsafe</code>. What you read is what runs.</p>
+            <h3>Bindings and slices</h3>
+            <p>Use <code>const</code> for a fixed binding and <code>let</code> for one you can change. A function that takes <code>readonly T[]</code> can read the elements. A function that takes <code>T[]</code> can also update them.</p>
           </div>
           <div>
-            <h3>Syntax you've already seen</h3>
-            <p>Luma looks like TypeScript, one of the most widely used syntaxes and familiar to humans and AI models alike. Braces and semicolons are always required, so code never depends on layout. The language is small enough to learn in an afternoon.</p>
+            <h3>Loop bounds</h3>
+            <p>The range <code>1..xs.len()</code> starts at 1 and stops before the length of the slice. Use <code>..=</code> to include the upper bound.</p>
           </div>
           <div>
-            <h3>Errors that say what to do</h3>
-            <p>Every compile error has the same parts: a code, the file, line and column, the cause, where the name was declared and a suggested fix. A human can skim it and a tool can parse it. Runtime errors are one line with a location.</p>
+            <h3>Compiler errors</h3>
+            <p>When a call has the wrong number of arguments, the compiler points to the call and the function declaration. You can check both without searching the project.</p>
           </div>
           <div>
-            <h3>Documented for both</h3>
-            <p>Next to the <a href="/learn/">guides for humans</a>, there's a compact reference for AI assistants at <a href="/llms.txt"><code>/llms.txt</code></a>, plus a formal grammar. Both list what Luma can't do yet, so nobody has to guess.</p>
+            <h3>Language reference</h3>
+            <p>Look up an operator in the <a href="/learn/reference/">reference</a> or follow the <a href="/learn/tour/">language tour</a>. The <a href="/llms.txt">guide for coding assistants</a> links to the grammar and command reference.</p>
           </div>
         </div>
 
         <article class="trait loop">
           <div class="trait-text">
-            <h3>Write, check, fix</h3>
-            <p>The same loop works whether a human or an AI agent is at the keyboard. <code>luma check</code> runs every type and safety check without building anything.</p>
-            <p>The error names the problem, points at the call and at the definition it has to match, and says what to change. One edit later, the check passes.</p>
+            <h3>Check a file before you run it</h3>
+            <p>Run <code>luma check area.lm</code> to check the file without creating an executable.</p>
+            <p>Here, <code>area</code> takes a width and a height. The call supplies only the width. Change it to <code>area(3, 4)</code> and run the file to print <code>12</code>.</p>
           </div>
           <div>
             <figure class="code">
@@ -188,15 +188,15 @@ $ luma area.lm
 
     <section class="section" aria-labelledby="what">
       <div class="wrap">
-        <h2 id="what">What Luma is like</h2>
-        <p class="section-intro">The language is young and a lot is still missing, but these ideas are in place today and are here to stay.</p>
+        <h2 id="what">How Luma runs your code</h2>
+        <p class="section-intro">The compiler catches some mistakes while you build. Others, like an array index that depends on user input, need a check at runtime.</p>
 
         <div class="traits">
           <article class="trait">
             <div class="trait-text">
-              <h3>Mistakes stop the program, and say where</h3>
-              <p>Every integer operation and every array index is checked. Overflow, division by zero and out-of-bounds access end the program with one line of explanation and exit code 101, instead of quietly carrying on with a wrong value.</p>
-              <p>When you actually want numbers to wrap around or clamp, you say so: <code>+%</code> wraps, <code>+|</code> saturates.</p>
+              <h3>Integer overflow</h3>
+              <p>A <code>u8</code> can hold values from 0 to 255. Adding 100 to 200 exceeds that range. By default the program reports the source location and exits with status 101.</p>
+              <p>Use <code>+%</code> to wrap the result to 44, or <code>+|</code> to cap it at 255.</p>
             </div>
             <div>
               <figure class="code">
@@ -218,8 +218,8 @@ error: integer overflow at overflow.lm:4:15</code></pre>
 
           <article class="trait">
             <div class="trait-text">
-              <h3><code>const</code> is immutable, <code>let</code> is mutable</h3>
-              <p>Just like TypeScript, <code>const</code> bindings and <code>readonly T[]</code> slices cannot be modified. If you change one by accident, the compiler points at the line, shows where the name was declared, and tells you what to do about it.</p>
+              <h3>Reassigning a constant</h3>
+              <p>The compiler rejects the second assignment to <code>total</code>. If the value should change, declare it with <code>let</code>.</p>
             </div>
             <div>
               <figure class="code">
@@ -245,9 +245,9 @@ error[E0201]: cannot assign to immutable binding
 
           <article class="trait">
             <div class="trait-text">
-              <h3>Unsafe code is fenced off</h3>
-              <p>Luma is meant for kernels and hardware, so raw memory access is allowed, but only inside an <code>unsafe</code> block. An address stored with <code>unsafe const</code> or <code>unsafe let</code> can't be touched from safe code at all.</p>
-              <p>The risky parts of a program are always marked, which makes them easy to find and review.</p>
+              <h3>Raw memory access</h3>
+              <p>Use an <code>unsafe</code> block to read or write a hardware address. Code outside the block cannot use a binding declared with <code>unsafe const</code> or <code>unsafe let</code> directly.</p>
+              <p>Check the address and access width against the device documentation before running the code.</p>
             </div>
             <div>
               <figure class="code">
@@ -264,8 +264,8 @@ unsafe {
 
           <article class="trait">
             <div class="trait-text">
-              <h3>Uses your cores without being asked</h3>
-              <p>When the compiler can prove that a loop only adds into one total, or that a recursive function splits into two independent halves, it spreads the work across CPU cores. The result is the same either way.</p>
+              <h3>Parallel execution on Linux x86_64</h3>
+              <p>The compiler can split some loops and recursive calls across CPU cores. For example, it can divide a sum into independent ranges and combine the partial results.</p>
               <p>To keep everything on one thread, put <code>@singleCore</code> at the top of the file or pass <code>--single-core</code>.</p>
             </div>
             <div>
@@ -291,9 +291,9 @@ println(sumSquares(1_000_000));</code></pre>
 
           <article class="trait">
             <div class="trait-text">
-              <h3>Tiny binaries, from HTTP servers to boot sectors</h3>
-              <p>Luma writes the machine code and executable file itself, and only includes the runtime pieces your program uses. There is no libc and no garbage collector: hello world builds to 422 bytes, and a multi-core zero-libc HTTP/1.1 server builds to 1.5&nbsp;KB with 308&nbsp;KB peak RAM (97,000&nbsp;req/s).</p>
-              <p>The same compiler targets Linux x86_64/ARM64/RISC-V 64/RISC-V 32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64 PE32+ (with WinSock2), ARM Cortex-M Thumb-2 UF2 firmware, native <code>.so</code> shared libraries, UEFI PE32+, C FFI / <code>linux-kernel</code> <code>.o</code> objects, and 512-byte BIOS boot sectors. <a href="/learn/bare-metal/">Read the bare-metal guide.</a></p>
+              <h3>Executables and firmware</h3>
+              <p>Luma writes machine code directly into the output file and includes the runtime routines the program uses.</p>
+              <p>The same compiler can build a Linux executable, a Windows application or a macOS binary. The <a href="/learn/bare-metal/">bare-metal guide</a> covers BIOS boot sectors, UEFI and Cortex-M firmware.</p>
             </div>
             <div>
               <figure class="code">
@@ -311,8 +311,8 @@ Compiled -&gt; boot.bin (512 bytes, single-core mode)</code></pre>
           <article class="trait">
             <div class="trait-text">
               <h3>A compiler written in assembly</h3>
-              <p>The whole compiler is about 56,000 lines of x86_64 assembly, built with GNU <code>as</code> and <code>ld</code> on Linux or Apple <code>clang</code> (as assembler/linker) on macOS. No C, no LLVM, no libc. It reads your source, checks it, optimizes it and writes the binary in a single process, typically in under a millisecond.</p>
-              <p>That keeps the toolchain small: the Linux compiler is one static file of about 1&nbsp;MB, and the 12 self-hosted native host compilers are 248–716&nbsp;KB each (zero C, zero libc, zero Docker).</p>
+              <p>The optimizing compiler is written in x86_64 assembly. On Linux, GNU <code>as</code> and <code>ld</code> build it into a single static executable.</p>
+              <p>A second compiler, written in Luma, supports a smaller set of language features. Run <code>make dist-compilers</code> to build it for 12 platforms.</p>
             </div>
             <div>
               <figure class="code">
@@ -332,7 +332,7 @@ luma 0.8.0 (d806507 2026-12-25)</code></pre>
     <section class="section" aria-labelledby="perf">
       <div class="wrap">
         <h2 id="perf">Performance</h2>
-        <p class="section-intro">An integer math benchmark (prime counting, recursive Fibonacci, Collatz, GCD sums and modular exponentiation), with every program printing identical results, alongside sorting and HTTP/1.1 checks.</p>
+        <p class="section-intro">This benchmark counts primes and computes Fibonacci numbers, Collatz sequences, greatest common divisors and modular powers. Each program prints the same results.</p>
         <div class="perf">
           <div class="table-scroll">
             <table>
@@ -340,14 +340,14 @@ luma 0.8.0 (d806507 2026-12-25)</code></pre>
                 <tr><th scope="col">Build</th><th scope="col" class="num">Median</th><th scope="col" class="num">Size</th><th scope="col">Notes</th></tr>
               </thead>
               <tbody>
-                <tr class="luma"><td>Luma MC (<code>--no-overflow-checks</code>)</td><td class="num">6.87 ms</td><td class="num">4.6 KB</td><td>auto multi-core, overflow checks off</td></tr>
-                <tr class="luma"><td>Luma MC (default)</td><td class="num">7.13 ms</td><td class="num">5.1 KB</td><td>auto multi-core, overflow checks on</td></tr>
+                <tr class="luma"><td>Luma, multi-core (<code>--no-overflow-checks</code>)</td><td class="num">6.87 ms</td><td class="num">4.6 KB</td><td>auto multi-core, overflow checks off</td></tr>
+                <tr class="luma"><td>Luma, multi-core (default)</td><td class="num">7.13 ms</td><td class="num">5.1 KB</td><td>auto multi-core, overflow checks on</td></tr>
                 <tr><td>Go (manual goroutines)</td><td class="num">14.61 ms</td><td class="num">2.39 MB</td><td>multi-core, wraps on overflow</td></tr>
                 <tr><td>C, <code>gcc -O3 -pthread</code></td><td class="num">23.72 ms</td><td class="num">16.2 KB</td><td>manual multi-core, no checks</td></tr>
                 <tr><td>Rust, <code>-O3</code> threads</td><td class="num">27.59 ms</td><td class="num">609 KB</td><td>manual multi-core, no checks</td></tr>
-                <tr class="luma"><td>Luma 1C (<code>--no-overflow-checks</code>)</td><td class="num">46.35 ms</td><td class="num">2.4 KB</td><td>one thread, overflow checks off</td></tr>
+                <tr class="luma"><td>Luma, single-core (<code>--no-overflow-checks</code>)</td><td class="num">46.35 ms</td><td class="num">2.4 KB</td><td>one thread, overflow checks off</td></tr>
                 <tr><td>C, <code>gcc -O3</code></td><td class="num">47.77 ms</td><td class="num">16.0 KB</td><td>one thread, no overflow checks</td></tr>
-                <tr class="luma"><td>Luma 1C (default)</td><td class="num">48.35 ms</td><td class="num">2.7 KB</td><td>one thread, overflow checks on</td></tr>
+                <tr class="luma"><td>Luma, single-core (checks on)</td><td class="num">48.35 ms</td><td class="num">2.7 KB</td><td>one thread, overflow checks on</td></tr>
                 <tr><td>Rust, <code>-O3</code></td><td class="num">52.69 ms</td><td class="num">519 KB</td><td>one thread, no overflow checks</td></tr>
                 <tr><td>Go (single-core)</td><td class="num">76.23 ms</td><td class="num">2.37 MB</td><td>one thread, wraps on overflow</td></tr>
                 <tr><td>Python 3</td><td class="num">2638 ms</td><td class="num">2.0 KB</td><td>one thread, arbitrary precision</td></tr>
@@ -356,8 +356,8 @@ luma 0.8.0 (d806507 2026-12-25)</code></pre>
           </div>
           <div class="perf-notes">
             <p>Measured on an AMD Ryzen 9 5950X (16 cores, 32 threads) against GCC 16.2, Rust 1.99.1, Go 1.27.4 and Python 3.14.10.</p>
-            <p>In default multi-core mode, Luma finishes in <strong>7.13&nbsp;ms</strong> (6.87&nbsp;ms with <code>--no-overflow-checks</code>) &mdash; 2&times; faster than Go goroutines and 3.3&ndash;3.9&times; faster than C pthreads and Rust threads with zero threading code. On one core, Luma beats <code>gcc -O3</code> (46.35&nbsp;ms vs 47.77&nbsp;ms) and stays at 48.35&nbsp;ms with overflow checks ON.</p>
-            <p>Luma also leads in sorting (<strong>10.87&nbsp;ms</strong> vs Rust 17.02&nbsp;ms / C 17.57&nbsp;ms), single-core systems algorithms (<strong>19.54&nbsp;ms</strong> with bounds &amp; overflow ON vs Rust 21.30&nbsp;ms / C 26.82&nbsp;ms / Go 34.74&nbsp;ms), and HTTP/1.1 loopback (<strong>97,002&nbsp;req/s</strong> vs Go goroutines 78,364&nbsp;req/s). <a href="/benchmarks/">See full benchmarks (sorting, algorithms, safety matrix &amp; HTTP/1.1).</a></p>
+            <p>With overflow checks enabled, Luma took 48.35&nbsp;ms on one core and 7.13&nbsp;ms using multiple cores. The threaded versions differ in how they divide work and start workers.</p>
+            <p><a href="/benchmarks/">See the test conditions and results for sorting, HTTP and runtime checks.</a></p>
           </div>
         </div>
       </div>
@@ -366,7 +366,7 @@ luma 0.8.0 (d806507 2026-12-25)</code></pre>
     <section class="section" aria-labelledby="try">
       <div class="wrap">
         <h2 id="try">Try it</h2>
-        <p class="section-intro">You need a 64-bit Linux machine (with <code>git</code>, <code>make</code>, GNU binutils) or macOS (with Xcode Command Line Tools). Nothing else.</p>
+        <p class="section-intro">See the <a href="/learn/get-started/#requirements">build requirements</a> for Linux, macOS and Windows.</p>
         <ol class="steps">
           <li>
             <p>Get the source and build the compiler.</p>
@@ -375,7 +375,7 @@ cd luma
 make</code></pre>
           </li>
           <li>
-            <p>Run an example straight from source. Luma compiles it in memory and runs it.</p>
+            <p>Run the example. It prints a greeting and the answer to <code>20 + 22</code>.</p>
 <pre><code class="lang-sh">./build/luma examples/scripts/hello.lm</code></pre>
           </li>
           <li>

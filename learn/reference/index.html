@@ -68,7 +68,7 @@ luma build [--release] [--no-overflow-checks] [--lib] [--target T] [--obj|-c] [-
 luma run [--release] [--no-overflow-checks] [--single-core] [FILE]
 luma check [FILE]              # type and safety checks only
 luma test [--single-core] [FILE]   # discover &amp; run @test / test_* functions
-luma fmt [--check|--stdout|--stdin] [FILE...]  # pure-ASM comment-preserving formatter
+luma fmt [--check|--stdout|--stdin] [FILE...]  # formatter that preserves comments
 luma --version | -V | -vV      # version (add -v / --verbose for host and CPUs)
 luma version                   # Go-style version line
 luma help [COMMAND]            # short help, or help for one command</code></pre>
@@ -132,14 +132,14 @@ paths = ["./libs"]</code></pre>
               <tr><td><code>f32</code> <code>f64</code></td><td>IEEE-754 floating-point (x86_64 SSE2, ARM64 FP, and RV64FD). Literals default to <code>f64</code> and adapt to <code>f32</code>.</td></tr>
               <tr><td><code>bool</code></td><td><code>true</code> or <code>false</code>.</td></tr>
               <tr><td><code>str</code></td><td>Immutable UTF-8 string with <code>.len()</code>, <code>==</code>, <code>+</code>, <code>s[i]: u8</code>, <code>.slice()</code>, <code>.split(): Vec&lt;str&gt;</code>, <code>.trim()</code>, <code>.replace()</code>, <code>.toUpper()</code>, <code>.toLower()</code>, <code>.startsWith()</code>, <code>.endsWith()</code>, <code>.contains()</code>, <code>.indexOf(): i64?</code>.</td></tr>
-              <tr><td><code>Vec&lt;T&gt;</code></td><td>Owned heap-backed growable array (<code>new</code>, <code>push</code>, <code>pop</code>, <code>len</code>, <code>cap</code>, <code>isEmpty</code>, <code>clear</code>, bounds-checked <code>v[i]</code>, slice coercion, deterministic zero-GC auto-drop).</td></tr>
-              <tr><td><code>Map&lt;K, V&gt;</code></td><td>Owned zero-GC hash map (<code>new</code>, <code>set</code>, <code>get(): V?</code>, <code>has</code>, <code>remove</code>, <code>len</code>, <code>isEmpty</code>, <code>clear</code>, deterministic auto-drop).</td></tr>
-              <tr><td><code>Set&lt;T&gt;</code></td><td>Owned zero-GC hash set (<code>new</code>, <code>add</code>, <code>has</code>, <code>remove</code>, <code>len</code>, <code>isEmpty</code>, <code>clear</code>, deterministic auto-drop).</td></tr>
+              <tr><td><code>Vec&lt;T&gt;</code></td><td>Owned heap-backed growable array (<code>new</code>, <code>push</code>, <code>pop</code>, <code>len</code>, <code>cap</code>, <code>isEmpty</code>, <code>clear</code>, bounds-checked <code>v[i]</code>, slice coercion, automatic cleanup at scope exit).</td></tr>
+              <tr><td><code>Map&lt;K, V&gt;</code></td><td>Owned hash map (<code>new</code>, <code>set</code>, <code>get(): V?</code>, <code>has</code>, <code>remove</code>, <code>len</code>, <code>isEmpty</code>, <code>clear</code>, deterministic auto-drop).</td></tr>
+              <tr><td><code>Set&lt;T&gt;</code></td><td>Owned hash set (<code>new</code>, <code>add</code>, <code>has</code>, <code>remove</code>, <code>len</code>, <code>isEmpty</code>, <code>clear</code>, deterministic auto-drop).</td></tr>
               <tr><td><code>StringBuilder</code></td><td>Owned mutable UTF-8 string builder (<code>new</code>, <code>append</code>, <code>appendByte</code>, <code>appendInt</code>, <code>len</code>, <code>isEmpty</code>, <code>clear</code>, <code>toString</code>, deterministic auto-drop).</td></tr>
               <tr><td><code>struct</code></td><td>Value-typed record with C-ABI layout (or <code>@packed</code>), <code>Struct.SIZE</code>, nested structs and enums.</td></tr>
               <tr><td><code>enum</code></td><td>Unit enum (<code>==</code>/<code>!=</code>) or data-carrying tagged union; matched with exhaustive <code>switch</code>.</td></tr>
               <tr><td><code>T?</code></td><td>Optional scalar (<code>T</code> or <code>null</code>); narrowed automatically by null checks and unwrapped with <code>??</code>.</td></tr>
-              <tr><td><code>Result&lt;T, E&gt;</code></td><td>Built-in tagged union (<code>ok(v)</code> / <code>err(e)</code>); matched with <code>switch</code>, propagated with <code>?</code>, caught with zero-cost <code>try</code>/<code>catch</code>.</td></tr>
+              <tr><td><code>Result&lt;T, E&gt;</code></td><td>Built-in tagged union (<code>ok(v)</code> / <code>err(e)</code>); matched with <code>switch</code>, propagated with <code>?</code>, caught with <code>try</code>/<code>catch</code>.</td></tr>
               <tr><td><code>T[N]</code></td><td>Fixed-size array of <code>N</code> values, 1 to 65535.</td></tr>
               <tr><td><code>readonly T[]</code>, <code>T[]</code></td><td>Slice (pointer and length). Only as a function parameter (read-only vs mutable).</td></tr>
               <tr><td><code>void</code></td><td>No value. The default return type.</td></tr>
@@ -200,9 +200,9 @@ import * as net from "net";</code></pre>
               <tr><td><code>assert(cond [, msg])</code></td><td>Panic with exit code 101 if <code>cond</code> is false; used inside <code>@test</code> unit tests.</td></tr>
               <tr><td><code>panic(msg)</code></td><td>Print <code>error: panic: &lt;msg&gt;</code> to stderr and exit with code 101 (<code>ud2</code> on <code>linux-kernel</code>).</td></tr>
               <tr><td><code>xs.len()</code> / <code>s.slice()</code></td><td>Length for arrays/slices/<code>Vec</code>/strings, plus <code>s[i]: u8</code>, <code>s + t</code>, <code>slice(a, b)</code>, <code>split(delim)</code>, <code>startsWith</code>, <code>endsWith</code>, <code>contains</code>, <code>indexOf: i64?</code>.</td></tr>
-              <tr><td><code>import * as fs from "fs"</code></td><td>Zero-libc file &amp; stdin I/O: <code>readFile</code>, <code>writeFile</code>, <code>readBytes</code>, <code>writeBytes</code>, <code>writeExec</code>, <code>exists</code>, <code>remove</code>, <code>readLine</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
-              <tr><td><code>import * as os from "os"</code></td><td>Zero-libc OS APIs: <code>argc</code>, <code>arg(i): str?</code>, <code>argStr(i): str</code>, <code>env(name): str?</code>, <code>nowMs</code>, <code>exit</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
-              <tr><td><code>import * as net from "net"</code></td><td>Zero-libc TCP/UDP sockets on Linux, macOS, and Windows WinSock2 (<code>ws2_32.dll</code>).</td></tr>
+              <tr><td><code>import * as fs from "fs"</code></td><td>Files and standard input: <code>readFile</code>, <code>writeFile</code>, <code>readBytes</code>, <code>writeBytes</code>, <code>writeExec</code>, <code>exists</code>, <code>remove</code>, <code>readLine</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
+              <tr><td><code>import * as os from "os"</code></td><td>Process and environment functions: <code>argc</code>, <code>arg(i): str?</code>, <code>argStr(i): str</code>, <code>env(name): str?</code>, <code>nowMs</code>, <code>exit</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
+              <tr><td><code>import * as net from "net"</code></td><td>TCP and UDP sockets on Linux, macOS, and Windows WinSock2 (<code>ws2_32.dll</code>).</td></tr>
               <tr><td><code>asm(insns)</code></td><td>Emit native inline assembly instructions (x86_64/kernel, ARM64, RISC-V 64/32, ARM Cortex-M). Unsafe.</td></tr>
               <tr><td><code>inb(port)</code>, <code>outb(port, val)</code></td><td>x86 hardware port I/O (<code>in al, dx</code> / <code>out dx, al</code>). Unsafe, x86/x86_64 targets only.</td></tr>
               <tr><td><code>addrOf(x)</code>, <code>fnPtr(f)</code></td><td>Raw address of a variable/field/element or defined function (<code>ptr</code>). Unsafe.</td></tr>
