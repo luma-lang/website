@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Package installation proposal · Luma</title>
-  <meta name="description" content="A proposed package workflow for Luma scripts and projects. These commands are not part of Luma 0.10.0.">
+  <meta name="description" content="A proposal for remote packages and lockfiles, building on local path dependencies in Luma 0.10.1.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/roadmap/">Roadmap</a> /</p>
       <h1>Package installation proposal</h1>
-      <p class="lede">The full compiler built from main can <a href="/learn/libraries/#local">install a local project</a>. This proposal covers remote packages, lockfiles and single-file scripts. The 0.10.0 release supports <a href="/learn/libraries/#modules">imports by file path</a>.</p>
+      <p class="lede">In 0.10.1 the full compiler can <a href="/learn/libraries/#local">install a local project</a>. This proposal covers remote packages, lockfiles and single-file scripts.</p>
     </div>
 
     <div class="with-toc">
@@ -52,7 +52,7 @@
 
       <div class="prose">
         <h2 id="project"><a class="anchor" href="#project">Install a project library</a></h2>
-        <p>Suppose the author of the <code>geometry</code> module publishes version 1.2.0. In this design, <code>luma install</code> would add it to the current project and fetch its dependencies. Luma 0.10.0 has no installer.</p>
+        <p>Suppose the author of the <code>geometry</code> module publishes version 1.2.0. In this design, <code>luma install</code> would add it to the current project and fetch its dependencies. In 0.10.1, <code>luma install</code> requires a local path.</p>
         <!-- Keep the version separator in its own span so the CDN leaves package names intact. -->
 <pre><code class="lang-sh"># Proposed commands
 luma install geometry<span>@</span>1.2.0
@@ -85,7 +85,7 @@ println(area(6, 7));</code></pre>
         <p>For CI, <code>luma install --locked</code> would fail if the lockfile were missing or out of date. Add <code>--offline</code> to use cached packages only.</p>
 
         <h2 id="authors"><a class="anchor" href="#authors">Write and share a package</a></h2>
-        <p>With the full compiler built from main, start with <code>luma new geometry --template lib</code>. Set <code>entry</code> in the generated <code>[lib]</code> section to select the public module.</p>
+        <p>With the full compiler, start with <code>luma new geometry --template lib</code>. Set <code>entry</code> in the generated <code>[lib]</code> section to select the public module.</p>
 <pre><code class="lang-toml">[lib]
 entry = "src/area.lm"</code></pre>
         <p>A local consumer can run <code>luma install --path ../geometry</code>. It adds this declaration to the app’s manifest.</p>
@@ -97,7 +97,7 @@ geometry = { path = "../geometry" }</code></pre>
         <p>A native package would expose an ordinary Luma module. Its author would maintain the <code>extern "C"</code> declarations, include a C wrapper for macros or inline functions when needed, and provide a compiled library or name a required system library for each supported target.</p>
         <p>The installer would check the target OS, architecture and ABI before linking a binary. The lockfile would include its checksum. Installing a package would never run arbitrary build scripts. A missing native requirement should name the component and the target that needs it.</p>
         <p>Header translation could be a separate, optional authoring tool. It would produce reviewable declarations, flag unsupported C constructs and leave ownership and pointer lifetimes to the author. People using the package would import its Luma module.</p>
-        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.0.</a></p>
+        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.1.</a></p>
       </div>
     </div>
   </main>

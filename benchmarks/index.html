@@ -177,7 +177,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Luma releases owned collections when they go out of scope. In the version measured here, allocated strings stay valid until the program exits. On x86_64, Luma 0.10.0 can also reclaim temporary strings at the end of each iteration of a single-threaded loop if the strings stay inside the loop.</p>
+        <p class="note">Luma releases owned collections when they go out of scope. In the version measured here, allocated strings stay valid until the program exits. On x86_64, Luma 0.10.1 can also reclaim temporary strings at the end of each iteration of a single-threaded loop if the strings stay inside the loop.</p>
 
         <h2 id="http"><a class="anchor" href="#http">HTTP/1.1 &amp; socket loopback</a></h2>
         <p>Minimal HTTP/1.1 servers returning the same 95-byte <code>200 OK</code> response (<code>Connection: close</code>) over loopback <code>127.0.0.1</code>, driven by a C <code>pthread</code> load generator (5,000 requests at 1 connection and 5,000 requests at 8 concurrent connections, verifying every body). Peak RSS is read from <code>/proc/&lt;pid&gt;/status</code> (<code>VmHWM</code>) after load.</p>

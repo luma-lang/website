@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Using and writing libraries</h1>
-      <p class="lede">A library can be another Luma file or a compiled library with a C interface. Here’s how to use both in Luma 0.10.0, with the same rectangle calculation throughout.</p>
+      <p class="lede">A library can be another Luma file or a compiled library with a C interface. Here’s how to use both in Luma 0.10.1, with the same rectangle calculation throughout.</p>
     </div>
 
     <div class="with-toc">
@@ -72,10 +72,10 @@ println(area(6, 7));</code></pre>
 <pre class="out"><code class="lang-out">$ luma measure.lm
 42</code></pre>
         <p>Inside <code>geometry/src/main.lm</code> the same import would be <code>import { area } from "./area";</code>. Keep executable statements in the entry file. Luma compiles imported source along with it.</p>
-        <p>With the 0.10.0 release, keep third-party modules and their dependencies together and import by path. Check the license before redistributing them.</p>
+        <p>When importing files directly, keep third-party modules and their dependencies together and import by path. Check the license before redistributing them.</p>
 
         <h2 id="local"><a class="anchor" href="#local">Install a local package</a></h2>
-        <p class="note">This section uses the full compiler <a href="/learn/get-started/#build">built from main</a>. Run <code>luma help install</code> to check your build. The published 0.10.0 binaries predate this command.</p>
+        <p class="note">Use the <a href="/learn/get-started/">full compiler</a> for this example. The installer records the library’s path in your project, so you can edit the library and rebuild the app without reinstalling.</p>
         <p>Use the <code>geometry</code> project from the first example. In <code>geometry/luma.toml</code>, change the existing <code>[lib]</code> entry to point to the file that exports <code>area</code>. Add the section if your project was created with an older compiler.</p>
 <pre><code class="lang-toml">[lib]
 entry = "src/area.lm"</code></pre>

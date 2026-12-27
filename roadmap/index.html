@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.0 features, supported platforms, release history and a proposal for installing packages.">
+  <meta name="description" content="Luma 0.10.1 features, supported platforms, release history and a proposal for installing packages.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10">what changed in 0.10.0</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
+      <p class="lede">Read <a href="#v0-10-1">what changed in 0.10.1</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10">Luma 0.10.0</a></li>
+          <li><a href="#v0-10-1">Luma 0.10.1</a></li>
           <li><a href="#packages">Local packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -65,7 +65,7 @@
               <tr><td>Multi-file modules (<code>export function</code>, <code>import { a, b as c } from "./file.lm";</code>, <code>import * as ns</code>)</td><td class="status-yes">Done</td></tr>
               <tr><td>TCP and UDP sockets in <code>net</code></td><td class="status-yes">Done</td></tr>
               <tr><td>Automatic parallelism for some loops and recursive functions on Linux x86_64</td><td class="status-yes">Done</td></tr>
-              <tr><td><code>luma new</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code> and <a href="/learn/reference/#editor"><code>lsp</code></a></td><td class="status-yes">Done</td></tr>
+              <tr><td><code>luma new</code>, <code>install</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code> and <a href="/learn/reference/#editor"><code>lsp</code></a></td><td class="status-yes">Done</td></tr>
               <tr><td>Linux x86_64/ARM64/RISC-V 64 ELF64 &amp; 32-bit x86/ARM32/RISC-V 32 ELF32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64/ARM64 (<code>0xAA64</code>) PE32+ &amp; 32-bit x86/ARM32 (<code>0x01C4</code> Thumb-2) PE32 (<code>.exe</code>), ARM Cortex-M Thumb-2 UF2 (<code>pico</code>), UEFI x86_64 &amp; AArch64 PE32+ (<code>.efi</code> + <code>"uefi"</code> runtime), 512-byte MBR, C FFI / <code>linux-kernel</code> <code>.o</code> &amp; <code>.so</code> (<code>--lib</code>)</td><td class="status-yes">Done</td></tr>
               <tr><td>The optimizing compiler runs on Linux x86_64, macOS and Windows x64. <code>make dist-compilers</code> builds the self-hosted compiler for 12 platforms.</td><td class="status-yes">Done</td></tr>
               <tr><td>Native <code>f32</code>/<code>f64</code> floats, <code>struct</code> (C-ABI + <code>@packed</code> + <code>mut</code> params), tagged-union <code>enum</code>, exhaustive <code>switch</code></td><td class="status-yes">Done</td></tr>
@@ -107,10 +107,14 @@
 
         <h3 id="v0-10">0.10.0 · Closures, collections and editor support</h3>
         <p>On x86_64 and ARM64 you can store structs and enums in vectors, return optional structs and pass closures to generic functions. The <a href="/learn/tour/#closures">tour</a> uses all three in one example. You can also chain calls with <code>|&gt;</code> and transform collections with <code>map</code>, <code>filter</code> and <code>reduce</code>.</p>
-        <p>Linux ARM64 now supports <code>sync</code> and <code>epoll</code>. The full compiler includes a <a href="/learn/reference/#editor">language server</a> for diagnostics, completion, navigation and formatting. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.0">0.10.0 release</a> for downloads.</p>
+        <p>Linux ARM64 now supports <code>sync</code> and <code>epoll</code>. The full compiler includes a <a href="/learn/reference/#editor">language server</a> for diagnostics, completion, navigation and formatting.</p>
 
-        <h3 id="packages">Local packages on main</h3>
-        <p>The development compiler supports <a href="/learn/libraries/#local"><code>luma install --path</code></a> for editable local libraries. The <a href="/roadmap/packages/">package proposal</a> covers remote sources, script dependencies and lockfiles.</p>
+        <h3 id="v0-10-1">0.10.1 · Editor fixes and local packages</h3>
+        <p>With several files open, formatting now uses the text of the file you selected. Hover, go to definition and diagnostics also point to the right place after Unicode text. <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.1">Download 0.10.1</a> and restart the language server to pick up the fixes.</p>
+        <p>The ARM64 compiler now updates vector lengths correctly after appends. On x86_64, reversing the two comparisons in an ASCII range check keeps the same optimized loop.</p>
+
+        <h3 id="packages">Local packages</h3>
+        <p>The full compiler supports <a href="/learn/libraries/#local"><code>luma install --path</code></a> for editable local libraries. The <a href="/roadmap/packages/">package proposal</a> covers remote sources, script dependencies and lockfiles.</p>
 
         <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/PopsukKlinmonta/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
 
