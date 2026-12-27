@@ -1,6 +1,6 @@
 # Luma
 
-Luma 0.8.0 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
+Luma 0.8.1 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
 
 Key facts for generating correct Luma code:
 
@@ -31,7 +31,7 @@ Key facts for generating correct Luma code:
 
 - [Bare metal](/ai/parts/baremetal.md): the 512-byte MBR boot sector, UEFI PE32+, kernel `.o`, `riscv64`/`riscv32`, ARM Cortex-M UF2, inline `asm()`, and x86 `inb`/`outb`
 - [A tour of Luma](/learn/tour/): the same material written for humans, with runnable examples (HTML)
-- [Roadmap](/roadmap/): what shipped through 0.8.0 and what is planned for 0.9 (HTML)
+- [Roadmap](/roadmap/): what shipped through 0.8.1 and what is planned for 0.9 (HTML)
 
 ## Optional
 
