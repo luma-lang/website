@@ -537,6 +537,8 @@ tr.luma td:first-child { font-weight: 600; }
 
 @media (max-width: 40rem) {
   .wrap { padding-inline: var(--space-md); }
+  .site-nav ul { column-gap: var(--space-xs); font-size: var(--text-sm); }
+  .hero-status a { display: inline-block; }
   pre { padding: var(--space-sm) var(--space-md); font-size: var(--text-xs); }
   .resources li { grid-template-columns: minmax(0, 1fr); }
   .section { padding-block: var(--space-2xl) 0; }

@@ -40,7 +40,7 @@
           <a class="button" href="/learn/get-started/">Get started</a>
           <a class="button quiet" href="/learn/tour/">Take the tour</a>
         </div>
-        <p class="hero-status">Luma is in development. <a href="/roadmap/">Check platform support</a> or <a href="https://github.com/blueskychan-dev/luma-vscode">install the VS Code extension</a>.</p>
+        <p class="hero-status"><a href="/roadmap/#v0-10">Luma 0.10.0</a> · <a href="/learn/libraries/">Libraries</a> · <a href="https://github.com/blueskychan-dev/luma-vscode">VS Code extension</a></p>
       </div>
 
       <div>
@@ -310,6 +310,27 @@ Compiled -&gt; boot.bin (512 bytes, single-core mode)</code></pre>
 
           <article class="trait">
             <div class="trait-text">
+              <h3>Share a function across files</h3>
+              <p>Put a function in its own file and mark it <code>export</code>. Other files can import it by name. The path starts at the file that imports it.</p>
+              <p>The <a href="/learn/libraries/">library guide</a> shows how to use this function from Python and how to call a C or Rust implementation from Luma.</p>
+            </div>
+            <div>
+              <figure class="code">
+                <figcaption>area.lm</figcaption>
+<pre><code class="lang-luma">export function area(w: i32, h: i32): i64 {
+    return (w as i64) * (h as i64);
+}</code></pre>
+              </figure>
+              <figure class="code">
+                <figcaption>measure.lm</figcaption>
+<pre><code class="lang-luma">import { area } from "./area";
+println(area(6, 7));  // 42</code></pre>
+              </figure>
+            </div>
+          </article>
+
+          <article class="trait">
+            <div class="trait-text">
               <h3>A compiler written in assembly</h3>
               <p>The optimizing compiler is written in x86_64 assembly. On Linux, GNU <code>as</code> and <code>ld</code> build it into a single static executable.</p>
               <p>A second compiler, written in Luma, supports a smaller set of language features. Run <code>make dist-compilers</code> to build it for 12 platforms.</p>
@@ -321,7 +342,7 @@ Compiled -&gt; boot.bin (512 bytes, single-core mode)</code></pre>
 $ cd luma
 $ make
 $ ./build/luma --version
-luma 0.8.0 (d806507 2026-12-25)</code></pre>
+luma 0.10.0 (ca1022e 2026-12-27)</code></pre>
               </figure>
             </div>
           </article>
@@ -332,7 +353,7 @@ luma 0.8.0 (d806507 2026-12-25)</code></pre>
     <section class="section" aria-labelledby="perf">
       <div class="wrap">
         <h2 id="perf">Performance</h2>
-        <p class="section-intro">This benchmark counts primes and computes Fibonacci numbers, Collatz sequences, greatest common divisors and modular powers. Each program prints the same results.</p>
+        <p class="section-intro">This Luma 0.8.0 benchmark counts primes and computes Fibonacci numbers, Collatz sequences, greatest common divisors and modular powers. Each program prints the same results.</p>
         <div class="perf">
           <div class="table-scroll">
             <table>

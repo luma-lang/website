@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using and writing libraries · Luma</title>
+  <meta name="description" content="Share Luma modules, call C and Rust from Luma, wrap a C header and load a Luma shared library from Python.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Luma home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
+        luma
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/learn/" aria-current="page">Learn</a></li>
+          <li><a href="/learn/get-started/">Install</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/roadmap/">Roadmap</a></li>
+          <li><a href="https://github.com/PopsukKlinmonta/luma">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="/learn/">Learn</a> /</p>
+      <h1>Using and writing libraries</h1>
+      <p class="lede">A library can be another Luma file or a compiled library with a C interface. Here’s how to use both in Luma 0.10.0, with the same rectangle calculation throughout.</p>
+    </div>
+
+    <div class="with-toc">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#modules">Share a Luma function</a></li>
+          <li><a href="#headers">Use a C header</a></li>
+          <li><a href="#rust">Call Rust from Luma</a></li>
+          <li><a href="#project">Link a library in a project</a></li>
+          <li><a href="#export">Call Luma from Python</a></li>
+          <li><a href="#platforms">Windows and other targets</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="modules"><a class="anchor" href="#modules">Share a Luma function</a></h2>
+        <p>Start in an empty directory with the <a href="/learn/get-started/">full compiler on your PATH</a>. Run all commands from that directory. The library template creates a project with a sample program and tests.</p>
+<pre><code class="lang-sh">luma new geometry --template lib</code></pre>
+        <p>Create <code>geometry/src/area.lm</code>. The <code>export</code> keyword lets other files import the function. Widening both inputs before multiplying gives the result enough room to fit.</p>
+        <figure class="code">
+          <figcaption>geometry/src/area.lm</figcaption>
+<pre><code class="lang-luma">export function area(width: i32, height: i32): i64 {
+    return (width as i64) * (height as i64);
+}</code></pre>
+        </figure>
+        <p>Create a separate script next to the <code>geometry</code> directory. The import path starts at the file containing the import. You can leave off the <code>.lm</code> extension.</p>
+        <figure class="code">
+          <figcaption>measure.lm</figcaption>
+<pre><code class="lang-luma">import { area } from "./geometry/src/area";
+println(area(6, 7));</code></pre>
+        </figure>
+<pre class="out"><code class="lang-out">$ luma measure.lm
+42</code></pre>
+        <p>Inside <code>geometry/src/main.lm</code> the same import would be <code>import { area } from "./area";</code>. Keep executable statements in the entry file. Luma compiles imported source along with it.</p>
+        <p class="note">To use someone else’s Luma code today, copy the module and its dependencies into your project, preserve their layout and import by path. Check the license before redistributing them. Luma 0.10.0 has no package installer. The <a href="/roadmap/packages/">package proposal</a> describes a possible future workflow.</p>
+
+        <h2 id="headers"><a class="anchor" href="#headers">Use a C header</a></h2>
+        <p>These native examples use Linux x86_64 and a C compiler available as <code>cc</code>. Luma cannot read a <code>.h</code> file directly. If the header declares an exported function, declare the matching signature in Luma and link the compiled implementation.</p>
+        <p>Macros and <code>static inline</code> functions need an extra step. For example, this header defines a function that is private to each C file that includes it.</p>
+        <figure class="code">
+          <figcaption>rect.h</figcaption>
+<pre><code class="lang-c">#include &lt;stdint.h&gt;
+
+static inline int64_t rect_area(int32_t w, int32_t h) {
+    return (int64_t)w * h;
+}</code></pre>
+        </figure>
+        <p>Include the header in a small C file and give Luma a function it can link by name.</p>
+        <figure class="code">
+          <figcaption>bridge.c</figcaption>
+<pre><code class="lang-c">#include "rect.h"
+
+int64_t area(int32_t w, int32_t h) {
+    return rect_area(w, h);
+}</code></pre>
+        </figure>
+        <p>Put the native declaration in a Luma module. The C application binary interface (ABI) tells the compilers how to pass arguments and return values. Match the argument order, widths and return type in both declarations.</p>
+        <figure class="code">
+          <figcaption>rect.lm</figcaption>
+<pre><code class="lang-luma">extern "C" function area(w: i32, h: i32): i64;
+
+export function rectangleArea(w: i32, h: i32): i64 {
+    unsafe {
+        return area(w, h);
+    }
+}</code></pre>
+        </figure>
+        <p>The module keeps the <code>unsafe</code> call in one place. Other files can import <code>rectangleArea</code> like any other Luma function.</p>
+        <figure class="code">
+          <figcaption>native.lm</figcaption>
+<pre><code class="lang-luma">import { rectangleArea } from "./rect";
+println(rectangleArea(6, 7));</code></pre>
+        </figure>
+<pre><code class="lang-sh">cc -c bridge.c -o bridge.o
+luma build native.lm --link bridge.o -o from_c
+./from_c</code></pre>
+        <p>The program prints <code>42</code>. Luma checks your call against the declaration you wrote. It cannot check that declaration against the C header. Keep the <code>unsafe</code> block small and verify the signature, pointer lifetimes and who frees any buffers.</p>
+
+        <h2 id="rust"><a class="anchor" href="#rust">Call Rust from Luma</a></h2>
+        <p>Rust can provide the same <code>area</code> function. Use a stable symbol name and the C calling convention. Keep Rust-specific types such as <code>String</code> and <code>Vec</code> inside the Rust library.</p>
+        <figure class="code">
+          <figcaption>rect.rs</figcaption>
+<pre><code class="lang-rust">#[unsafe(no_mangle)]
+pub extern "C" fn area(w: i32, h: i32) -&gt; i64 {
+    i64::from(w) * i64::from(h)
+}</code></pre>
+        </figure>
+<pre><code class="lang-sh">rustc --edition=2024 --crate-type=staticlib -O rect.rs -o librect.a
+luma build native.lm --link librect.a -o from_rust
+./from_rust</code></pre>
+        <p>Both Luma files stay the same. Link one implementation at a time because both export <code>area</code>. This example prints <code>42</code>.</p>
+
+        <h2 id="project"><a class="anchor" href="#project">Link a library in a project</a></h2>
+        <p>Copy the Rust archive into the new project’s <code>libs</code> directory. Put the wrapper in <code>src</code> and use <code>native.lm</code> as the entry file.</p>
+<pre><code class="lang-sh">luma new viewer
+cp librect.a viewer/libs/
+cp rect.lm viewer/src/
+cp native.lm viewer/src/main.lm</code></pre>
+        <p>Append this section to <code>viewer/luma.toml</code>. Use the library name <code>rect</code> without the <code>lib</code> prefix or <code>.a</code> suffix.</p>
+<pre><code class="lang-toml">[dependencies.native]
+libs = ["rect"]
+paths = ["./libs"]</code></pre>
+<pre><code class="lang-sh">(cd viewer &amp;&amp; luma run)</code></pre>
+        <p>This passes the equivalent of <code>-L./libs -lrect</code> to the linker for <code>luma run</code> and <code>luma build</code>. You supply the library for the target platform. These settings do not download anything. For a shared library, the operating system must also be able to find it at runtime.</p>
+
+        <h2 id="export"><a class="anchor" href="#export">Call Luma from Python</a></h2>
+        <p>Return to the original Luma module. To make it callable outside Luma, give it an <code>export "C"</code> entry point. On Linux x86_64, <code>--lib</code> builds a shared library and <code>--obj</code> produces an object file for a separate link step.</p>
+        <figure class="code">
+          <figcaption>export.lm</figcaption>
+<pre><code class="lang-luma">import { area } from "./geometry/src/area";
+
+export "C" function luma_area(w: i32, h: i32): i64 {
+    return area(w, h);
+}</code></pre>
+        </figure>
+<pre><code class="lang-sh">luma build --lib export.lm -o libgeometry.so</code></pre>
+        <p>Python’s <code>ctypes</code> needs the same types as the exported function. In particular, set the return type so Python reads all 64 bits.</p>
+        <figure class="code">
+          <figcaption>demo.py</figcaption>
+<pre><code class="lang-python">from ctypes import CDLL, c_int32, c_int64
+
+lib = CDLL("./libgeometry.so")
+lib.luma_area.argtypes = [c_int32, c_int32]
+lib.luma_area.restype = c_int64
+print(lib.luma_area(6, 7))</code></pre>
+        </figure>
+<pre class="out"><code class="lang-out">$ python3 demo.py
+42</code></pre>
+        <p>C and Rust callers can use the same symbol. The corresponding C declaration is <code>int64_t luma_area(int32_t w, int32_t h);</code> with <code>&lt;stdint.h&gt;</code> included.</p>
+
+        <h2 id="platforms"><a class="anchor" href="#platforms">Windows and other targets</a></h2>
+        <p>On Windows x64, specify the DLL filename and the exact function name. This example prints the current process ID.</p>
+        <figure class="code">
+          <figcaption>win.lm</figcaption>
+<pre><code class="lang-luma">extern "kernel32.dll" function GetCurrentProcessId(): u32;
+
+function main() {
+    unsafe {
+        println(GetCurrentProcessId());
+    }
+}</code></pre>
+        </figure>
+<pre><code class="lang-sh">luma build --target windows-x86_64 win.lm -o pid.exe</code></pre>
+        <p>Run <code>pid.exe</code> on Windows x64. Windows loads the DLL when the program starts. The full compiler can import DLL functions but cannot build a DLL with <code>--lib</code>.</p>
+        <p>For macOS and other targets, use Luma source modules where the target supports the features they need. The Linux linking commands above are specific to Linux x86_64. See the <a href="/ai/parts/ffi.md">foreign function reference</a> for supported argument types and calling conventions.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luma is open source under the MIT license.</p>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/learn/get-started/">Install</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="https://github.com/PopsukKlinmonta/luma">Source code</a></li>
+        <li><a href="https://github.com/PopsukKlinmonta/luma/issues">Report an issue</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="What works in Luma today, what comes in each upcoming version, and a preview of planned syntax.">
+  <meta name="description" content="Luma 0.10.0 features, supported platforms, release history and a proposal for installing packages.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">This page lists the features available in Luma and the work planned for later releases. Plans may change as the language develops.</p>
+      <p class="lede">Read <a href="#v0-10">what changed in 0.10.0</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,9 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#preview">Planned syntax</a></li>
+          <li><a href="#v0-10">Luma 0.10.0</a></li>
+          <li><a href="#packages">Package proposal</a></li>
+          <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
           <li><a href="#influences">Influences</a></li>
         </ol>
@@ -61,9 +63,9 @@
               <tr><td><code>const</code> immutable / <code>let</code> mutable, <code>unsafe</code> blocks</td><td class="status-yes">Done</td></tr>
               <tr><td>Compile and runtime errors with file, line and column (function name in <code>--release</code>)</td><td class="status-yes">Done</td></tr>
               <tr><td>Multi-file modules (<code>export function</code>, <code>import { a, b as c } from "./file.lm";</code>, <code>import * as ns</code>)</td><td class="status-yes">Done</td></tr>
-              <tr><td>Built-in <code>"net"</code> TCP/UDP/HTTP module and <code>strEq(a, b)</code></td><td class="status-yes">Done</td></tr>
-              <tr><td>Automatic parallelism for pure loops and recursion</td><td class="status-yes">Done</td></tr>
-              <tr><td><code>luma new</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code></td><td class="status-yes">Done</td></tr>
+              <tr><td>TCP and UDP sockets in <code>net</code></td><td class="status-yes">Done</td></tr>
+              <tr><td>Automatic parallelism for some loops and recursive functions on Linux x86_64</td><td class="status-yes">Done</td></tr>
+              <tr><td><code>luma new</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code> and <a href="/learn/reference/#editor"><code>lsp</code></a></td><td class="status-yes">Done</td></tr>
               <tr><td>Linux x86_64/ARM64/RISC-V 64 ELF64 &amp; 32-bit x86/ARM32/RISC-V 32 ELF32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64/ARM64 (<code>0xAA64</code>) PE32+ &amp; 32-bit x86/ARM32 (<code>0x01C4</code> Thumb-2) PE32 (<code>.exe</code>), ARM Cortex-M Thumb-2 UF2 (<code>pico</code>), UEFI x86_64 &amp; AArch64 PE32+ (<code>.efi</code> + <code>"uefi"</code> runtime), 512-byte MBR, C FFI / <code>linux-kernel</code> <code>.o</code> &amp; <code>.so</code> (<code>--lib</code>)</td><td class="status-yes">Done</td></tr>
               <tr><td>The optimizing compiler runs on Linux x86_64, macOS and Windows x64. <code>make dist-compilers</code> builds the self-hosted compiler for 12 platforms.</td><td class="status-yes">Done</td></tr>
               <tr><td>Native <code>f32</code>/<code>f64</code> floats, <code>struct</code> (C-ABI + <code>@packed</code> + <code>mut</code> params), tagged-union <code>enum</code>, exhaustive <code>switch</code></td><td class="status-yes">Done</td></tr>
@@ -71,9 +73,11 @@
               <tr><td>UTF-8 strings (<code>len</code>, <code>==</code>, <code>+</code>, <code>s[i]</code>, <code>slice</code>, <code>split</code>, <code>trim</code>, <code>replace</code>, <code>toUpper</code>/<code>toLower</code>, <code>indexOf</code>, <code>toString</code>, <code>T.parse</code>) &amp; <code>StringBuilder</code></td><td class="status-yes">Done</td></tr>
               <tr><td>Heap allocator, owned <code>Vec&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code> &amp; <code>StringBuilder</code> with automatic cleanup at scope exit</td><td class="status-yes">Done</td></tr>
               <tr><td>File I/O with <code>"fs"</code> (incl. <code>readBytes</code>/<code>writeBytes</code>/<code>writeExec</code>/<code>mkdir</code>/<code>rmdir</code>/<code>listDir</code>/<code>rename</code>/<code>fileSize</code>), <code>"os"</code> (incl. <code>argStr</code>/<code>pid</code>/<code>sleepMs</code>/<code>cwd</code>/<code>chdir</code>/<code>exec</code>/<code>execOutput</code>), <code>"net"</code> (POSIX + Windows WinSock2 <code>ws2_32.dll</code>), &amp; <code>"uefi"</code> runtime</td><td class="status-yes">Done</td></tr>
-              <tr><td>C/Rust FFI (<code>xmm0..7</code> floats, <code>export "C"</code>, <code>--lib</code> <code>.so</code>, <code>addrOf</code>, <code>fnPtr</code>, <code>-l</code>/<code>-L</code>, <code>[dependencies.native]</code>), inline <code>asm()</code>, x86 <code>inb</code>/<code>outb</code> &amp; <a href="https://github.com/blueskychan-dev/luma-vscode">VS Code extension</a> v0.8.0</td><td class="status-yes">Done</td></tr>
-              <tr><td>User-defined generics, closures, threads/channels/atomics, remote packages, full LSP server</td><td class="status-no">0.9</td></tr>
-              <tr><td>Xtensa (ESP32), PowerPC</td><td class="status-no">0.9</td></tr>
+              <tr><td><a href="/learn/libraries/">Native libraries</a> on Linux x86_64 and DLL imports on Windows x64</td><td class="status-yes">Done</td></tr>
+              <tr><td>Inline assembly and x86 port I/O</td><td class="status-yes">Done</td></tr>
+              <tr><td>Generic functions and structs, methods and template strings</td><td class="status-yes">Done</td></tr>
+              <tr><td>Closures, collection methods, vectors and optionals of structs and enums on x86_64 and ARM64</td><td class="status-yes">Done</td></tr>
+              <tr><td>Threads, channels, atomics, mutexes and <code>epoll</code> on Linux x86_64 and ARM64</td><td class="status-yes">Done</td></tr>
             </tbody>
           </table>
         </div>
@@ -98,13 +102,20 @@
         <h3 id="v0-8">0.8.0 · Windows on ARM and UEFI</h3>
         <p>The compiler added Windows ARM64 and ARM32 targets. The UEFI runtime gained graphics, file and memory services. The <code>fs</code> and <code>os</code> modules now cover directory operations and running child processes.</p>
 
-        <h3 id="v0-9">Plans for 0.9</h3>
-        <p>Planned work includes threads, channels, atomics, generics, closures, a package registry, a language server and an Xtensa backend for the original ESP32.</p>
+        <h3 id="v0-9">0.9.0 · Generics and threads</h3>
+        <p>This release added generic functions and structs, methods, <code>impl</code> blocks and template strings. Linux x86_64 gained threads, atomics, mutexes and channels in <code>sync</code>, plus nonblocking sockets and <code>epoll</code> in <code>net</code>.</p>
+
+        <h3 id="v0-10">0.10.0 · Closures, collections and editor support</h3>
+        <p>On x86_64 and ARM64 you can store structs and enums in vectors, return optional structs and pass closures to generic functions. The <a href="/learn/tour/#closures">tour</a> uses all three in one example. You can also chain calls with <code>|&gt;</code> and transform collections with <code>map</code>, <code>filter</code> and <code>reduce</code>.</p>
+        <p>Linux ARM64 now supports <code>sync</code> and <code>epoll</code>. The full compiler includes a <a href="/learn/reference/#editor">language server</a> for diagnostics, completion, navigation and formatting. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.0">0.10.0 release</a> for downloads.</p>
+
+        <h3 id="packages">Proposal for package installation</h3>
+        <p>Today you can <a href="/learn/libraries/">import local files and link native libraries</a>. The <a href="/roadmap/packages/">package proposal</a> describes how projects and single-file scripts could install dependencies and reproduce a build with a lockfile. It has no scheduled release.</p>
 
         <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/PopsukKlinmonta/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
 
-        <h2 id="preview"><a class="anchor" href="#preview">Data, collections &amp; error syntax (live in 0.9.0)</a></h2>
-        <p>Every line of this example compiles and runs today on x86_64, ARM64, and RISC-V 64 (and builds for macOS and Windows x64/ARM64) in Luma 0.9.0.</p>
+        <h2 id="preview"><a class="anchor" href="#preview">Handling errors with Result</a></h2>
+        <p>This example uses a default port when no value is supplied, then checks a port number. It prints <code>8080</code> twice. Change the argument of <code>checkPort</code> to <code>70000</code> to exercise the error path.</p>
 <pre><code class="lang-luma">struct Point { x: f64, y: f64 }
 
 enum Shape {
@@ -148,13 +159,12 @@ function main() {
         }
     }
 }</code></pre>
-        <p><code>try</code>/<code>catch</code> is only a nicer way to write <code>Result</code> handling. There are no hidden exceptions and no stack unwinding, so it still works inside a kernel or on a microcontroller.</p>
+        <p>The <code>?</code> after <code>checkPort(8080)</code> unwraps a successful result. If the function returns <code>err</code>, control passes to <code>catch</code> and the <code>switch</code> handles each kind of error.</p>
 
         <h2 id="decisions"><a class="anchor" href="#decisions">Settled decisions</a></h2>
-        <p>These won't change:</p>
         <ul>
           <li><code>const x = 1</code> / <code>let x = 1</code> infers <code>i64</code>.</li>
-          <li>Overflow always stops the program. <code>+%</code> wraps and <code>+|</code> saturates, on purpose.</li>
+          <li>Integer overflow stops the program by default. Use <code>+%</code> to wrap or <code>+|</code> to saturate.</li>
           <li>Errors are values (<code>Result</code> and <code>?</code>), with <code>try</code>/<code>catch</code> as syntax on top.</li>
           <li><code>camelCase</code> for functions and variables, <code>PascalCase</code> for types.</li>
           <li>TypeScript-style syntax: <code>function</code> (<code>fn</code> alias), <code>const</code>/<code>let</code>, <code>T[N]</code>/<code>T[]</code>/<code>readonly T[]</code>, <code>unsafe const</code>/<code>let</code>/<code>function</code>/<code>{ }</code>.</li>

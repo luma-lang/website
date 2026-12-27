@@ -1,6 +1,6 @@
 # Luma
 
-Luma 0.9.0 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
+Luma 0.10.0 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
 
 Key facts for generating correct Luma code:
 
@@ -13,29 +13,35 @@ Key facts for generating correct Luma code:
 - Modules: one per file; mark functions `export function` and import them with `import { a, b as c } from "./file.lm";` or `import * as ns from ...;`. Built-in modules: `"fs"` (`readFile`, `writeFile`, `readBytes`, `writeBytes`, `writeExec`, `exists`, `remove`, `readLine`, `mkdir`, `rmdir`, `isDir`, `isFile`, `fileSize`, `rename`, `listDir`), `"os"` (`argc`, `arg`, `argStr`, `env`, `nowMs`, `exit`, `pid`, `sleepMs`, `cwd`, `chdir`, `exec`, `execOutput`), `"net"` (`tcpListen`, `tcpAccept`, `tcpConnect`, `send`, `recv`, `close`, `udpBind`, `udpSendTo`, `udpRecv` — Linux, macOS, and Windows WinSock2), and freestanding `"uefi"`.
 - Targets: `x86_64` (Linux ELF64), `linux-arm64` (AArch64 Linux ELF64), `linux-arm32` (ARMv7-A Linux ELF32 EABI5), `linux-x86` (Linux i386 ELF32), `riscv64` (RV64IMFD static Linux ELF64), `riscv32` (RV32IM static Linux ELF32), `arm-cortex-m` / `pico` (ARMv7-M Thumb-2 RP2040 UF2 firmware), `macos-arm64` / `macos-x86_64` (ad-hoc signed Mach-O 64-bit), `windows-x86_64` & `windows-arm64` (`0xAA64`, Windows PE32+ `.exe`), `windows-x86` & `windows-arm32` (ARMNT `0x01C4` Thumb-2, Windows 32-bit PE32 `.exe`), `obj` / `linux-kernel` (relocatable ELF64 `.o` with `.bss` & C ABI floats), `--lib` (native `.so` shared libraries), `uefi` / `uefi-arm64` (x86_64 & AArch64 PE32+ `.efi`), `mbr` (512-byte boot sector).
 - The optimizing compiler runs on Linux x86_64, Windows x64 and macOS. On Apple Silicon it runs under Rosetta and emits ARM64 code by default. The self-hosted compiler supports a subset of the language. Run `make dist-compilers` to build it for 12 platforms.
-- FFI & native linking: `extern "C"` (16 int/float System V args in `rdi..r9` + `xmm0..xmm7` + stack, `xmm0` float return), `export "C"` callbacks, `luma build --lib` (`.so` shared libraries), `addrOf(lvalue): ptr`, `fnPtr(funcName): ptr`, CLI `-l<lib>` / `-L<dir>` / `--link helper.o`, and declarative `[dependencies.native]` in `luma.toml`.
+- Linux x86_64 native linking: `extern "C"` (16 int/float System V args in `rdi..r9` + `xmm0..xmm7` + stack, `xmm0` float return), `export "C"` callbacks, `luma build --lib` (`.so` shared libraries), `addrOf(lvalue): ptr`, `fnPtr(funcName): ptr`, CLI `-l<lib>` / `-L<dir>` / `--link helper.o`, and declarative `[dependencies.native]` in `luma.toml`.
 - Tooling: `luma test [file.lm]` (`@test` / `test_*` isolated unit test runner with `assert()`), `luma fmt [--check | --stdout] [file.lm...]` or `luma fmt --stdin` (formatter), `luma new NAME [--template app|lib|mbr|uefi|kernel|embedded]`, `luma build`, `luma run`, `luma check`.
-- NOT available yet, so do not generate them: `char`, returning fixed arrays, nested fixed arrays, closures, user-defined generics, remote packages, binary literals (`0b...`).
+- Use generic functions and structs, methods in a struct or an `impl` block, and template strings. Use `mut self` for a method that changes its receiver.
+- On x86_64 and ARM64, use `(T) => U` for function types and `(x: i64) => x * 2` for a closure. Captures are by value. The pipe `x |> f` calls `f(x)`. Collections support `map`, `filter` and `reduce`. Vectors and optionals can hold structs, enums and closures.
+- Linux x86_64 and ARM64 support threads, channels, atomics and mutexes in `"sync"` and nonblocking sockets with `epoll` in `"net"`.
+- `luma lsp` starts the editor language server over standard input and output.
+- Import local `.lm` files by path. Luma does not install packages or read C headers. On Linux x86_64, declare C functions with `extern "C"` and link the compiled library. On Windows x64, name the DLL in the declaration.
+- Unsupported in 0.10.0 are `char`, binary literals, nested fixed arrays, returning fixed arrays, trait bounds, remote packages and Xtensa targets.
 
 ## Docs
 
 - [Agent guide](/ai/skills.md): rules for writing, compiling and debugging Luma code, including how to read compiler diagnostics
 - [Syntax](/ai/parts/syntax.md): types, `Vec<T>`, `Map<K, V>`, `Set<T>`, `StringBuilder`, literals, operators, strings, arrays, slices, functions, control flow, directives, builtins
-- [Modules](/ai/parts/modules.md): `export function`, `import { a, b as c } from "./file.lm";`, built-in `"fs"`/`"os"`/`"net"`, path rules and per-file privacy
+- [Modules](/ai/parts/modules.md): `export function`, `import { a, b as c } from "./file.lm";`, built-in `"fs"`/`"os"`/`"net"`/`"sync"`, path rules and per-file privacy
 - [Errors](/ai/parts/errors.md): every compile error code (E0001-E0502) with its fix, runtime errors and crash signals
-- [Command line](/ai/parts/cli.md): `luma file.lm`, `luma new/build/run/check/test/fmt`, `--lib`, `-l`/`-L` linking, templates, `luma.toml`
+- [Command line](/ai/parts/cli.md): `luma file.lm`, `luma new/build/run/check/test/fmt/lsp`, `--lib`, `-l`/`-L` linking, templates, `luma.toml`
 - [Safety](/ai/parts/safety.md): what is allowed in safe code and what needs `unsafe`
-- [Grammar](/ai/grammar.ebnf): formal EBNF grammar of the language
+- [Grammar](/ai/grammar.ebnf): core syntax and expression precedence
 
 ## Guides
 
 - [Bare metal](/ai/parts/baremetal.md): the 512-byte MBR boot sector, UEFI PE32+, kernel `.o`, `riscv64`/`riscv32`, ARM Cortex-M UF2, inline `asm()`, and x86 `inb`/`outb`
 - [A tour of Luma](/learn/tour/): the same material written for humans, with runnable examples (HTML)
-- [Roadmap](/roadmap/): what shipped through 0.9.0 and what is planned for 1.0 (HTML)
+- [Using and writing libraries](/learn/libraries/): local modules, C headers, Rust, Python and Windows DLLs (HTML)
+- [Roadmap](/roadmap/): release history through 0.10.0 and proposals (HTML)
 
 ## Optional
 
 - [FFI](/ai/parts/ffi.md): `extern "C"` / `export "C"` float ABI, `--lib` `.so` libraries, callbacks, `addrOf`/`fnPtr`, `-l`/`-L` linking, and `[dependencies.native]`
 - [VS Code Extension](https://github.com/blueskychan-dev/luma-vscode): syntax highlighting, live `luma check` diagnostics, Format on Save (`luma fmt`), Run Tests (`luma test`), Build Shared Library, completions, snippets
-- [Everything in one file](/llms-full.txt): all of the documents above concatenated
+- [Everything in one file](/llms-full.txt): combined AI reference and grammar
 - [Source code](https://github.com/PopsukKlinmonta/luma): compiler, examples and tests

@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>A tour of Luma</h1>
-      <p class="lede">The whole language as it exists in version 0.6.0, one short example at a time. Every example on this page compiles and prints what the comments say. It takes about twenty minutes to read.</p>
+      <p class="lede">Learn the basics of Luma 0.10.0 with short programs. Start with a single line, then pass functions as arguments, share code between files and handle errors.</p>
     </div>
 
     <div class="with-toc">
@@ -49,13 +49,14 @@
           <li><a href="#bools-strings">Booleans and strings</a></li>
           <li><a href="#arrays">Arrays</a></li>
           <li><a href="#functions">Functions and slices</a></li>
+          <li><a href="#closures">Generics and closures</a></li>
           <li><a href="#modules">Modules</a></li>
           <li><a href="#control-flow">Control flow</a></li>
           <li><a href="#errors">When things go wrong</a></li>
           <li><a href="#unsafe">Unsafe code</a></li>
           <li><a href="#parallel">Running in parallel</a></li>
           <li><a href="#directives">Directives</a></li>
-          <li><a href="#missing">Not here yet</a></li>
+          <li><a href="#missing">Current limitations</a></li>
         </ol>
       </nav>
 
@@ -150,7 +151,7 @@ const words = ["one", "two", "three"];
 for (const w of words) {
     println(w);
 }</code></pre>
-        <p>Strings are currently literals plus buffers returned by <code>net.recv</code>. You can print them, keep them in arrays and compare two strings by content with <code>strEq(a, b)</code>. Full UTF-8 string manipulation (joining, slicing, formatting) is planned for version 0.4.</p>
+        <p>A <code>str</code> holds UTF-8 text. Its length and indices count bytes, so <code>s[i]</code> gives you a <code>u8</code>. Compare strings with <code>==</code>, join them with <code>+</code> or use a <a href="#closures">template string</a> to include an expression in the text.</p>
 
         <h2 id="arrays"><a class="anchor" href="#arrays">Arrays</a></h2>
         <p>An array has a fixed length that's part of its type: <code>i64[5]</code> is five <code>i64</code> values. Arrays live inline, without any heap allocation.</p>
@@ -203,7 +204,32 @@ function main() {
     double(nums);
     println(sum(nums));   // 20
 }</code></pre>
-        <p>A function can take up to six parameters, and a slice counts as two. Functions can't return arrays yet.</p>
+        <p>Functions can accept arrays as slices. They cannot return fixed-size arrays.</p>
+
+        <h2 id="closures"><a class="anchor" href="#closures">Generics and closures</a></h2>
+        <p>Suppose a rectangle starts at the origin and its opposite corner is the last point in a list. This program uses a closure to calculate its area. Run it on x86_64 or ARM64.</p>
+        <figure class="code">
+          <figcaption>points.lm</figcaption>
+<pre><code class="lang-luma">struct Point { x: i64, y: i64 }
+
+function apply&lt;T, U&gt;(value: T, f: (T) =&gt; U): U {
+    return f(value);
+}
+
+function main() {
+    let points = Vec&lt;Point&gt;.new();
+    points.push(Point { x: 6, y: 7 });
+    const last: Point? = points.pop();
+    if (last != null) {
+        const width = last.x;
+        const size = apply(last.y, (h: i64) =&gt; width * h);
+        println(`Area = ${size}`);
+    }
+}</code></pre>
+        </figure>
+        <p><code>points.pop()</code> removes the last point. An empty vector gives you <code>null</code>, so the result has type <code>Point?</code>. After the check, you can read both fields.</p>
+        <p><code>apply</code> takes a value of type <code>T</code> and a function that returns <code>U</code>. Luma infers both types as <code>i64</code> here. The arrow function captures the value of <code>width</code> and multiplies it by the height passed to it.</p>
+        <p>Backticks mark a template string. Luma inserts the value of <code>size</code> and prints <code>Area = 42</code>.</p>
 
         <h2 id="modules"><a class="anchor" href="#modules">Modules</a></h2>
         <p>Every <code>.lm</code> file is a module. Functions are private to their file unless marked <code>export function</code>:</p>
@@ -249,7 +275,7 @@ function main() {
     }
 }</code></pre>
         </figure>
-        <p>Each file is loaded once even if several modules import it (and import cycles are allowed). Only the main file can hold top-level statements; imported files contain imports, functions and directives. Both compile errors and runtime errors point to the exact file they happen in.</p>
+        <p>Luma loads each file once, even if several modules import it. Only the main file can hold top-level executable statements. To reuse code across projects or call C and Rust, see <a href="/learn/libraries/">Using and writing libraries</a>.</p>
 
         <h2 id="control-flow"><a class="anchor" href="#control-flow">Control flow</a></h2>
         <p><code>if</code>, <code>while</code> and <code>for</code> look like TypeScript. Conditions go in parentheses and bodies always need braces.</p>
@@ -312,7 +338,7 @@ println(divide(10, 0));</code></pre>
 <pre class="out"><code class="lang-out">$ luma div.lm
 error: division by zero at div.lm:2:14</code></pre>
         </figure>
-        <p>Luma doesn't have a way to recover from errors in code yet. <code>Result</code> types, the <code>?</code> operator and <code>try</code>/<code>catch</code> are planned for version 0.3. The <a href="/learn/reference/#errors">error reference</a> lists every code.</p>
+        <p>For errors that callers can handle, return <code>Result&lt;T, E&gt;</code>. Use <code>?</code> to pass an error to the caller or handle it locally with <code>try</code> and <code>catch</code>. The <a href="/roadmap/#preview">port number example</a> shows both success and error values. A failed bounds check still stops the program.</p>
 
         <h2 id="unsafe"><a class="anchor" href="#unsafe">Unsafe code</a></h2>
         <p>Some programs need to read and write raw memory: drivers, boot loaders, kernels. Luma allows it, but only inside an <code>unsafe</code> block, so it's always clear where the dangerous parts are.</p>
@@ -334,7 +360,8 @@ function main() {
         <p>Breaking any of these rules is compile error <code>E0101</code>. Inside the block, you're responsible: a bad address will crash the program, and <code>luma</code> reports which signal it died from.</p>
 
         <h2 id="parallel"><a class="anchor" href="#parallel">Running in parallel</a></h2>
-        <p>On multi-core machines Luma looks for two patterns it can safely spread across cores:</p>
+        <p>On Linux x86_64 and ARM64, the <code>sync</code> module provides threads, channels, mutexes and atomics. For network servers, <code>net</code> also exposes <code>epoll</code> on these targets.</p>
+        <p>On Linux x86_64, the compiler can also split two kinds of work across cores automatically.</p>
         <ul>
           <li>a <code>for .. of</code> loop whose only effect is adding into one accumulator, and</li>
           <li>a pure recursive function that calls itself twice and combines the results, like <code>fib(n - 1) + fib(n - 2)</code>.</li>
@@ -356,21 +383,20 @@ println(fib(30));   // 832040</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.6.0")</code></td><td>This file needs at least this compiler version.</td></tr>
+              <tr><td><code>@luma("0.10.0")</code></td><td>This file needs at least this compiler version.</td></tr>
               <tr><td><code>@packed</code></td><td>Pack the following <code>struct</code> with 1-byte field alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
-              <tr><td><code>@singleCore</code></td><td>Don't parallelize anything in this file.</td></tr>
+              <tr><td><code>@singleCore</code></td><td>Disable automatic parallelism for this file.</td></tr>
               <tr><td><code>@target("...")</code></td><td>Pick an output target: <code>x86_64</code>, <code>linux-arm64</code>, <code>riscv64</code>, <code>riscv32</code>, <code>arm-cortex-m</code>/<code>pico</code>, <code>macos-arm64</code>, <code>macos-x86_64</code>, <code>windows-x86_64</code>, <code>uefi</code>, <code>linux-kernel</code> or <code>mbr</code>. See the <a href="/learn/bare-metal/">bare-metal guide</a>.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="missing"><a class="anchor" href="#missing">Current limitations</a></h2>
-        <p>The following features are still planned.</p>
         <ul>
-          <li><code>char</code>, user-defined generics, and closures</li>
-          <li>explicit threads/channels/atomics API, remote package registry, and a full LSP server</li>
-          <li>Xtensa and PowerPC targets</li>
+          <li>Generics have no trait bounds. Functions cannot return fixed-size arrays.</li>
+          <li>The <code>sync</code> module is unavailable on Windows and macOS.</li>
+          <li>Import external Luma files by path. <a href="/roadmap/packages/">Package installation</a> is still a proposal.</li>
         </ul>
         <p>See the <a href="/roadmap/">roadmap</a> for planned work and the <a href="/learn/reference/">reference</a> for the features available today.</p>
 

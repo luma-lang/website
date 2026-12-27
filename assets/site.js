@@ -3,8 +3,8 @@
 (function () {
   "use strict";
 
-  var KEYWORDS = /^(function|fn|let|const|readonly|if|else|while|for|of|break|continue|return|unsafe|true|false|as|export|import|from|extern|struct|enum|switch|case|default|try|catch|null)$/;
-  var TYPES = /^(i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|bool|str|void|f32|f64|Result|Shape|Point|ParseError)$/;
+  var KEYWORDS = /^(function|fn|let|const|readonly|if|else|while|for|of|break|continue|return|unsafe|true|false|as|export|import|from|extern|struct|impl|self|mut|enum|switch|case|default|try|catch|null)$/;
+  var TYPES = /^(i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|bool|str|void|f32|f64|ptr|Vec|Map|Set|StringBuilder|Result|Shape|Point|ParseError)$/;
 
   function esc(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -15,7 +15,7 @@
   }
 
   function luma(src) {
-    var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*")|(@[A-Za-z_]\w*)|(\b0x[0-9A-Fa-f_]+\b|\b0b[01_]+\b|\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+    var re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|(@[A-Za-z_]\w*)|(\b0x[0-9A-Fa-f_]+\b|\b0b[01_]+\b|\b\d[\d_]*(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
     var out = "";
     var last = 0;
     var m;

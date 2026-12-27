@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package installation proposal · Luma</title>
+  <meta name="description" content="A proposed package workflow for Luma scripts and projects. These commands are not part of Luma 0.10.0.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Luma home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
+        luma
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/learn/">Learn</a></li>
+          <li><a href="/learn/get-started/">Install</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/roadmap/" aria-current="page">Roadmap</a></li>
+          <li><a href="https://github.com/PopsukKlinmonta/luma">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <p class="crumbs"><a href="/roadmap/">Roadmap</a> /</p>
+      <h1>Package installation proposal</h1>
+      <p class="lede">One command could install a library for a project or a single script. This proposal is still under discussion. For code that works in 0.10.0, see <a href="/learn/libraries/">Using and writing libraries</a>.</p>
+    </div>
+
+    <div class="with-toc">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#project">Install a project library</a></li>
+          <li><a href="#scripts">Keep one-file scripts simple</a></li>
+          <li><a href="#resolution">Resolve imports predictably</a></li>
+          <li><a href="#authors">Write and share a package</a></li>
+          <li><a href="#native">Use C and Rust packages</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="project"><a class="anchor" href="#project">Install a project library</a></h2>
+        <p>Suppose the author of the <code>geometry</code> module publishes version 1.2.0. In this design, <code>luma install</code> would add it to the current project and fetch its dependencies. Luma 0.10.0 has no installer.</p>
+<pre><code class="lang-sh"># Proposed commands
+luma install geometry@1.2.0
+luma run</code></pre>
+        <p>The installer would record the direct dependency in <code>luma.toml</code>. A separate <code>luma.lock</code> file would pin the exact versions, sources and checksums of the entire dependency tree. Commit both files.</p>
+<pre><code class="lang-toml">[dependencies]
+geometry = "1.2.0"</code></pre>
+        <p>A project could then import the package by name. A local module would keep its relative path, such as <code>"./area"</code>.</p>
+<pre><code class="lang-luma">import { area } from "geometry";
+println(area(6, 7));</code></pre>
+        <p>For a first release, version numbers would mean exact versions. Running <code>luma install</code> with no arguments would restore the locked versions. Upgrading would require an explicit change. If two dependencies required incompatible versions, the installer would show both dependency paths.</p>
+
+        <h2 id="scripts"><a class="anchor" href="#scripts">Keep one-file scripts simple</a></h2>
+        <p>For a standalone script, the proposed <code>--script</code> option would store its requirements in a comment at the top of the file. No project directory or global installation would be necessary.</p>
+<pre><code class="lang-sh"># Proposed script workflow
+luma install --script measure.lm geometry@1.2.0
+luma measure.lm</code></pre>
+<pre><code class="lang-luma">// luma-deps: geometry@1.2.0
+import { area } from "geometry";
+println(area(6, 7));</code></pre>
+        <p>The installer would write <code>measure.lm.lock</code> next to the script. Share the lockfile to reproduce the full dependency tree. A reader could run <code>luma install --script measure.lm</code> to prepare a fresh machine. A script with no external dependencies would keep working as it does today.</p>
+
+        <h2 id="resolution"><a class="anchor" href="#resolution">Resolve imports predictably</a></h2>
+        <ul>
+          <li>Built-in modules such as <code>math</code> stay reserved. An explicit <code>./</code> or <code>../</code> always selects a local file.</li>
+          <li>A bare name selects a declared dependency. Existing file imports stay valid. If a package and a local file share a name, report the conflict and suggest a relative path or a dependency alias.</li>
+          <li>Each project or script sees only its own declared packages. A shared cache can hold multiple versions without changing which one a program imports.</li>
+          <li>Only the installer fetches code. Running, checking or opening a file in an editor would never download a missing package. The diagnostic would show the install command.</li>
+        </ul>
+        <p>For CI, <code>luma install --locked</code> would fail if the lockfile were missing or out of date. Add <code>--offline</code> to use cached packages only.</p>
+
+        <h2 id="authors"><a class="anchor" href="#authors">Write and share a package</a></h2>
+        <p>Start with <code>luma new geometry --template lib</code>. A proposed <code>[lib]</code> section would name the public module. Its exported functions would be the package’s public interface.</p>
+<pre><code class="lang-toml">[lib]
+entry = "src/area.lm"</code></pre>
+        <p>During development, a consumer could point the dependency at a sibling project. Changing the source would take effect on the next build.</p>
+<pre><code class="lang-toml">[dependencies]
+geometry = { path = "../geometry" }</code></pre>
+        <p>A sensible first implementation would support local projects, then Git sources pinned to full commits. Registry downloads and publishing would come later. A path dependency is editable, so a locked release build would need a pinned source for it.</p>
+
+        <h2 id="native"><a class="anchor" href="#native">Use C and Rust packages</a></h2>
+        <p>A native package would expose an ordinary Luma module. Its author would maintain the <code>extern "C"</code> declarations, include a C wrapper for macros or inline functions when needed, and provide a compiled library or name a required system library for each supported target.</p>
+        <p>The installer would check the target OS, architecture and ABI before linking a binary. The lockfile would include its checksum. Installing a package would never run arbitrary build scripts. A missing native requirement should name the component and the target that needs it.</p>
+        <p>Header translation could be a separate, optional authoring tool. It would produce reviewable declarations, flag unsupported C constructs and leave ownership and pointer lifetimes to the author. People using the package would import its Luma module.</p>
+        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.0.</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luma is open source under the MIT license.</p>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/learn/get-started/">Install</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="https://github.com/PopsukKlinmonta/luma">Source code</a></li>
+        <li><a href="https://github.com/PopsukKlinmonta/luma/issues">Report an issue</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
