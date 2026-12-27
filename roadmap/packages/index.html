@@ -53,8 +53,9 @@
       <div class="prose">
         <h2 id="project"><a class="anchor" href="#project">Install a project library</a></h2>
         <p>Suppose the author of the <code>geometry</code> module publishes version 1.2.0. In this design, <code>luma install</code> would add it to the current project and fetch its dependencies. Luma 0.10.0 has no installer.</p>
+        <!-- Keep the version separator in its own span so the CDN leaves package names intact. -->
 <pre><code class="lang-sh"># Proposed commands
-luma install geometry@1.2.0
+luma install geometry<span>@</span>1.2.0
 luma run</code></pre>
         <p>The installer would record the direct dependency in <code>luma.toml</code>. A separate <code>luma.lock</code> file would pin the exact versions, sources and checksums of the entire dependency tree. Commit both files.</p>
 <pre><code class="lang-toml">[dependencies]
@@ -67,9 +68,9 @@ println(area(6, 7));</code></pre>
         <h2 id="scripts"><a class="anchor" href="#scripts">Keep one-file scripts simple</a></h2>
         <p>For a standalone script, the proposed <code>--script</code> option would store its requirements in a comment at the top of the file. No project directory or global installation would be necessary.</p>
 <pre><code class="lang-sh"># Proposed script workflow
-luma install --script measure.lm geometry@1.2.0
+luma install --script measure.lm geometry<span>@</span>1.2.0
 luma measure.lm</code></pre>
-<pre><code class="lang-luma">// luma-deps: geometry@1.2.0
+<pre><code class="lang-luma">// luma-deps: geometry<span>@</span>1.2.0
 import { area } from "geometry";
 println(area(6, 7));</code></pre>
         <p>The installer would write <code>measure.lm.lock</code> next to the script. Share the lockfile to reproduce the full dependency tree. A reader could run <code>luma install --script measure.lm</code> to prepare a fresh machine. A script with no external dependencies would keep working as it does today.</p>
