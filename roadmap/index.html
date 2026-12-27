@@ -44,7 +44,7 @@
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
           <li><a href="#v0-10">Luma 0.10.0</a></li>
-          <li><a href="#packages">Package proposal</a></li>
+          <li><a href="#packages">Local packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
           <li><a href="#influences">Influences</a></li>
@@ -109,8 +109,8 @@
         <p>On x86_64 and ARM64 you can store structs and enums in vectors, return optional structs and pass closures to generic functions. The <a href="/learn/tour/#closures">tour</a> uses all three in one example. You can also chain calls with <code>|&gt;</code> and transform collections with <code>map</code>, <code>filter</code> and <code>reduce</code>.</p>
         <p>Linux ARM64 now supports <code>sync</code> and <code>epoll</code>. The full compiler includes a <a href="/learn/reference/#editor">language server</a> for diagnostics, completion, navigation and formatting. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.0">0.10.0 release</a> for downloads.</p>
 
-        <h3 id="packages">Proposal for package installation</h3>
-        <p>Today you can <a href="/learn/libraries/">import local files and link native libraries</a>. The <a href="/roadmap/packages/">package proposal</a> describes how projects and single-file scripts could install dependencies and reproduce a build with a lockfile. It has no scheduled release.</p>
+        <h3 id="packages">Local packages on main</h3>
+        <p>The development compiler supports <a href="/learn/libraries/#local"><code>luma install --path</code></a> for editable local libraries. The <a href="/roadmap/packages/">package proposal</a> covers remote sources, script dependencies and lockfiles.</p>
 
         <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/PopsukKlinmonta/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
 

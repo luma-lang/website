@@ -193,7 +193,7 @@ import * as net from "net";</code></pre>
           <li>Imports are scoped to the importing file and are not re-exported.</li>
           <li>Keep top-level executable statements in the main file.</li>
         </ul>
-        <p>For local modules, C headers, Rust archives and shared libraries, see <a href="/learn/libraries/">Using and writing libraries</a>. Luma 0.10.0 does not fetch packages.</p>
+        <p>For local modules, C headers, Rust archives and shared libraries, see <a href="/learn/libraries/">Using and writing libraries</a>. For a local dependency with the <strong>development compiler</strong>, run <a href="/learn/libraries/#local"><code>luma install --path ../geometry</code></a>. Check <code>luma help install</code> first. The 0.10.0 release predates this command.</p>
 
         <h2 id="builtins"><a class="anchor" href="#builtins">Builtins</a></h2>
         <div class="table-scroll">
@@ -271,7 +271,7 @@ import * as net from "net";</code></pre>
               <tr id="E0302"><td><code>E0302</code></td><td>Unknown function.</td><td>Define it, import it, or fix the spelling.</td></tr>
               <tr id="E0303"><td><code>E0303</code></td><td>Wrong number of arguments.</td><td>Match the function's parameters.</td></tr>
               <tr id="E0304"><td><code>E0304</code></td><td>Too many parameters (the limit is 6, and a slice counts as 2).</td><td>Use fewer parameters.</td></tr>
-              <tr id="E0305"><td><code>E0305</code></td><td>Imported file could not be opened.</td><td>Check the path shown in the error (relative to the importing file).</td></tr>
+              <tr id="E0305"><td><code>E0305</code></td><td>Cannot resolve an import or local package.</td><td>Check the file path relative to the importer or the <a href="/learn/libraries/#local">package path</a> relative to its manifest.</td></tr>
               <tr id="E0306"><td><code>E0306</code></td><td>Imported function does not exist or is not <code>export function</code>.</td><td>Check the name or mark the function <code>export function</code>.</td></tr>
               <tr id="E0401"><td><code>E0401</code></td><td>Type mismatch: in an assignment, an operator, a call, a return or a cast.</td><td>Make the types match, or convert with <code>as</code>.</td></tr>
               <tr id="E0402"><td><code>E0402</code></td><td>Integer literal doesn't fit its type, like <code>const a: u8 = 300;</code></td><td>Use a wider type.</td></tr>

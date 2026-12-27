@@ -43,6 +43,7 @@
         <p>On this page</p>
         <ol>
           <li><a href="#modules">Share a Luma function</a></li>
+          <li><a href="#local">Install a local package</a></li>
           <li><a href="#headers">Use a C header</a></li>
           <li><a href="#rust">Call Rust from Luma</a></li>
           <li><a href="#project">Link a library in a project</a></li>
@@ -71,7 +72,33 @@ println(area(6, 7));</code></pre>
 <pre class="out"><code class="lang-out">$ luma measure.lm
 42</code></pre>
         <p>Inside <code>geometry/src/main.lm</code> the same import would be <code>import { area } from "./area";</code>. Keep executable statements in the entry file. Luma compiles imported source along with it.</p>
-        <p class="note">To use someone else’s Luma code today, copy the module and its dependencies into your project, preserve their layout and import by path. Check the license before redistributing them. Luma 0.10.0 has no package installer. The <a href="/roadmap/packages/">package proposal</a> describes a possible future workflow.</p>
+        <p>With the 0.10.0 release, keep third-party modules and their dependencies together and import by path. Check the license before redistributing them.</p>
+
+        <h2 id="local"><a class="anchor" href="#local">Install a local package</a></h2>
+        <p class="note">This section uses the full compiler <a href="/learn/get-started/#build">built from main</a>. Run <code>luma help install</code> to check your build. The published 0.10.0 binaries predate this command.</p>
+        <p>Use the <code>geometry</code> project from the first example. In <code>geometry/luma.toml</code>, change the existing <code>[lib]</code> entry to point to the file that exports <code>area</code>. Add the section if your project was created with an older compiler.</p>
+<pre><code class="lang-toml">[lib]
+entry = "src/area.lm"</code></pre>
+        <p>Create an app next to the library. Run the installer from the app directory.</p>
+<pre><code class="lang-sh">luma new calculator
+(cd calculator &amp;&amp; luma install --path ../geometry)</code></pre>
+        <p>The installer reads the package name from <code>geometry/luma.toml</code>, checks the entry file and adds this line to <code>calculator/luma.toml</code>.</p>
+<pre><code class="lang-toml">[dependencies]
+geometry = { path = "../geometry" }</code></pre>
+        <p>Replace the app’s entry file and import the library by name.</p>
+        <figure class="code">
+          <figcaption>calculator/src/main.lm</figcaption>
+<pre><code class="lang-luma">import { area } from "geometry";
+println(area(6, 7));</code></pre>
+        </figure>
+<pre class="out"><code class="lang-out">$ (cd calculator &amp;&amp; luma run)
+42</code></pre>
+        <p>The app reads the source directly. Change <code>area.lm</code> and run the app again to pick up your edits. When sharing the app, include the library at the same relative path. To remove the dependency, delete its line from the app manifest and remove its imports.</p>
+        <ul>
+          <li>Each project resolves dependency paths from its own <code>luma.toml</code>. A library can depend on another local project. Only the app supplies native linker settings.</li>
+          <li>The dependency key sets the import name. If <code>geometry.lm</code> already exists beside your code, use <code>"./geometry"</code> for that file and choose another key such as <code>shapes</code> for the package.</li>
+          <li>The installer runs no package code. Git downloads, registry packages and lockfiles are <a href="/roadmap/packages/">proposed features</a>.</li>
+        </ul>
 
         <h2 id="headers"><a class="anchor" href="#headers">Use a C header</a></h2>
         <p>These native examples use Linux x86_64 and a C compiler available as <code>cc</code>. Luma cannot read a <code>.h</code> file directly. If the header declares an exported function, declare the matching signature in Luma and link the compiled implementation.</p>

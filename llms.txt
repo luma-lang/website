@@ -19,7 +19,7 @@ Key facts for generating correct Luma code:
 - On x86_64 and ARM64, use `(T) => U` for function types and `(x: i64) => x * 2` for a closure. Captures are by value. The pipe `x |> f` calls `f(x)`. Collections support `map`, `filter` and `reduce`. Vectors and optionals can hold structs, enums and closures.
 - Linux x86_64 and ARM64 support threads, channels, atomics and mutexes in `"sync"` and nonblocking sockets with `epoll` in `"net"`.
 - `luma lsp` starts the editor language server over standard input and output.
-- Import local `.lm` files by path. Luma does not install packages or read C headers. On Linux x86_64, declare C functions with `extern "C"` and link the compiled library. On Windows x64, name the DLL in the declaration.
+- Import local `.lm` files by path. The full compiler on `main` also supports `luma install --path DIR` for local projects. Check `luma help install` first. The published 0.10.0 compiler only supports file imports for external Luma code. Luma cannot read C headers. On Linux x86_64, declare C functions with `extern "C"` and link the compiled library. On Windows x64, name the DLL in the declaration.
 - Unsupported in 0.10.0 are `char`, binary literals, nested fixed arrays, returning fixed arrays, trait bounds, remote packages and Xtensa targets.
 
 ## Docs

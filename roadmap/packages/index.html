@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/roadmap/">Roadmap</a> /</p>
       <h1>Package installation proposal</h1>
-      <p class="lede">One command could install a library for a project or a single script. This proposal is still under discussion. For code that works in 0.10.0, see <a href="/learn/libraries/">Using and writing libraries</a>.</p>
+      <p class="lede">The full compiler built from main can <a href="/learn/libraries/#local">install a local project</a>. This proposal covers remote packages, lockfiles and single-file scripts. The 0.10.0 release supports <a href="/learn/libraries/#modules">imports by file path</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -85,13 +85,13 @@ println(area(6, 7));</code></pre>
         <p>For CI, <code>luma install --locked</code> would fail if the lockfile were missing or out of date. Add <code>--offline</code> to use cached packages only.</p>
 
         <h2 id="authors"><a class="anchor" href="#authors">Write and share a package</a></h2>
-        <p>Start with <code>luma new geometry --template lib</code>. A proposed <code>[lib]</code> section would name the public module. Its exported functions would be the package’s public interface.</p>
+        <p>With the full compiler built from main, start with <code>luma new geometry --template lib</code>. Set <code>entry</code> in the generated <code>[lib]</code> section to select the public module.</p>
 <pre><code class="lang-toml">[lib]
 entry = "src/area.lm"</code></pre>
-        <p>During development, a consumer could point the dependency at a sibling project. Changing the source would take effect on the next build.</p>
+        <p>A local consumer can run <code>luma install --path ../geometry</code>. It adds this declaration to the app’s manifest.</p>
 <pre><code class="lang-toml">[dependencies]
 geometry = { path = "../geometry" }</code></pre>
-        <p>A sensible first implementation would support local projects, then Git sources pinned to full commits. Registry downloads and publishing would come later. A path dependency is editable, so a locked release build would need a pinned source for it.</p>
+        <p>The next proposed step is Git sources pinned to full commits, followed by registry downloads and publishing. A path dependency is editable, so a locked release build would need a pinned source for it.</p>
 
         <h2 id="native"><a class="anchor" href="#native">Use C and Rust packages</a></h2>
         <p>A native package would expose an ordinary Luma module. Its author would maintain the <code>extern "C"</code> declarations, include a C wrapper for macros or inline functions when needed, and provide a compiled library or name a required system library for each supported target.</p>
