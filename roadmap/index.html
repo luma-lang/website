@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.1 features, supported platforms, release history and a proposal for installing packages.">
+  <meta name="description" content="Luma 0.10.2 features, supported platforms, release history and a proposal for installing packages.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-1">what changed in 0.10.1</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
+      <p class="lede">Read <a href="#v0-10-2">what changed in 0.10.2</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-1">Luma 0.10.1</a></li>
+          <li><a href="#v0-10-2">Luma 0.10.2</a></li>
           <li><a href="#packages">Local packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -112,6 +112,11 @@
         <h3 id="v0-10-1">0.10.1 · Editor fixes and local packages</h3>
         <p>With several files open, formatting now uses the text of the file you selected. Hover, go to definition and diagnostics also point to the right place after Unicode text. <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.1">Download 0.10.1</a> and restart the language server to pick up the fixes.</p>
         <p>The ARM64 compiler now updates vector lengths correctly after appends. On x86_64, reversing the two comparisons in an ASCII range check keeps the same optimized loop.</p>
+
+        <h3 id="v0-10-2">0.10.2 · Script arguments and editor completions</h3>
+        <p>You can <a href="/learn/get-started/#scripts">pass arguments to a script</a> or run a project with <code>luma run -- 8080</code>. The full Windows x64 compiler and the programs it builds preserve Unicode arguments and empty strings.</p>
+        <p>When you type a dot, the editor suggests fields and methods for that value. Go to definition follows edits in an imported file before you save it. The parser also accepts adjacent closing brackets in <code>Vec&lt;Result&lt;i64, str&gt;&gt;</code>.</p>
+        <p>On x86_64, equivalent trial division and decimal parsing loops now take similar time. The Linux benchmark runner timestamps checksum writes in the kernel so a delayed reader does not change the measurements. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.2">release notes</a>.</p>
 
         <h3 id="packages">Local packages</h3>
         <p>The full compiler supports <a href="/learn/libraries/#local"><code>luma install --path</code></a> for editable local libraries. The <a href="/roadmap/packages/">package proposal</a> covers remote sources, script dependencies and lockfiles.</p>
