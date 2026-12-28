@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Reference</h1>
-      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.5. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
+      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.6. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -79,12 +79,12 @@ luma --version | -V | -vV      # version (add -v / --verbose for host and CPUs)
 luma version                   # Go-style version line
 luma help [COMMAND]            # short help, or help for one command</code></pre>
         <p>Without <code>FILE</code>, <code>build</code>, <code>run</code> and <code>check</code> use the project in the current directory. <code>--release</code> keeps every overflow, bounds and division check, but shrinks the binary by reporting the function name on runtime errors instead of the exact line and column. Pass <code>--no-overflow-checks</code> to opt out of integer overflow traps (arithmetic wraps; bounds, division-by-zero and shift checks remain active).</p>
-        <p>On Linux x86_64, <code>--lib</code> builds a shared library. For standalone executables, <code>--tcp-spin N</code> tries up to <code>N</code> nonblocking TCP reads before waiting. The default is 0 and the maximum is 128. Use <code>--tcp-spin auto</code> for bursts on a dedicated CPU. It can reduce keep-alive latency at the cost of extra CPU time.</p>
+        <p>On Linux x86_64, <code>--lib</code> builds a shared library. For standalone executables, <code>--tcp-spin N</code> tries up to <code>N</code> nonblocking TCP reads before waiting. The default is 0 and the maximum is 128. Use <code>--tcp-spin auto</code> for bursts on a dedicated CPU. It can reduce keep-alive latency at the cost of extra CPU time. After 48 empty attempts, it skips extra probes for 256 µs from the start of the burst. See the <a href="/benchmarks/#http-106">CPU measurements</a>.</p>
 
         <h3 id="editor">Editor setup</h3>
         <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. After <code>import * as sockets from "net";</code>, typing <code>sockets.</code> lists the functions in <code>net</code>. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
 
-        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.5 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
+        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.6 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
 
         <h3>Templates</h3>
         <div class="table-scroll">
@@ -111,7 +111,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
 name = "hello_app"
 version = "0.1.0"
 edition = "2026"
-luma_version = "0.10.5"
+luma_version = "0.10.6"
 
 [build]
 target = "x86_64"
@@ -233,7 +233,7 @@ import * as net from "net";</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.10.5")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
+              <tr><td><code>@luma("0.10.6")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
               <tr><td><code>@packed</code></td><td>Pack fields of the following <code>struct</code> with 1-byte alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Turn off automatic parallelism.</td></tr>
