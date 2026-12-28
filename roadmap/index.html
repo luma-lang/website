@@ -25,7 +25,7 @@
           <li><a href="/learn/get-started/">Install</a></li>
           <li><a href="/benchmarks/">Benchmarks</a></li>
           <li><a href="/roadmap/" aria-current="page">Roadmap</a></li>
-          <li><a href="https://github.com/PopsukKlinmonta/luma">GitHub</a></li>
+          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -110,38 +110,38 @@
         <p>Linux ARM64 now supports <code>sync</code> and <code>epoll</code>. The full compiler includes a <a href="/learn/reference/#editor">language server</a> for diagnostics, completion, navigation and formatting.</p>
 
         <h3 id="v0-10-1">0.10.1 · Editor fixes and local packages</h3>
-        <p>With several files open, formatting now uses the text of the file you selected. Hover, go to definition and diagnostics also point to the right place after Unicode text. <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.1">Download 0.10.1</a> and restart the language server to pick up the fixes.</p>
+        <p>With several files open, formatting now uses the text of the file you selected. Hover, go to definition and diagnostics also point to the right place after Unicode text. <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.1">Download 0.10.1</a> and restart the language server to pick up the fixes.</p>
         <p>The ARM64 compiler now updates vector lengths correctly after appends. On x86_64, reversing the two comparisons in an ASCII range check keeps the same optimized loop.</p>
 
         <h3 id="v0-10-3">0.10.3 · Script arguments and editor completions</h3>
         <p>You can <a href="/learn/get-started/#scripts">pass arguments to a script</a> or run a project with <code>luma run -- 8080</code>. The full Windows x64 compiler and the programs it builds preserve Unicode arguments and empty strings.</p>
         <p>When you type a dot, the editor suggests fields and methods for that value. Go to definition follows edits in an imported file before you save it. The parser also accepts adjacent closing brackets in <code>Vec&lt;Result&lt;i64, str&gt;&gt;</code>.</p>
-        <p>On x86_64, equivalent trial division and decimal parsing loops now take similar time. The Linux benchmark runner timestamps checksum writes in the kernel so a delayed reader does not change the measurements. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.3">release notes</a>.</p>
+        <p>On x86_64, equivalent trial division and decimal parsing loops now take similar time. The Linux benchmark runner timestamps checksum writes in the kernel so a delayed reader does not change the measurements. See the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.3">release notes</a>.</p>
 
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
 
         <h3 id="v0-10-7">0.10.7 · HTTP health checks and vector arguments</h3>
         <p>Rebuild x86_64 programs that pass a vector to a slice parameter after another argument. Earlier versions could leave out the length and cause a crash.</p>
         <p>The Linux HTTP example now tries a nonblocking read as soon as it accepts a connection. It can send a complete reply without waiting for another event. On Linux x86_64, the compiler also recognizes TCP writes in branches that share a close.</p>
-        <p>See the <a href="/benchmarks/#http-107">measurements</a> and <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.7">release notes</a>.</p>
+        <p>See the <a href="/benchmarks/#http-107">measurements</a> and <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.7">release notes</a>.</p>
 
         <h3 id="v0-10-6">0.10.6 · TCP polling and split writes</h3>
         <p>On Linux x86_64, <code>--tcp-spin auto</code> spends less CPU time polling when clients pause. Luma also uses a temporary buffer when you only need the length of a short socket read. If a server writes headers and a body separately just before closing, the kernel can send them together.</p>
-        <p>See the <a href="/benchmarks/#http-106">measurements</a> and <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.6">release notes</a>.</p>
+        <p>See the <a href="/benchmarks/#http-106">measurements</a> and <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.6">release notes</a>.</p>
 
         <h3 id="v0-10-5">0.10.5 · Socket buffers and concurrent HTTP</h3>
         <p>Use <code>net.recvBytes</code> to read into a reusable byte buffer, including messages that contain zero bytes. On Linux, the new <a href="/learn/get-started/#scripts">health check server</a> handles other requests while a slow client finishes sending its headers.</p>
-        <p>On Linux x86_64, <code>--tcp-spin auto</code> can reduce the time a server waits for a burst of requests. It costs more CPU time on persistent connections. See the <a href="/benchmarks/#http-105">measurements</a> and <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.5">release notes</a>.</p>
+        <p>On Linux x86_64, <code>--tcp-spin auto</code> can reduce the time a server waits for a burst of requests. It costs more CPU time on persistent connections. See the <a href="/benchmarks/#http-105">measurements</a> and <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.5">release notes</a>.</p>
 
         <h3 id="v0-10-4">0.10.4 · Streaming, sockets and Unicode paths</h3>
         <p>The <a href="/learn/get-started/#scripts">HTTP example</a> now waits up to five seconds for request headers. You can change the deadline or let the server finish its current request before it exits. The new Logwatch example checks error and latency budgets from Nginx logs.</p>
         <p>Windows x64 programs can use Unicode file paths. On Linux and macOS ARM64, the runtime reuses memory for strings that stay inside one iteration of a <code>while</code> loop.</p>
-        <p>After a null check, you can call <code>.len()</code> on an optional string. Your editor can now suggest functions from imported built-in modules. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.4">release notes</a> for the arithmetic changes.</p>
+        <p>After a null check, you can call <code>.len()</code> on an optional string. Your editor can now suggest functions from imported built-in modules. See the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.4">release notes</a> for the arithmetic changes.</p>
 
         <h3 id="packages">Local packages</h3>
         <p>The full compiler supports <a href="/learn/libraries/#local"><code>luma install --path</code></a> for editable local libraries. The <a href="/roadmap/packages/">package proposal</a> covers remote sources, script dependencies and lockfiles.</p>
 
-        <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/PopsukKlinmonta/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
+        <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/luma-lang/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
 
         <h2 id="preview"><a class="anchor" href="#preview">Handling errors with Result</a></h2>
         <p>This example uses a default port when no value is supplied, then checks a port number. It prints <code>8080</code> twice. Change the argument of <code>checkPort</code> to <code>70000</code> to exercise the error path.</p>
@@ -214,7 +214,7 @@ function main() {
             </tbody>
           </table>
         </div>
-        <p>Want to help, or have an opinion on any of this? <a href="https://github.com/PopsukKlinmonta/luma/issues">Open an issue on GitHub.</a></p>
+        <p>Want to help, or have an opinion on any of this? <a href="https://github.com/luma-lang/luma/issues">Open an issue on GitHub.</a></p>
       </div>
     </div>
   </main>
@@ -227,8 +227,8 @@ function main() {
         <li><a href="/learn/get-started/">Install</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma">Source code</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma/issues">Report an issue</a></li>
+        <li><a href="https://github.com/luma-lang/luma">Source code</a></li>
+        <li><a href="https://github.com/luma-lang/luma/issues">Report an issue</a></li>
       </ul>
     </div>
   </footer>

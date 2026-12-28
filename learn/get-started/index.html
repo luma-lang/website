@@ -25,7 +25,7 @@
           <li><a href="/learn/get-started/" aria-current="page">Install</a></li>
           <li><a href="/benchmarks/">Benchmarks</a></li>
           <li><a href="/roadmap/">Roadmap</a></li>
-          <li><a href="https://github.com/PopsukKlinmonta/luma">GitHub</a></li>
+          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Getting started</h1>
-      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.7">0.10.7 release</a>. The self-hosted builds support a smaller set of language features.</p>
+      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.7">0.10.7 release</a>. The self-hosted builds support a smaller set of language features.</p>
     </div>
 
     <div class="prose">
@@ -57,7 +57,7 @@ sudo pacman -S git make binutils</code></pre>
       <p>If you want to try the boot sector example later, also install QEMU (<code>qemu-system-x86</code>).</p>
 
       <h2 id="build"><a class="anchor" href="#build">Build the compiler</a></h2>
-<pre><code class="lang-sh">git clone https://github.com/PopsukKlinmonta/luma.git
+<pre><code class="lang-sh">git clone https://github.com/luma-lang/luma.git
 cd luma
 make</code></pre>
       <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
@@ -107,11 +107,11 @@ println("Hello, " + name);</code></pre>
 Hello, Ada Lovelace
 $ luma greet.lm
 Hello, world</code></pre>
-      <p>For a local HTTP test, download <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.7/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
+      <p>For a local HTTP test, download <a href="https://github.com/luma-lang/luma/blob/v0.10.7/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
       <p>To keep the server running, use <code>luma http_server.lm 8080 --timeout-ms 1500 --stop-file stop.txt</code>. Clients have 1.5 seconds to send the entire header. Create <code>stop.txt</code> in the working directory to stop after the current client. Remove it before restarting.</p>
-      <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.7/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
-      <p>To check a service’s error budget, try <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.7/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
-      <p>For a larger example, the <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.7/examples/healthcheck">health checker</a> reads a config, checks worker progress and returns an exit code you can use in a scheduled task.</p>
+      <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/luma-lang/luma/tree/v0.10.7/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
+      <p>To check a service’s error budget, try <a href="https://github.com/luma-lang/luma/tree/v0.10.7/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
+      <p>For a larger example, the <a href="https://github.com/luma-lang/luma/tree/v0.10.7/examples/healthcheck">health checker</a> reads a config, checks worker progress and returns an exit code you can use in a scheduled task.</p>
 
       <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
       <p>For anything bigger than one file, create a project. If you've used Cargo, this will feel familiar.</p>
@@ -166,7 +166,7 @@ multicore = true</code></pre>
       <p>If you want to hack on the compiler, the repository has a test suite and benchmarks:</p>
 <pre><code class="lang-sh">make test
 make bench</code></pre>
-      <p>The <a href="https://github.com/PopsukKlinmonta/luma/blob/main/docs/architecture/overview.md">architecture overview</a> explains how the compiler is put together.</p>
+      <p>The <a href="https://github.com/luma-lang/luma/blob/main/docs/architecture/overview.md">architecture overview</a> explains how the compiler is put together.</p>
     </div>
 
     <nav class="pager" aria-label="Next page">
@@ -183,8 +183,8 @@ make bench</code></pre>
         <li><a href="/learn/get-started/">Install</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma">Source code</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma/issues">Report an issue</a></li>
+        <li><a href="https://github.com/luma-lang/luma">Source code</a></li>
+        <li><a href="https://github.com/luma-lang/luma/issues">Report an issue</a></li>
       </ul>
     </div>
   </footer>

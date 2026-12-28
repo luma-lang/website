@@ -25,7 +25,7 @@
           <li><a href="/learn/get-started/">Install</a></li>
           <li><a href="/benchmarks/" aria-current="page">Benchmarks</a></li>
           <li><a href="/roadmap/">Roadmap</a></li>
-          <li><a href="https://github.com/PopsukKlinmonta/luma">GitHub</a></li>
+          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -69,7 +69,7 @@
             </tbody>
           </table>
         </div>
-        <p>With four workers, throughput rose 23% here and 4% on a repeat. The change in p99 went in opposite directions. The one-core improvement held on both runs at 128 clients. <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.7/bench/compare/http#http-health-checks">Repeat the tests</a>.</p>
+        <p>With four workers, throughput rose 23% here and 4% on a repeat. The change in p99 went in opposite directions. The one-core improvement held on both runs at 128 clients. <a href="https://github.com/luma-lang/luma/tree/v0.10.7/bench/compare/http#http-health-checks">Repeat the tests</a>.</p>
         <h2 id="http-106">TCP polling in 0.10.6</h2>
         <p>Polling helps when the next request is already on its way. If a client pauses, the server can spend most of its CPU time checking an empty socket. In 0.10.6, <code>--tcp-spin auto</code> backs off after 48 empty probes.</p>
         <p>We pinned an echo server and client to separate cores on the Ryzen 9 5950X. Each request carried four bytes. The table shows median server CPU time per exchange over 40 paired rounds with automatic polling.</p>
@@ -83,7 +83,7 @@
             </tbody>
           </table>
         </div>
-        <p>With a 25 µs pause, throughput held near 25,650 exchanges per second. With a 10 µs pause, it fell about 1%. The default blocking reads used less CPU in all three cases. <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.6/bench/compare/http#time-between-requests">Repeat the tests</a>.</p>
+        <p>With a 25 µs pause, throughput held near 25,650 exchanges per second. With a 10 µs pause, it fell about 1%. The default blocking reads used less CPU in all three cases. <a href="https://github.com/luma-lang/luma/tree/v0.10.6/bench/compare/http#time-between-requests">Repeat the tests</a>.</p>
         <h2 id="http-105">HTTP in 0.10.5</h2>
         <p>How long does a health check take when another client pauses? We ran two Luma servers on a single core of the same Ryzen 9 5950X. One client paused for 100 ms before finishing its request. We measured the other 128 clients from connect to the end of the response. Each result is the median of 40 rounds on loopback.</p>
         <table>
@@ -93,9 +93,9 @@
             <tr><td>No pause</td><td>7.03 ms</td><td>7.14 ms</td></tr>
           </tbody>
         </table>
-        <p>In a separate test with one keep-alive client, <code>--tcp-spin auto</code> raised throughput from 70,517 to 87,449 requests per second and reduced p99 from 18.87 to 15.30 µs. Server CPU time rose from 5.61 to 9.49 µs per request. Results varied with 128 fresh connections. Polling is off by default. <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.5/bench/compare/http#slow-headers">Run both tests</a>.</p>
+        <p>In a separate test with one keep-alive client, <code>--tcp-spin auto</code> raised throughput from 70,517 to 87,449 requests per second and reduced p99 from 18.87 to 15.30 µs. Server CPU time rose from 5.61 to 9.49 µs per request. Results varied with 128 fresh connections. Polling is off by default. <a href="https://github.com/luma-lang/luma/tree/v0.10.5/bench/compare/http#slow-headers">Run both tests</a>.</p>
         <h2 id="remainder">Remainders in 0.10.4</h2>
-        <p>The <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.4/bench/race/kernels.py">integer arithmetic loop</a> takes a remainder by 1,000,003 on each of 650,000 iterations. On one pinned core of the same Ryzen 9 5950X, median time per call fell from 1.974 ms in 0.10.3 to 1.835 ms in 0.10.4. We ran 40 paired samples of 20 calls each with <code>--release --single-core</code> and overflow checks enabled.</p>
+        <p>The <a href="https://github.com/luma-lang/luma/blob/v0.10.4/bench/race/kernels.py">integer arithmetic loop</a> takes a remainder by 1,000,003 on each of 650,000 iterations. On one pinned core of the same Ryzen 9 5950X, median time per call fell from 1.974 ms in 0.10.3 to 1.835 ms in 0.10.4. We ran 40 paired samples of 20 calls each with <code>--release --single-core</code> and overflow checks enabled.</p>
         <h2 id="math-1c"><a class="anchor" href="#math-1c">Integer math: single-core</a></h2>
         <p>Five workloads run sequentially on one thread: trial-division primes up to 200,000, recursive <code>fib(34)</code>, Collatz steps for 1..200,000, Euclidean GCD sum over 600&times;600, and 300,000 modular exponentiations mod 10<sup>9</sup>+7 (verified checksum <code>337164071</code>). Median of 7 runs (3 for Python).</p>
         <div class="table-scroll">
@@ -244,8 +244,8 @@
         <p>The default Linux x86_64 build used eight workers for the accept loop. Compare it with other worker pools, and use the single-worker rows to compare one core. These tests measure a fixed response over loopback and exclude TLS and request parsing.</p>
 
         <h2 id="reproduce"><a class="anchor" href="#reproduce">Run it yourself</a></h2>
-        <p>The entire comparison harness lives in <a href="https://github.com/PopsukKlinmonta/luma/tree/main/bench/compare"><code>bench/compare/</code></a> in the repository:</p>
-<pre><code class="lang-sh">git clone https://github.com/PopsukKlinmonta/luma.git
+        <p>The entire comparison harness lives in <a href="https://github.com/luma-lang/luma/tree/main/bench/compare"><code>bench/compare/</code></a> in the repository:</p>
+<pre><code class="lang-sh">git clone https://github.com/luma-lang/luma.git
 cd luma
 make
 python3 bench/compare/run_all.py -n 7 --http-reqs 5000</code></pre>
@@ -261,8 +261,8 @@ python3 bench/compare/run_all.py -n 7 --http-reqs 5000</code></pre>
         <li><a href="/learn/get-started/">Install</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma">Source code</a></li>
-        <li><a href="https://github.com/PopsukKlinmonta/luma/issues">Report an issue</a></li>
+        <li><a href="https://github.com/luma-lang/luma">Source code</a></li>
+        <li><a href="https://github.com/luma-lang/luma/issues">Report an issue</a></li>
       </ul>
     </div>
   </footer>
