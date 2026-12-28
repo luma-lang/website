@@ -41,6 +41,7 @@
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#http-107">HTTP health checks in 0.10.7</a></li>
           <li><a href="#http-106">TCP polling in 0.10.6</a></li>
           <li><a href="#http-105">HTTP in 0.10.5</a></li>
           <li><a href="#remainder">Remainders in 0.10.4</a></li>
@@ -55,6 +56,20 @@
       </nav>
 
       <div class="prose">
+        <h2 id="http-107">HTTP health checks in 0.10.7</h2>
+        <p>The Linux health server used to register every client with epoll. It now tries one nonblocking read first. When a complete request is ready, it can parse the header in place and reply immediately. Clients that pause or reuse the connection still go through epoll.</p>
+        <p>We built each release’s example with its own compiler. Clients opened a new loopback connection for each GET and checked the whole JSON reply and EOF. These are medians over 40 pairs on a Ryzen 9 5950X running Linux x86_64.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cores / clients</th><th class="num">0.10.6 req/s</th><th class="num">0.10.7 req/s</th><th class="num">0.10.6 p99</th><th class="num">0.10.7 p99</th></tr></thead>
+            <tbody>
+              <tr><td>1 / 8</td><td class="num">39,920</td><td class="num">72,541</td><td class="num">377 µs</td><td class="num">270 µs</td></tr>
+              <tr><td>1 / 128</td><td class="num">39,745</td><td class="num">69,886</td><td class="num">11.49 ms</td><td class="num">9.59 ms</td></tr>
+              <tr><td>4 / 32</td><td class="num">105,166</td><td class="num">129,840</td><td class="num">549 µs</td><td class="num">581 µs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>With four workers, throughput rose 23% here and 4% on a repeat. The change in p99 went in opposite directions. The one-core improvement held on both runs at 128 clients. <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.7/bench/compare/http#http-health-checks">Repeat the tests</a>.</p>
         <h2 id="http-106">TCP polling in 0.10.6</h2>
         <p>Polling helps when the next request is already on its way. If a client pauses, the server can spend most of its CPU time checking an empty socket. In 0.10.6, <code>--tcp-spin auto</code> backs off after 48 empty probes.</p>
         <p>We pinned an echo server and client to separate cores on the Ryzen 9 5950X. Each request carried four bytes. The table shows median server CPU time per exchange over 40 paired rounds with automatic polling.</p>

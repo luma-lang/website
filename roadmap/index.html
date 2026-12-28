@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.6 features, supported platforms, release history and a proposal for installing packages.">
+  <meta name="description" content="Luma 0.10.7 features, supported platforms, release history and a proposal for installing packages.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-6">what changed in 0.10.6</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
+      <p class="lede">Read <a href="#v0-10-7">what changed in 0.10.7</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-6">Luma 0.10.6</a></li>
+          <li><a href="#v0-10-7">Luma 0.10.7</a></li>
           <li><a href="#packages">Local packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -119,6 +119,11 @@
         <p>On x86_64, equivalent trial division and decimal parsing loops now take similar time. The Linux benchmark runner timestamps checksum writes in the kernel so a delayed reader does not change the measurements. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.3">release notes</a>.</p>
 
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
+
+        <h3 id="v0-10-7">0.10.7 · HTTP health checks and vector arguments</h3>
+        <p>Rebuild x86_64 programs that pass a vector to a slice parameter after another argument. Earlier versions could leave out the length and cause a crash.</p>
+        <p>The Linux HTTP example now tries a nonblocking read as soon as it accepts a connection. It can send a complete reply without waiting for another event. On Linux x86_64, the compiler also recognizes TCP writes in branches that share a close.</p>
+        <p>See the <a href="/benchmarks/#http-107">measurements</a> and <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.7">release notes</a>.</p>
 
         <h3 id="v0-10-6">0.10.6 · TCP polling and split writes</h3>
         <p>On Linux x86_64, <code>--tcp-spin auto</code> spends less CPU time polling when clients pause. Luma also uses a temporary buffer when you only need the length of a short socket read. If a server writes headers and a body separately just before closing, the kernel can send them together.</p>
