@@ -34,13 +34,14 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Benchmarks &amp; safety checks</h1>
-      <p class="lede">These results are from Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
+      <p class="lede">The cross-language tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
     </div>
 
     <div class="with-toc">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#remainder">Remainders in 0.10.4</a></li>
           <li><a href="#math-1c">Math (single-core)</a></li>
           <li><a href="#math-mc">Math (multi-core)</a></li>
           <li><a href="#sort">Sorting</a></li>
@@ -52,6 +53,8 @@
       </nav>
 
       <div class="prose">
+        <h2 id="remainder">Remainders in 0.10.4</h2>
+        <p>The <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.4/bench/race/kernels.py">integer arithmetic loop</a> takes a remainder by 1,000,003 on each of 650,000 iterations. On one pinned core of the same Ryzen 9 5950X, median time per call fell from 1.974 ms in 0.10.3 to 1.835 ms in 0.10.4. We ran 40 paired samples of 20 calls each with <code>--release --single-core</code> and overflow checks enabled.</p>
         <h2 id="math-1c"><a class="anchor" href="#math-1c">Integer math: single-core</a></h2>
         <p>Five workloads run sequentially on one thread: trial-division primes up to 200,000, recursive <code>fib(34)</code>, Collatz steps for 1..200,000, Euclidean GCD sum over 600&times;600, and 300,000 modular exponentiations mod 10<sup>9</sup>+7 (verified checksum <code>337164071</code>). Median of 7 runs (3 for Python).</p>
         <div class="table-scroll">
@@ -177,7 +180,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Luma releases owned collections when they go out of scope. In the version measured here, allocated strings stay valid until the program exits. On x86_64, Luma 0.10.3 can also reclaim temporary strings at the end of each iteration of a single-threaded loop if the strings stay inside the loop.</p>
+        <p class="note">Luma releases owned collections when they go out of scope. In the version measured here, allocated strings stay valid until the program exits. Luma 0.10.4 can reuse temporary strings that stay within one iteration on x86_64 and in eligible ARM64 <code>while</code> loops on Linux and macOS.</p>
 
         <h2 id="http"><a class="anchor" href="#http">HTTP/1.1 &amp; socket loopback</a></h2>
         <p>Minimal HTTP/1.1 servers returning the same 95-byte <code>200 OK</code> response (<code>Connection: close</code>) over loopback <code>127.0.0.1</code>, driven by a C <code>pthread</code> load generator (5,000 requests at 1 connection and 5,000 requests at 8 concurrent connections, verifying every body). Peak RSS is read from <code>/proc/&lt;pid&gt;/status</code> (<code>VmHWM</code>) after load.</p>

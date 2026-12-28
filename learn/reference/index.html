@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Reference</h1>
-      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.3. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
+      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.4. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -82,9 +82,9 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
         <p>On Linux x86_64, <code>--lib</code> builds a shared library. For standalone executables, <code>--tcp-spin N</code> tries up to <code>N</code> nonblocking TCP reads before waiting. The default is 0 and the maximum is 128.</p>
 
         <h3 id="editor">Editor setup</h3>
-        <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
+        <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. After <code>import * as sockets from "net";</code>, typing <code>sockets.</code> lists the functions in <code>net</code>. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
 
-        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.3 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
+        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.4 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
 
         <h3>Templates</h3>
         <div class="table-scroll">
@@ -111,7 +111,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
 name = "hello_app"
 version = "0.1.0"
 edition = "2026"
-luma_version = "0.10.3"
+luma_version = "0.10.4"
 
 [build]
 target = "x86_64"
@@ -217,7 +217,7 @@ import * as net from "net";</code></pre>
               <tr><td><code>xs.len()</code> / <code>s.slice()</code></td><td>Length for arrays/slices/<code>Vec</code>/strings, plus <code>s[i]: u8</code>, <code>s + t</code>, <code>slice(a, b)</code>, <code>split(delim)</code>, <code>startsWith</code>, <code>endsWith</code>, <code>contains</code>, <code>indexOf: i64?</code>.</td></tr>
               <tr><td><code>import * as fs from "fs"</code></td><td>Files and standard input: <code>readFile</code>, <code>writeFile</code>, <code>readBytes</code>, <code>writeBytes</code>, <code>writeExec</code>, <code>exists</code>, <code>remove</code>, <code>readLine</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
               <tr><td><code>import * as os from "os"</code></td><td>Process and environment functions: <code>argc</code>, <code>arg(i): str?</code>, <code>argStr(i): str</code>, <code>env(name): str?</code>, <code>nowMs</code>, <code>exit</code> (all hosted 64-bit &amp; 32-bit targets).</td></tr>
-              <tr><td><code>import * as net from "net"</code></td><td>TCP and UDP sockets on Linux, macOS and Windows. Linux x86_64 and ARM64 also support nonblocking sockets and <code>epoll</code>.</td></tr>
+              <tr><td><code>import * as net from "net"</code></td><td>TCP and UDP sockets on Linux, macOS and Windows. On Linux and macOS x86_64 and ARM64 and on Windows x64, <code>net.waitReadable(fd, timeoutMs)</code> returns 1 for readiness (including peer closure), 0 on timeout or a negative number on error. Linux x86_64 and ARM64 also support nonblocking sockets and <code>epoll</code>.</td></tr>
               <tr><td><code>import * as sync from "sync"</code></td><td>Threads (<code>spawn</code> and <code>join</code>), atomics, mutexes and channels on Linux x86_64 and ARM64.</td></tr>
               <tr><td><code>asm(insns)</code></td><td>Emit native inline assembly instructions (x86_64/kernel, ARM64, RISC-V 64/32, ARM Cortex-M). Unsafe.</td></tr>
               <tr><td><code>inb(port)</code>, <code>outb(port, val)</code></td><td>x86 hardware port I/O (<code>in al, dx</code> / <code>out dx, al</code>). Unsafe, x86/x86_64 targets only.</td></tr>
@@ -233,7 +233,7 @@ import * as net from "net";</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.10.3")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
+              <tr><td><code>@luma("0.10.4")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
               <tr><td><code>@packed</code></td><td>Pack fields of the following <code>struct</code> with 1-byte alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Turn off automatic parallelism.</td></tr>

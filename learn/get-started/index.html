@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Getting started</h1>
-      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.3">0.10.3 release</a>. The self-hosted builds support a smaller set of language features.</p>
+      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.4">0.10.4 release</a>. The self-hosted builds support a smaller set of language features.</p>
     </div>
 
     <div class="prose">
@@ -62,7 +62,7 @@ cd luma
 make</code></pre>
       <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
 <pre class="out"><code class="lang-out">$ ./build/luma --version
-luma 0.10.3 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
+luma 0.10.4 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
       <p>The commit and date depend on your checkout. Run <code>luma -vV</code> for the host architecture and CPU count.</p>
 
       <h3 id="path">Put it on your <code>PATH</code></h3>
@@ -107,8 +107,10 @@ println("Hello, " + name);</code></pre>
 Hello, Ada Lovelace
 $ luma greet.lm
 Hello, world</code></pre>
-      <p>For a local HTTP test, download <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.3/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
-      <p>For a larger example, the <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.3/examples/healthcheck">health checker</a> reads a config, checks worker progress and returns an exit code you can use in a scheduled task.</p>
+      <p>For a local HTTP test, download <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.4/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
+      <p>To keep the server running, use <code>luma http_server.lm 8080 --timeout-ms 1500 --stop-file stop.txt</code>. Clients have 1.5 seconds to send the entire header. Create <code>stop.txt</code> in the working directory to stop after the current client. Remove it before restarting.</p>
+      <p>To check a service’s error budget, try <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.4/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
+      <p>For a larger example, the <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.4/examples/healthcheck">health checker</a> reads a config, checks worker progress and returns an exit code you can use in a scheduled task.</p>
 
       <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
       <p>For anything bigger than one file, create a project. If you've used Cargo, this will feel familiar.</p>
@@ -130,7 +132,7 @@ Hello from Luma!
 name = "hello_app"
 version = "0.1.0"
 edition = "2026"
-luma_version = "0.10.3"
+luma_version = "0.10.4"
 
 [build]
 target = "x86_64"
