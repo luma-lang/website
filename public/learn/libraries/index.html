@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Using and writing libraries · Luma</title>
-  <meta name="description" content="Install local or Git packages, call C and Rust from Luma, wrap a C header and load a Luma shared library from Python.">
+  <meta name="description" content="Install a package by name, from Git or from a local directory, call C and Rust from Luma, wrap a C header and load a Luma shared library from Python.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Using and writing libraries</h1>
-      <p class="lede">Share a function between files, install a package from Git or call a compiled library through its C interface. These examples use the full Luma 0.10.8 compiler.</p>
+      <p class="lede">Share a function between files, install a package by name or from Git or call a compiled library through its C interface. These examples use the full Luma 0.10.9 compiler.</p>
     </div>
 
     <div class="with-toc">
@@ -44,7 +44,7 @@
         <ol>
           <li><a href="#modules">Share a Luma function</a></li>
           <li><a href="#local">Install a local package</a></li>
-          <li><a href="#git">Install a Git package</a></li>
+          <li><a href="#git">Install from the catalog or Git</a></li>
           <li><a href="#headers">Use a C header</a></li>
           <li><a href="#rust">Call Rust from Luma</a></li>
           <li><a href="#project">Link a library in a project</a></li>
@@ -101,12 +101,12 @@ println(area(6, 7));</code></pre>
           <li>Local dependencies stay editable. Rebuild the application to pick up a change in the library.</li>
         </ul>
 
-        <h2 id="git"><a class="anchor" href="#git">Install a Git package</a></h2>
-        <p>You can share a library without publishing it to a registry. Choose an HTTPS repository and a full 40-character commit ID. For a repository with several packages, use <code>--subdir</code> to select the directory that contains the package’s <code>luma.toml</code>.</p>
+        <h2 id="git"><a class="anchor" href="#git">Install from the catalog or Git</a></h2>
+        <p>Run <code>luma install sqlite</code> inside a project to add SQLite. The full compiler looks up the default release in the <a href="https://github.com/luma-lang/library/tree/main/catalog">Luma library catalog</a>. To select an exact version, run <code>luma install sqlite<span>@</span>0.1.0</code>.</p>
         <p>Try the <a href="https://github.com/luma-lang/library/tree/4b167561fbef10313610298bd8af7e87c1a8d232/database/sqlite">experimental SQLite package</a> on Linux x86-64. You’ll need Git, a C compiler, SQLite development files and the SQLite command-line tool. On Ubuntu, install <code>git build-essential libsqlite3-dev sqlite3</code>.</p>
 <pre><code class="lang-sh">luma new scores
 cd scores
-luma install --git https://github.com/luma-lang/library.git --rev 4b167561fbef10313610298bd8af7e87c1a8d232 --subdir database/sqlite
+luma install sqlite
 sqlite3 players.db 'CREATE TABLE players(score INTEGER); INSERT INTO players VALUES (950), (1000), (1200);'</code></pre>
         <p>Append the following table to <code>scores/luma.toml</code>. The application links the system SQLite library.</p>
 <pre><code class="lang-toml">[dependencies.native]
@@ -120,9 +120,15 @@ switch (result) {
     case err(code): println(code);
 }</code></pre>
         <p>Run <code>luma run</code>. Two scores meet the threshold, so the program prints <code>2</code>.</p>
+
+        <h3 id="repository">Install from a team repository</h3>
+        <p>Your team can share packages directly through Git. Pick a tag, a branch or the full 40-character commit ID. If the package’s <code>luma.toml</code> is in a subdirectory, add <code>--subdir DIR</code>.</p>
+<pre><code class="lang-sh">luma install --git https://github.com/luma-lang/library.git --branch main --subdir database/sqlite</code></pre>
+        <p>This command picks the current commit on <code>main</code>. For a repository that tags its releases, replace <code>--branch main</code> with a tag such as <code>--tag v1.0.0</code>. Use <code>--rev COMMIT</code> when you already know the commit.</p>
+
         <h3 id="locked">Share the same dependencies</h3>
-        <p>Commit <code>luma.toml</code> and <code>luma.lock</code>. Keep <code>.luma/</code> out of Git. On a fresh checkout run <code>luma install --locked</code> before building. Add <code>--offline</code> to check an existing cache without fetching.</p>
-        <p>Locked installs require a matching lockfile and pinned sources throughout the project. For an upgrade, edit the revision in <code>luma.toml</code>, run <code>luma install</code> and review both files. Builds, checks and editor requests use the files on disk. Only the installer fetches code.</p>
+        <p>Luma records the exact commit in <code>luma.toml</code> and <code>luma.lock</code>. Commit both files. Keep <code>.luma/</code> out of Git. On a fresh checkout run <code>luma install --locked</code> before building. Add <code>--offline</code> to check an existing cache without fetching.</p>
+        <p>Locked installs require a matching lockfile and pinned sources throughout the project. Restoring a project keeps the saved commit even if a branch or the catalog changes. When you want to update, repeat the original command, such as <code>luma install sqlite</code>, and review the changes to both files. Builds, checks and editor requests use the files on disk. Only the installer fetches code.</p>
 
         <h2 id="headers"><a class="anchor" href="#headers">Use a C header</a></h2>
         <p>These native examples use Linux x86_64 and a C compiler available as <code>cc</code>. Luma cannot read a <code>.h</code> file directly. If the header declares an exported function, declare the matching signature in Luma and link the compiled implementation.</p>

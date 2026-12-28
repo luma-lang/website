@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.8 features, supported platforms, release history and a proposal for a package registry.">
+  <meta name="description" content="Luma 0.10.9 features, supported platforms, release history and a proposal for a package registry.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-8">what changed in 0.10.8</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
+      <p class="lede">Read <a href="#v0-10-9">what changed in 0.10.9</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-8">Luma 0.10.8</a></li>
+          <li><a href="#v0-10-9">Luma 0.10.9</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -120,6 +120,10 @@
 
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
 
+        <h3 id="v0-10-9">0.10.9 · Install packages by name</h3>
+        <p>Try <a href="/learn/libraries/#git"><code>luma install sqlite</code></a> or choose an exact version with <code>luma install sqlite<span>@</span>0.1.0</code>. You can also select a Git tag or branch. Luma saves the commit so a teammate gets the same code even after the branch moves.</p>
+        <p>Read the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.9">release notes</a>.</p>
+
         <h3 id="v0-10-8">0.10.8 · Git packages and lockfiles</h3>
         <p>Install a library from a full Git commit and choose its package directory with <code>--subdir</code>. Commit <code>luma.lock</code> to restore the same sources in CI. The <a href="/learn/libraries/#git">SQLite example</a> shows the workflow from installation to a parameterized query.</p>
         <p>Read the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.8">release notes</a>.</p>
@@ -143,7 +147,7 @@
         <p>After a null check, you can call <code>.len()</code> on an optional string. Your editor can now suggest functions from imported built-in modules. See the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.4">release notes</a> for the arithmetic changes.</p>
 
         <h3 id="packages">Packages</h3>
-        <p>Use <a href="/learn/libraries/#local">local dependencies</a> while developing a package or <a href="/learn/libraries/#git">pin a Git commit</a> to share it. The <a href="/roadmap/packages/">package proposal</a> covers registry publishing and standalone scripts.</p>
+        <p>Use <a href="/learn/libraries/#local">local dependencies</a> while developing a package or <a href="/learn/libraries/#git">install a release by name or from Git</a> to share it. The <a href="/roadmap/packages/">package proposal</a> covers registry publishing and standalone scripts.</p>
 
         <p class="note">For a detailed list of changes by version, see the <a href="https://github.com/luma-lang/luma/blob/main/docs/architecture/roadmap.md">compiler roadmap</a>.</p>
 

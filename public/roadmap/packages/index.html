@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/roadmap/">Roadmap</a> /</p>
       <h1>Registry and script proposal</h1>
-      <p class="lede">Luma 0.10.8 supports <a href="/learn/libraries/#git">pinned Git dependencies and lockfiles</a>. Registry packages and single-file script installation are proposals.</p>
+      <p class="lede">Luma 0.10.9 supports <a href="/learn/libraries/#git">catalog releases, Git dependencies and lockfiles</a>. Public registry publishing and single-file script installation are proposals.</p>
     </div>
 
     <div class="with-toc">
@@ -52,18 +52,16 @@
 
       <div class="prose">
         <h2 id="project"><a class="anchor" href="#project">Install a project library</a></h2>
-        <p>Suppose the author of the <code>geometry</code> module publishes version 1.2.0. In this design, <code>luma install</code> would add it to the current project and fetch its dependencies.</p>
-        <!-- Keep the version separator in its own span so the CDN leaves package names intact. -->
-<pre><code class="lang-sh"># Proposed commands
-luma install geometry<span>@</span>1.2.0
-luma run</code></pre>
-        <p>The installer would record the direct dependency in <code>luma.toml</code>. A separate <code>luma.lock</code> file would pin the exact versions, sources and checksums of the entire dependency tree. Commit both files.</p>
-<pre><code class="lang-toml">[dependencies]
+        <p>Today you can install <code>sqlite</code> from the <a href="https://github.com/luma-lang/library/tree/main/catalog">library catalog</a>. Each version points to a Git commit. To add a package, the author proposes a catalog entry through a pull request.</p>
+<pre><code class="lang-sh">luma install sqlite<span>@</span>0.1.0
+luma install --locked</code></pre>
+        <p>A public registry would let authors publish their own releases. A project could declare a version in <code>luma.toml</code> and keep the exact sources and checksums in <code>luma.lock</code>. For example, a future release of the <code>geometry</code> module could appear in a manifest like this.</p>
+<pre><code class="lang-toml"># Proposed registry syntax
+[dependencies]
 geometry = "1.2.0"</code></pre>
-        <p>A project could then import the package by name. A local module would keep its relative path, such as <code>"./area"</code>.</p>
+        <p>Imports would use the existing package name syntax. If two dependencies required incompatible versions, the installer would show both dependency paths.</p>
 <pre><code class="lang-luma">import { area } from "geometry";
 println(area(6, 7));</code></pre>
-        <p>For a first release, version numbers would mean exact versions. Running <code>luma install</code> with no arguments would restore the locked versions. Upgrading would require an explicit change. If two dependencies required incompatible versions, the installer would show both dependency paths.</p>
 
         <h2 id="scripts"><a class="anchor" href="#scripts">Keep one-file scripts simple</a></h2>
         <p>For a standalone script, the proposed <code>--script</code> option would store its requirements in a comment at the top of the file. No project directory or global installation would be necessary.</p>
@@ -91,13 +89,13 @@ entry = "src/area.lm"</code></pre>
         <p>A local consumer can run <code>luma install --path ../geometry</code>. It adds this declaration to the app’s manifest.</p>
 <pre><code class="lang-toml">[dependencies]
 geometry = { path = "../geometry" }</code></pre>
-        <p>Authors can already <a href="/learn/libraries/#git">share a package by Git commit</a>. A registry would let them publish numbered releases.</p>
+        <p>Authors can already <a href="/learn/libraries/#git">share a package by Git tag, branch or commit</a>.</p>
 
         <h2 id="native"><a class="anchor" href="#native">Use C and Rust packages</a></h2>
         <p>A native package would expose an ordinary Luma module. Its author would maintain the <code>extern "C"</code> declarations, include a C wrapper for macros or inline functions when needed, and provide a compiled library or name a required system library for each supported target.</p>
         <p>The installer would check the target OS, architecture and ABI before linking a binary. The lockfile would include its checksum. Installing a package would never run arbitrary build scripts. A missing native requirement should name the component and the target that needs it.</p>
         <p>Header translation could be a separate, optional authoring tool. It would produce reviewable declarations, flag unsupported C constructs and leave ownership and pointer lifetimes to the author. People using the package would import its Luma module.</p>
-        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.8.</a></p>
+        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.9.</a></p>
       </div>
     </div>
   </main>
