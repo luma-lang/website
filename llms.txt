@@ -43,6 +43,6 @@ Key facts for generating correct Luma code:
 ## Optional
 
 - [FFI](/ai/parts/ffi.md): `extern "C"` / `export "C"` float ABI, `--lib` `.so` libraries, callbacks, `addrOf`/`fnPtr`, `-l`/`-L` linking, and `[dependencies.native]`
-- [VS Code Extension](https://github.com/blueskychan-dev/luma-vscode): syntax highlighting, live `luma check` diagnostics, Format on Save (`luma fmt`), Run Tests (`luma test`), Build Shared Library, completions, snippets
+- [VS Code Extension](https://github.com/luma-lang/luma-vscode): syntax highlighting, live `luma check` diagnostics, Format on Save (`luma fmt`), Run Tests (`luma test`), Build Shared Library, completions, snippets
 - [Everything in one file](/llms-full.txt): combined AI reference and grammar
 - [Source code](https://github.com/PopsukKlinmonta/luma): compiler, examples and tests
