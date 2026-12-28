@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.4 features, supported platforms, release history and a proposal for installing packages.">
+  <meta name="description" content="Luma 0.10.5 features, supported platforms, release history and a proposal for installing packages.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-4">what changed in 0.10.4</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
+      <p class="lede">Read <a href="#v0-10-5">what changed in 0.10.5</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for installing packages</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-4">Luma 0.10.4</a></li>
+          <li><a href="#v0-10-5">Luma 0.10.5</a></li>
           <li><a href="#packages">Local packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -119,6 +119,10 @@
         <p>On x86_64, equivalent trial division and decimal parsing loops now take similar time. The Linux benchmark runner timestamps checksum writes in the kernel so a delayed reader does not change the measurements. See the <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.3">release notes</a>.</p>
 
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
+
+        <h3 id="v0-10-5">0.10.5 · Socket buffers and concurrent HTTP</h3>
+        <p>Use <code>net.recvBytes</code> to read into a reusable byte buffer, including messages that contain zero bytes. On Linux, the new <a href="/learn/get-started/#scripts">health check server</a> handles other requests while a slow client finishes sending its headers.</p>
+        <p>On Linux x86_64, <code>--tcp-spin auto</code> can reduce the time a server waits for a burst of requests. It costs more CPU time on persistent connections. See the <a href="/benchmarks/#http-105">measurements</a> and <a href="https://github.com/PopsukKlinmonta/luma/releases/tag/v0.10.5">release notes</a>.</p>
 
         <h3 id="v0-10-4">0.10.4 · Streaming, sockets and Unicode paths</h3>
         <p>The <a href="/learn/get-started/#scripts">HTTP example</a> now waits up to five seconds for request headers. You can change the deadline or let the server finish its current request before it exits. The new Logwatch example checks error and latency budgets from Nginx logs.</p>

@@ -41,6 +41,7 @@
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#http-105">HTTP in 0.10.5</a></li>
           <li><a href="#remainder">Remainders in 0.10.4</a></li>
           <li><a href="#math-1c">Math (single-core)</a></li>
           <li><a href="#math-mc">Math (multi-core)</a></li>
@@ -53,6 +54,16 @@
       </nav>
 
       <div class="prose">
+        <h2 id="http-105">HTTP in 0.10.5</h2>
+        <p>How long does a health check take when another client pauses? We ran two Luma servers on a single core of the same Ryzen 9 5950X. One client paused for 100 ms before finishing its request. We measured the other 128 clients from connect to the end of the response. Each result is the median of 40 rounds on loopback.</p>
+        <table>
+          <thead><tr><th>First client</th><th>Serial script, p99</th><th>Linux event loop, p99</th></tr></thead>
+          <tbody>
+            <tr><td>100 ms pause</td><td>100.78 ms</td><td>7.11 ms</td></tr>
+            <tr><td>No pause</td><td>7.03 ms</td><td>7.14 ms</td></tr>
+          </tbody>
+        </table>
+        <p>In a separate test with one keep-alive client, <code>--tcp-spin auto</code> raised throughput from 70,517 to 87,449 requests per second and reduced p99 from 18.87 to 15.30 µs. Server CPU time rose from 5.61 to 9.49 µs per request. Results varied with 128 fresh connections. Polling is off by default. <a href="https://github.com/PopsukKlinmonta/luma/tree/v0.10.5/bench/compare/http#slow-headers">Run both tests</a>.</p>
         <h2 id="remainder">Remainders in 0.10.4</h2>
         <p>The <a href="https://github.com/PopsukKlinmonta/luma/blob/v0.10.4/bench/race/kernels.py">integer arithmetic loop</a> takes a remainder by 1,000,003 on each of 650,000 iterations. On one pinned core of the same Ryzen 9 5950X, median time per call fell from 1.974 ms in 0.10.3 to 1.835 ms in 0.10.4. We ran 40 paired samples of 20 calls each with <code>--release --single-core</code> and overflow checks enabled.</p>
         <h2 id="math-1c"><a class="anchor" href="#math-1c">Integer math: single-core</a></h2>
