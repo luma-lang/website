@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Getting started</h1>
-      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.10">0.10.10 release</a>. The self-hosted builds support a smaller set of language features.</p>
+      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.11">0.10.11 release</a>. The self-hosted builds support a smaller set of language features.</p>
     </div>
 
     <div class="prose">
@@ -62,7 +62,7 @@ cd luma
 make</code></pre>
       <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
 <pre class="out"><code class="lang-out">$ ./build/luma --version
-luma 0.10.10 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
+luma 0.10.11 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
       <p>The commit and date depend on your checkout. Run <code>luma -vV</code> for the host architecture and CPU count.</p>
 
       <h3 id="path">Put it on your <code>PATH</code></h3>
@@ -107,28 +107,34 @@ println("Hello, " + name);</code></pre>
 Hello, Ada Lovelace
 $ luma greet.lm
 Hello, world</code></pre>
-      <p>For a local HTTP test, download <a href="https://github.com/luma-lang/luma/blob/v0.10.10/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
+      <p>For a local HTTP test, download <a href="https://github.com/luma-lang/luma/blob/v0.10.11/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
       <p>To keep the server running, use <code>luma http_server.lm 8080 --timeout-ms 1500 --stop-file stop.txt</code>. Clients have 1.5 seconds to send the entire header. Create <code>stop.txt</code> in the working directory to stop after the current client. Remove it before restarting.</p>
-      <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/luma-lang/luma/tree/v0.10.10/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
-      <p>To check a service’s error budget, try <a href="https://github.com/luma-lang/luma/tree/v0.10.10/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
+      <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
+      <p>To check a service’s error budget, try <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
       <h2 id="watch"><a class="anchor" href="#watch">Watch a Linux worker</a></h2>
-      <p>From a Luma source checkout, open the <a href="https://github.com/luma-lang/luma/tree/v0.10.10/examples/healthcheck">Healthcheck project</a> and run its tests. Use the full compiler on Linux x86-64.</p>
+      <p>From a Luma source checkout, open the <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/healthcheck">Healthcheck project</a> and run its tests. Use the full compiler on Linux x86-64.</p>
       <figure class="code">
         <figcaption>Terminal</figcaption>
 <pre><code class="lang-sh">cd examples/healthcheck
 luma test
 luma run -- --check sample.conf</code></pre>
       </figure>
-      <p>Three tests should pass. The last command prints <code>valid config, 4 checks</code>. Try the <a href="https://github.com/luma-lang/luma/tree/v0.10.10/examples/healthcheck#exercise-a-stalled-worker">stalled worker exercise</a> to add a fourth test.</p>
+      <p>Three tests should pass. The last command prints <code>valid config, 4 checks</code>. Try the <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/healthcheck#exercise-a-stalled-worker">stalled worker exercise</a> to add a fourth test.</p>
       <p>To keep checking every five seconds, run the command below. The sample reports missing files until you create the worker’s status files. Stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
 <pre><code class="lang-sh">luma run -- --watch-ms 5000 --timeout-ms 4000 --json sample.conf</code></pre>
       <p>The watcher reports a malformed replacement config and keeps the last valid checks. The timeout is cooperative. It cannot interrupt a blocked filesystem call.</p>
 
+      <p>Try the <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/healthcheck#serve-a-health-report">local HTTP walkthrough</a>. Start the watcher with <code>--state-dir</code> and give the HTTP reader the same directory. Change the worker’s readiness file and watch <code>GET /health</code> switch from 200 to 503. Stop the watcher and the last report will expire.</p>
+      <p>To keep a history, run the <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/healthcheck/history">SQLite sampler</a> alongside the watcher. It uses a <a href="/learn/libraries/#transaction">transaction</a> to save the latest counts and prune old rows. The watcher and HTTP reader can run on their own.</p>
+
+      <p>To cross-build the one-shot command from Linux x86-64, use the <a href="https://github.com/luma-lang/luma/tree/main/examples/healthcheck#cross-build-the-command">build script on the main branch</a>. Run <code>python3 build_targets.py</code> in <code>examples/healthcheck</code>. It puts the Linux, Windows and macOS executables in separate target directories and checks their headers.</p>
+
       <h2 id="more-examples"><a class="anchor" href="#more-examples">Try a desktop app or boot a kernel</a></h2>
-      <p>Two newer examples are on the <a href="https://github.com/luma-lang/luma/tree/main/examples">main branch</a>. On Linux x86-64, run <code>make</code> at the repository root first.</p>
+      <p>From a <a href="https://github.com/luma-lang/luma/tree/main/examples">source checkout</a> on Linux x86-64, run <code>make</code> at the repository root first.</p>
       <ul>
-        <li>With GTK 3 development files installed, run <code>make -C examples/chat run</code> to open <a href="https://github.com/luma-lang/luma/tree/main/examples/chat">Luma Chat</a>. The demo keeps messages and drafts in the window. It works offline.</li>
-        <li>With QEMU installed, run <code>make -C examples/mini_os run</code> to <a href="https://github.com/luma-lang/luma/tree/main/examples/mini_os">boot a standalone kernel</a>. Use <code>make -C examples/mini_os test</code> to check the serial port and VGA screen without opening a window.</li>
+        <li>With GTK 3 development files installed, run <code>make -C examples/chat run</code> to open <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/chat">Luma Chat</a>. The demo keeps messages and drafts in the window. It works offline.</li>
+        <li>With GTK 3 and libsoup 3, open the <a href="https://github.com/luma-lang/luma/tree/main/examples/chat/live">shared chat room on the main branch</a>. Run a local server and connect two windows. Send a message, close one window and reconnect to see the last 100 messages. The project uses the <a href="/learn/libraries/#websocket">WebSocket package</a>.</li>
+        <li>With QEMU installed, run <code>make -C examples/mini_os run</code> to <a href="https://github.com/luma-lang/luma/tree/v0.10.11/examples/mini_os">boot a standalone kernel</a>. The kernel checks a pool of sixteen pages and updates a spinner on each fourth timer tick. Use <code>make -C examples/mini_os test</code> to check the serial port, clock and VGA screen without opening a window.</li>
       </ul>
 
       <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
@@ -151,7 +157,7 @@ Hello from Luma!
 name = "hello_app"
 version = "0.1.0"
 edition = "2026"
-luma_version = "0.10.10"
+luma_version = "0.10.11"
 
 [build]
 target = "x86_64"

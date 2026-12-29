@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Using and writing libraries</h1>
-      <p class="lede">Share a function between files, install a package by name or from Git or call a compiled library through its C interface. These examples use the full Luma 0.10.10 compiler.</p>
+      <p class="lede">Share a function between files, install a package by name or from Git or call a compiled library through its C interface. These examples use the full Luma 0.10.11 compiler.</p>
     </div>
 
     <div class="with-toc">
@@ -102,8 +102,8 @@ println(area(6, 7));</code></pre>
         </ul>
 
         <h2 id="git"><a class="anchor" href="#git">Install from the catalog or Git</a></h2>
-        <p>Run <code>luma install sqlite</code> inside a project to add SQLite. The full compiler looks up the default release in the <a href="https://github.com/luma-lang/library/tree/main/catalog">Luma library catalog</a>. To select an exact version, run <code>luma install sqlite<span>@</span>0.1.0</code>.</p>
-        <p>Try the <a href="https://github.com/luma-lang/library/tree/4b167561fbef10313610298bd8af7e87c1a8d232/database/sqlite">experimental SQLite package</a> on Linux x86-64. You’ll need Git, a C compiler, SQLite development files and the SQLite command-line tool. On Ubuntu, install <code>git build-essential libsqlite3-dev sqlite3</code>.</p>
+        <p>Run <code>luma install sqlite</code> inside a project to add SQLite. The full compiler looks up the default release in the <a href="https://github.com/luma-lang/library/tree/main/catalog">Luma library catalog</a>. To select an exact version, run <code>luma install sqlite<span>@</span>0.2.0</code>.</p>
+        <p>Try the <a href="https://github.com/luma-lang/library/tree/0d2638d980882664dd64733ca8ceaef738aecb2c/database/sqlite">experimental SQLite package</a> on Linux x86-64. You’ll need Git, a C compiler, SQLite development files and the SQLite command-line tool. On Ubuntu, install <code>git build-essential libsqlite3-dev sqlite3</code>.</p>
 <pre><code class="lang-sh">luma new scores
 cd scores
 luma install sqlite
@@ -120,6 +120,23 @@ switch (result) {
     case err(code): println(code);
 }</code></pre>
         <p>Run <code>luma run</code>. Two scores meet the threshold, so the program prints <code>2</code>.</p>
+
+        <h3 id="transaction">Write a score in a transaction</h3>
+        <p>With SQLite 0.2.0, replace the query in <code>src/main.lm</code> with this code. The SQL stays fixed. <code>bindInt</code> supplies the value for <code>?1</code>.</p>
+<pre><code class="lang-luma">import { batch, statement, bindInt, transaction } from "sqlite";
+
+let writes = batch();
+statement(writes, "INSERT INTO players(score) VALUES(?1)");
+bindInt(writes, 1350);
+switch (transaction("players.db", writes)) {
+    case ok(n): println(n);
+    case err(code): println(code);
+}</code></pre>
+        <p>Run <code>luma run</code> once. It prints <code>1</code> for the one committed statement. Run the previous query again and it should count three qualifying scores. Each additional insert adds another row.</p>
+        <p>For multiple changes, add each statement and its parameters to the same batch. If a statement fails, the changes roll back together. The <a href="https://github.com/luma-lang/luma/tree/main/examples/healthcheck/history">Healthcheck history project</a> uses this to insert a sample and trim old rows in a single transaction.</p>
+
+        <h3 id="websocket">Use WebSockets in a GTK app</h3>
+        <p>On Linux x86-64, <code>luma install websocket<span>@</span>0.1.0</code> adds a binding to libsoup 3. Run the <a href="https://github.com/luma-lang/library/tree/main/network/websocket">echo example</a> to connect an asynchronous client to a local listener and send a message. The same callbacks work in a GTK main loop. The listener uses IPv4 loopback. Clients can connect over TLS with <code>wss://</code>.</p>
 
         <h3 id="repository">Install from a team repository</h3>
         <p>Your team can share packages directly through Git. Pick a tag, a branch or the full 40-character commit ID. If the package’s <code>luma.toml</code> is in a subdirectory, add <code>--subdir DIR</code>.</p>
@@ -161,6 +178,7 @@ export function rectangleArea(w: i32, h: i32): i64 {
     }
 }</code></pre>
         </figure>
+        <p>In Luma 0.10.11, ordinary package exports stay local when linking native code. Use <code>export "C" function</code> for a symbol that a native caller must resolve by name. Direct <code>--obj</code> and <code>--target linux-kernel</code> builds also expose plain exports from the entry file.</p>
         <p>The module keeps the <code>unsafe</code> call in one place. Other files can import <code>rectangleArea</code> like any other Luma function.</p>
         <figure class="code">
           <figcaption>native.lm</figcaption>

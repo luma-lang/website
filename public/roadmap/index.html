@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.10 features, supported platforms, release history and a proposal for a package registry.">
+  <meta name="description" content="Luma 0.10.11 features, supported platforms, release history and a proposal for a package registry.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-10">what changed in 0.10.10</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
+      <p class="lede">Read <a href="#v0-10-11">what changed in 0.10.11</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -43,7 +43,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-10">Luma 0.10.10</a></li>
+          <li><a href="#v0-10-11">Luma 0.10.11</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -120,12 +120,16 @@
 
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
 
+        <h3 id="v0-10-11">0.10.11 · Native library linking</h3>
+        <p>Rebuild Linux x86-64 applications that link native code. Previously, importing a Luma function called <code>close</code> could cause GLib to call it in place of the system function. The compiler now keeps ordinary package exports local to the object. Use <code>export "C"</code> to expose a native symbol. Read the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.11">release notes</a> before rebuilding a shared library.</p>
+        <p>Try the <a href="/learn/get-started/#watch">HTTP health report</a>, save samples with <a href="/learn/libraries/#transaction">SQLite</a> or boot the <a href="/learn/get-started/#more-examples">QEMU kernel</a> and watch its timer interrupt handler update the screen.</p>
+
         <h3 id="v0-10-10">0.10.10 · Temporary strings in nested loops</h3>
         <p>Rebuild with the full compiler to pick up the memory fix. A Linux x86-64 program that made a million request labels in ten batches used 28 KiB of resident memory after the loop, down from 47,720 KiB with 0.10.9. Both versions counted 13,888,890 bytes.</p>
         <p>Try <a href="/learn/get-started/#watch">Healthcheck in watch mode</a> to monitor a worker, change the checks while it runs and stop it between samples. See the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.10">release notes</a> for the test and supported targets.</p>
 
         <h3 id="v0-10-9">0.10.9 · Install packages by name</h3>
-        <p>Try <a href="/learn/libraries/#git"><code>luma install sqlite</code></a> or choose an exact version with <code>luma install sqlite<span>@</span>0.1.0</code>. You can also select a Git tag or branch. Luma saves the commit so a teammate gets the same code even after the branch moves.</p>
+        <p>Try <a href="/learn/libraries/#git"><code>luma install sqlite</code></a> or choose an exact version with <code>luma install sqlite<span>@</span>0.2.0</code>. You can also select a Git tag or branch. Luma saves the commit so a teammate gets the same code even after the branch moves.</p>
         <p>Read the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.9">release notes</a>.</p>
 
         <h3 id="v0-10-8">0.10.8 · Git packages and lockfiles</h3>
