@@ -121,7 +121,7 @@
         <p>On Apple Silicon, <code>fs.readLine()</code> returns the last line even when it ends without a newline. This fix is included in 0.10.3. The 0.10.2 build failed testing before publication.</p>
 
         <h3 id="v0-10-11">0.10.11 · Native library linking</h3>
-        <p>Rebuild Linux x86-64 applications that link native code. Previously, importing a Luma function called <code>close</code> could cause GLib to call it in place of the system function. The compiler now keeps ordinary package exports local to the object. Use <code>export "C"</code> to expose a native symbol. Read the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.11">release notes</a> before rebuilding a shared library.</p>
+        <p>Rebuild Linux x86-64 applications that link native code. Previously, importing a Luma function called <code>close</code> could cause GLib to call it in place of the system function. The compiler now keeps ordinary package exports local to the object. Use <code>export "C"</code> to expose a native symbol. Read the <a href="https://github.com/luma-lang/luma/blob/v0.10.11/docs/releases/v0.10.11.md">release notes</a> before rebuilding a shared library.</p>
         <p>Try the <a href="/learn/get-started/#watch">HTTP health report</a>, save samples with <a href="/learn/libraries/#transaction">SQLite</a> or boot the <a href="/learn/get-started/#more-examples">QEMU kernel</a> and watch its timer interrupt handler update the screen.</p>
 
         <h3 id="v0-10-10">0.10.10 · Temporary strings in nested loops</h3>

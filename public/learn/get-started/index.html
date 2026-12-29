@@ -35,7 +35,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Getting started</h1>
-      <p class="lede">Build the full compiler from source or choose a download from the <a href="https://github.com/luma-lang/luma/releases/tag/v0.10.11">0.10.11 release</a>. The self-hosted builds support a smaller set of language features.</p>
+      <p class="lede">Build Luma 0.10.11 from the tagged source below or check <a href="https://github.com/luma-lang/luma/releases">available downloads</a> for your platform. Choose the full compiler to follow this guide. The self-hosted builds support a smaller set of language features.</p>
     </div>
 
     <div class="prose">
@@ -57,7 +57,7 @@ sudo pacman -S git make binutils</code></pre>
       <p>If you want to try the boot sector example later, also install QEMU (<code>qemu-system-x86</code>).</p>
 
       <h2 id="build"><a class="anchor" href="#build">Build the compiler</a></h2>
-<pre><code class="lang-sh">git clone https://github.com/luma-lang/luma.git
+<pre><code class="lang-sh">git clone --branch v0.10.11 https://github.com/luma-lang/luma.git
 cd luma
 make</code></pre>
       <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
