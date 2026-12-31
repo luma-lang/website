@@ -420,8 +420,38 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   border-top: 1px solid #313953;
 }
 .result b { color: #ffcd6f; }
+.collaboration {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(2.5rem, 4vw, 4rem);
+  border-top: var(--rule);
+}
+.collaboration p, .collaboration details, .collaboration pre { margin-top: 1rem; }
+.collaboration p { color: var(--color-ink-2); }
+.collaboration summary { color: var(--color-accent); font-weight: 600; cursor: pointer; }
+.collaboration summary:hover { text-decoration: underline; }
+.collaboration pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.illo { display: block; width: 100%; max-width: 30rem; height: auto; justify-self: end; }
+.illo .ground { stroke: var(--color-rule); stroke-width: 2; stroke-linecap: round; }
+.illo .line { fill: none; stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.illo .card { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 2.5; }
+.illo .face { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2.5; }
+.illo .body-h { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.illo .body-r { fill: var(--color-paper-3); stroke: var(--color-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.illo .ink { fill: var(--color-ink); }
+.illo .eye { fill: var(--color-paper); }
+.illo .dot { fill: var(--color-rule); }
+.illo .accent { fill: var(--color-accent); }
+.illo .code { fill: none; stroke-width: 5; stroke-linecap: round; }
+.illo .code.k { stroke: var(--color-syn-keyword); }
+.illo .code.t { stroke: var(--color-ink-3); }
+.illo .ok { fill: var(--color-ok); }
+.illo .tick { fill: none; stroke: var(--color-paper); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
 .reasons, .explore { padding-block: clamp(3rem, 4vw, 4rem); }
-.reasons h2, .explore h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); letter-spacing: -.035em; }
+.reasons h2, .collaboration h2, .explore h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); letter-spacing: -.035em; }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; margin-top: 2rem; }
 .columns h3 { font-size: 1.35rem; }
 .columns svg { width: 2.3rem; margin-bottom: .75rem; color: var(--color-accent); stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 2.1; fill: none; }
@@ -581,7 +611,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sky::after { background-size: 950px 100%; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .columns p { max-width: 54ch; margin-bottom: .6rem; }
-  .reasons, .explore .wrap { max-width: 38rem; }
+  .reasons, .collaboration, .explore .wrap { max-width: 38rem; }
+  .collaboration { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .illo { max-width: 22rem; justify-self: center; }
 }
 @media (max-width: 37rem) {
   .files { padding-inline: .25rem; min-height: 2.9rem; }

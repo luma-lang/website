@@ -81,7 +81,7 @@ println(p.x * p.x + p.y * p.y);</code></pre>
           <p>Compile straight to machine code. Run a single file or build a standalone executable for Linux, macOS or Windows.</p>
           <a href="/benchmarks/">Explore benchmarks <span>→</span></a>
         </div>
-        <div id="clear">
+        <div>
           <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 13 5v9q0 10-13 16Q5 27 5 17V8Z"/><path d="m12 17 4 4 8-8"/></svg>
           <h3>Safety by default</h3>
           <p>Catch array bounds errors and integer overflow, even in release builds. Use <code>unsafe</code> to work directly with memory.</p>
@@ -94,6 +94,68 @@ println(p.x * p.x + p.y * p.y);</code></pre>
           <a href="/learn/get-started/">Install Luma <span>→</span></a>
         </div>
       </div>
+    </section>
+    <section class="wrap collaboration" aria-labelledby="clear">
+      <div>
+        <h2 id="clear">Built for people and AI</h2>
+        <p>Read the <a href="/learn/tour/">language tour</a> as you write your first program. If you use a coding assistant, give it the <a href="/llms.txt">Luma guide for AI</a> or the <a href="/llms-full.txt">full reference</a> with the grammar and examples.</p>
+        <p>Use <code>luma check</code> to catch mistakes in code you write or generate. The compiler points to the line that needs attention.</p>
+        <details>
+          <summary>See how to fix a missing argument</summary>
+          <p>Save this as <code>area.lm</code>. The function needs a width and a height, but the call only supplies the width.</p>
+<pre><code class="lang-luma">function area(w: i64, h: i64): i64 {
+    return w * h;
+}
+
+println(area(3));</code></pre>
+          <p>Run <code>luma check area.lm</code>. The first two lines identify the problem and the call site.</p>
+<pre><code class="lang-out">error[E0303]: wrong number of arguments in function call
+  --&gt; area.lm:5:9</code></pre>
+          <p>Change the call to <code>area(3, 4)</code> and check it again. Now <code>luma area.lm</code> prints <code>12</code>.</p>
+        </details>
+      </div>
+      <svg class="illo" viewBox="0 0 480 296" role="img" aria-labelledby="illo-title">
+        <title id="illo-title">A human and a robot pointing at the same piece of code, which has passed its checks</title>
+        <line class="ground" x1="24" y1="272" x2="456" y2="272"/>
+
+        <!-- shared code -->
+        <rect class="card" x="172" y="28" width="136" height="148" rx="10"/>
+        <line class="line" x1="172" y1="54" x2="308" y2="54"/>
+        <circle class="dot" cx="188" cy="41" r="3.5"/>
+        <circle class="dot" cx="201" cy="41" r="3.5"/>
+        <circle class="dot" cx="214" cy="41" r="3.5"/>
+        <path class="code k" d="M190 76h20M204 94h20M204 130h20"/>
+        <path class="code t" d="M220 76h46M234 94h52M220 112h42M234 130h30M190 148h10"/>
+        <circle class="ok" cx="284" cy="152" r="13"/>
+        <path class="tick" d="M278 152l4.5 4.5 8-9"/>
+
+        <!-- human -->
+        <path class="body-h" d="M48 272v-24a48 42 0 0 1 96 0v24"/>
+        <circle class="face" cx="96" cy="170" r="28"/>
+        <path class="ink" d="M68.5 166a28 28 0 0 1 55.2-1.5c-15-3-27-10-35-20-4 10-10 17-20.2 21.5z"/>
+        <circle class="ink" cx="104" cy="174" r="2.8"/>
+        <circle class="ink" cx="117" cy="174" r="2.8"/>
+        <path class="line" d="M106 186q6 4 12 0"/>
+        <path class="line" d="M128 236q22-10 34-34"/>
+        <circle class="face" cx="164" cy="198" r="6"/>
+
+        <!-- robot -->
+        <path class="body-r" d="M336 272v-40a14 14 0 0 1 14-14h68a14 14 0 0 1 14 14v40"/>
+        <circle class="accent" cx="384" cy="243" r="6"/>
+        <path class="line" d="M362 243h8M398 243h8"/>
+        <rect class="ink" x="376" y="203" width="16" height="16"/>
+        <line class="line" x1="384" y1="142" x2="384" y2="124"/>
+        <circle class="accent" cx="384" cy="118" r="7"/>
+        <rect class="face" x="343" y="160" width="8" height="22" rx="3"/>
+        <rect class="face" x="417" y="160" width="8" height="22" rx="3"/>
+        <rect class="face" x="350" y="142" width="68" height="62" rx="12"/>
+        <rect class="ink" x="358" y="158" width="52" height="26" rx="8"/>
+        <circle class="eye" cx="369" cy="171" r="4.5"/>
+        <circle class="eye" cx="387" cy="171" r="4.5"/>
+        <path class="line" d="M375 194h18"/>
+        <path class="line" d="M340 236q-22-10-34-34"/>
+        <circle class="face" cx="316" cy="198" r="6"/>
+      </svg>
     </section>
     <section class="explore" aria-labelledby="try">
       <div class="wrap">
