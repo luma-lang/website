@@ -21,6 +21,20 @@ Edit the reference in [luma/docs/ai](https://github.com/luma-lang/luma/tree/main
 
 ## Deploy
 
-Maintainers with SSH access can run `make site-deploy SITE_HOST=user@host SITE_DIR=/path/to/site`. This checks the build and mirrors the output with rsync, removing obsolete files in the destination. Use a directory dedicated to the site.
+### Cloudflare Workers
 
-The build sets canonical URLs for `https://luma-lang.org`. Keep the previous host serving the site until HTTPS works on the new domain, including nested pages and the reference files. Then redirect requests from `luma.mindhas403.dev` and `www.luma-lang.org` to the same path and query on `luma-lang.org`.
+The `luma-website` Worker serves `build/site/` at `luma-lang.org`. The `www` environment publishes a second Worker, `luma-website-www`, that redirects each request to the same path and query on the main site. Both use [static assets](https://developers.cloudflare.com/workers/static-assets/). Keep `www/_redirects` separate from the main site to avoid a redirect loop.
+
+With Wrangler 4 installed, check both configurations locally.
+
+```sh
+make check
+wrangler deploy --env="" --dry-run
+wrangler deploy --env=www --dry-run
+```
+
+To publish, sign in to the account with the active `luma-lang.org` zone and run `make cloudflare-deploy`. Cloudflare manages DNS and certificates for both [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Check HTTPS on the home page, `/learn/get-started/`, and `/llms-full.txt` before redirecting the old host, `luma.mindhas403.dev`. Preserve the path and query on that redirect too.
+
+### SSH
+
+Maintainers with SSH access can run `make site-deploy SITE_HOST=user@host SITE_DIR=/path/to/site`. This checks the build and mirrors the output with rsync, removing obsolete files in the destination. Use a directory dedicated to the site.
