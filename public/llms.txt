@@ -2,6 +2,9 @@
 
 Luma 0.10.11 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
 
+This reference describes the [MIT-licensed 0.10.11 release](https://github.com/luma-lang/luma/blob/v0.10.11/LICENSE).
+For the development compiler, see [licensing and runtime terms](https://github.com/luma-lang/luma/blob/main/NOTICE).
+
 Key facts for generating correct Luma code:
 
 - The full compiler accepts `luma file.lm 8080` or `luma run -- 8080`. The source path is `os.argStr(0)` and the first program argument is `os.argStr(1)`.

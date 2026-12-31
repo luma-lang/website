@@ -50,7 +50,7 @@ for file, page in pages.items():
 for file in ROOT.rglob("*"):
     if file.suffix in (".html", ".md", ".txt") and PREVIOUS.encode() in file.read_bytes():
         errors.append(f"{file}: contains a link to {PREVIOUS}")
-for name in ("index.html", "404.html", "ai/README.md", "llms.txt", "llms-full.txt"):
+for name in ("index.html", "404.html", "LICENSE.txt", "ai/LICENSE.txt", "ai/README.md", "llms.txt", "llms-full.txt"):
     if not (ROOT / name).is_file():
         errors.append(f"Missing {name}")
 if errors:

@@ -23,6 +23,12 @@ def build(compiler):
     shutil.copytree("public", out)
     docs = out / "ai"
     shutil.copytree(compiler / "docs/ai", docs)
+    # The site and the reference can come from different releases.
+    shutil.copyfile("LICENSE", out / "LICENSE.txt")
+    reference_license = compiler / "LICENSES/MIT.txt"
+    if not reference_license.is_file():
+        reference_license = compiler / "LICENSE"
+    shutil.copyfile(reference_license, docs / "LICENSE.txt")
     # Older releases link to the previous domain. Keep the pinned checkout intact.
     for part in docs.rglob("*.md"):
         content = part.read_bytes()
