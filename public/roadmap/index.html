@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.11 features, supported platforms, release history and a proposal for a package registry.">
+  <meta name="description" content="Luma 0.10.12 features, supported platforms, release history and a proposal for a package registry.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,28 +14,12 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Luma home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
-        luma
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="/learn/">Learn</a></li>
-          <li><a href="/learn/get-started/">Install</a></li>
-          <li><a href="/benchmarks/">Benchmarks</a></li>
-          <li><a href="/roadmap/" aria-current="page">Roadmap</a></li>
-          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header -->
 
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-11">what changed in 0.10.11</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
+      <p class="lede">Read <a href="#v0-10-12">what changed in 0.10.12</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -44,7 +28,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-11">Luma 0.10.11</a></li>
+          <li><a href="#v0-10-12">Luma 0.10.12</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -124,6 +108,10 @@
         <h3 id="v0-10-11">0.10.11 · Native library linking</h3>
         <p>Rebuild Linux x86-64 applications that link native code. Previously, importing a Luma function called <code>close</code> could cause GLib to call it in place of the system function. The compiler now keeps ordinary package exports local to the object. Use <code>export "C"</code> to expose a native symbol. Read the <a href="https://github.com/luma-lang/luma/blob/v0.10.11/docs/releases/v0.10.11.md">release notes</a> before rebuilding a shared library.</p>
         <p>Try the <a href="/learn/get-started/#watch">HTTP health report</a>, save samples with <a href="/learn/libraries/#transaction">SQLite</a> or boot the <a href="/learn/get-started/#more-examples">QEMU kernel</a> and watch its timer interrupt handler update the screen.</p>
+
+        <h3 id="v0-10-12">0.10.12 · Error recovery and native builds</h3>
+        <p>Rebuild programs that recover from errors in loops or return borrowed containers by value on x86-64 and ARM64. This release also adds multi-target builds and more checks for integer overflow.</p>
+        <p><a href="https://github.com/luma-lang/luma/releases/tag/v0.10.12">Read the full notes and download Luma 0.10.12</a>. New projects use Edition 2026.</p>
 
         <h3 id="v0-10-10">0.10.10 · Temporary strings in nested loops</h3>
         <p>Rebuild with the full compiler to pick up the memory fix. A Linux x86-64 program that made a million request labels in ten batches used 28 KiB of resident memory after the loop, down from 47,720 KiB with 0.10.9. Both versions counted 13,888,890 bytes.</p>

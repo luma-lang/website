@@ -19,7 +19,9 @@ Open [127.0.0.1:8000](http://127.0.0.1:8000/). Run `make check` to rebuild
 
 ## Contributing
 
-Edit the pages in `public/` and run `make check` before opening a pull request.
+Edit the pages in `public/` and the shared navigation in `header.html`.
+The build inlines `theme.js` before loading styles so a saved theme applies
+on the first paint. Run `make check` before opening a pull request.
 After pulling a change to the compiler revision, run `git submodule update --init`.
 
 For reference changes, edit [docs/ai in the compiler repository](https://github.com/luma-lang/luma/tree/main/docs/ai).

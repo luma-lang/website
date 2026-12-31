@@ -14,29 +14,13 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Luma home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
-        luma
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="/learn/" aria-current="page">Learn</a></li>
-          <li><a href="/learn/get-started/">Install</a></li>
-          <li><a href="/benchmarks/">Benchmarks</a></li>
-          <li><a href="/roadmap/">Roadmap</a></li>
-          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header -->
 
   <main id="main" class="wrap">
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>A tour of Luma</h1>
-      <p class="lede">Learn the basics of Luma 0.10.11 with short programs. Start with a single line, then pass functions as arguments, share code between files and handle errors.</p>
+      <p class="lede">Learn the basics of Luma 0.10.12 with short programs. Start with a single line, then pass functions as arguments, share code between files and handle errors.</p>
     </div>
 
     <div class="with-toc">
@@ -384,7 +368,7 @@ println(fib(30));   // 832040</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.10.11")</code></td><td>This file needs at least this compiler version.</td></tr>
+              <tr><td><code>@luma("0.10.12")</code></td><td>This file needs at least this compiler version.</td></tr>
               <tr><td><code>@packed</code></td><td>Pack the following <code>struct</code> with 1-byte field alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Disable automatic parallelism for this file.</td></tr>

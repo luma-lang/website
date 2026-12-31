@@ -39,11 +39,17 @@ def build(compiler):
     for asset in ASSETS:
         digest.update((out / asset[1:]).read_bytes())
     key = digest.hexdigest()[:8]
+    # Restore the saved theme before the stylesheet is applied.
+    theme = Path("theme.js").read_text(encoding="utf-8").strip()
+    header = Path("header.html").read_text(encoding="utf-8").strip()
     for page in out.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
+        current = "/" + page.relative_to(out).as_posix().removesuffix("index.html")
+        link = f'href="{current}"'
+        html = html.replace("<!-- site-header -->", header.replace(link, link + ' aria-current="page"'))
+        html = html.replace('<link rel="stylesheet"', f'<script>{theme}</script>\n  <link rel="stylesheet"')
         if page.name == "index.html":
-            path = page.relative_to(out).as_posix().removesuffix("index.html")
-            canonical = f'<link rel="canonical" href="{BASE}/{quote(path)}">'
+            canonical = f'<link rel="canonical" href="{BASE}{quote(current)}">'
             html = html.replace("</head>", f"  {canonical}\n</head>")
         for asset in ASSETS:
             html = html.replace(f'{asset}"', f'{asset}?v={key}"')

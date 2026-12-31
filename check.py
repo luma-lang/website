@@ -13,12 +13,20 @@ class Page(HTMLParser):
     def __init__(self, file):
         super().__init__()
         self.ids = set()
+        self.controls = set()
+        self.themes = 0
         self.links = []
         self.canonicals = []
         self.feed(file.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        if tag == "button":
+            button = dict(attrs)
+            if button.get("role") == "switch" and button.get("aria-label") == "Dark mode":
+                self.themes += 1
+            if button.get("aria-controls"):
+                self.controls.add(button["aria-controls"])
         if tag == "link":
             link = dict(attrs)
             if link.get("rel") == "canonical":
@@ -33,6 +41,10 @@ class Page(HTMLParser):
 pages = {file: Page(file) for file in ROOT.rglob("*.html")}
 errors = []
 for file, page in pages.items():
+    if page.themes != 1:
+        errors.append(f"{file} needs one theme switch")
+    for missing in page.controls - page.ids:
+        errors.append(f"{file} has a control with missing target {missing}")
     address = f"{BASE}/{quote(file.relative_to(ROOT).as_posix())}"
     expected = [urljoin(address, "./")] if file.name == "index.html" else []
     if page.canonicals != expected:

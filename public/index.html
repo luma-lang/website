@@ -14,396 +14,95 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Luma home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
-        luma
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="/learn/">Learn</a></li>
-          <li><a href="/learn/get-started/">Install</a></li>
-          <li><a href="/benchmarks/">Benchmarks</a></li>
-          <li><a href="/roadmap/">Roadmap</a></li>
-          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header -->
 
   <main id="main">
-    <div class="wrap hero">
-      <div class="hero-text">
-        <h1>Systems programming with TypeScript-style syntax</h1>
-        <p class="lede">Luma compiles to native code for Linux, macOS and Windows. Start with a single file, call a C library or build a boot sector that fits in 512 bytes.</p>
-        <div class="actions">
-          <a class="button" href="/learn/get-started/">Get started</a>
-          <a class="button quiet" href="/learn/tour/">Take the tour</a>
+    <div class="sky">
+      <div class="wrap hero">
+        <div class="hero-text">
+          <h1>Luma</h1>
+          <p>A systems programming language with TypeScript-style syntax that compiles directly to native code.</p>
+          <div class="actions">
+            <a class="button" href="/learn/get-started/">Get started <span aria-hidden="true">→</span></a>
+            <a class="button quiet" href="/learn/tour/">Take the tour</a>
+          </div>
+          <div class="release"><a href="https://github.com/luma-lang/luma/releases/tag/v0.10.12"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download v0.10.12</a><span>·</span><a href="/roadmap/#v0-10-12">Release notes</a></div>
         </div>
-        <p class="hero-status"><a href="/roadmap/#v0-10-11">Luma 0.10.11</a> · <a href="/learn/libraries/">Libraries</a> · <a href="https://github.com/luma-lang/luma-vscode">VS Code extension</a></p>
-      </div>
-
-      <div>
-        <figure class="code">
-          <figcaption>sort.lm</figcaption>
-<pre><code class="lang-luma">function insertionSort(xs: i64[]) {
-    for (const i of 1..xs.len()) {
-        const key = xs[i];
-        let j = i - 1;
-        while (j &gt;= 0 &amp;&amp; xs[j] &gt; key) {
-            xs[j + 1] = xs[j];
-            j -= 1;
-        }
-        xs[j + 1] = key;
-    }
+        <div class="editor" aria-label="Luma examples" role="group">
+          <div class="files">
+            <div role="group" aria-label="Choose an example" hidden>
+              <button type="button" aria-controls="hello" aria-pressed="true">hello.lm</button>
+              <button type="button" aria-controls="sum" aria-pressed="false">sum.lm</button>
+              <button type="button" aria-controls="point" aria-pressed="false">point.lm</button>
+            </div>
+            <button type="button" class="copy" title="Copy code" aria-label="Copy code" hidden>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg>
+            </button>
+            <span role="status"></span>
+          </div>
+          <div id="hello">
+<pre><code class="lang-luma">function greet(name: str) {
+    println(`Hello, ${name}!`);
 }
 
-function main() {
-    let data = [5, 3, 8, 1, 9, 2];
-    insertionSort(data);
-    for (const v of data) {
-        print(v);
-        print(" ");
-    }
-    println("");
-}</code></pre>
-        </figure>
-        <figure class="code">
-          <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma sort.lm
-1 2 3 5 8 9</code></pre>
-        </figure>
+greet("world");</code></pre>
+<pre class="result"><code><b>$</b> luma hello.lm
+Hello, world!</code></pre>
+          </div>
+          <div id="sum" hidden>
+<pre><code class="lang-luma">const scores = [12, 8, 15, 4];
+let total = 0;
+for (const score of scores) {
+    total += score;
+}
+println(total);</code></pre>
+<pre class="result"><code><b>$</b> luma sum.lm
+39</code></pre>
+          </div>
+          <div id="point" hidden>
+<pre><code class="lang-luma">struct Point {
+    x: i64;
+    y: i64;
+}
+const p = Point { x: 3, y: 4 };
+println(p.x * p.x + p.y * p.y);</code></pre>
+<pre class="result"><code><b>$</b> luma point.lm
+25</code></pre>
+          </div>
+        </div>
       </div>
     </div>
-
-    <section class="section" aria-labelledby="clear">
-      <div class="wrap">
-        <div class="feature-head">
-          <div>
-            <h2 id="clear">Built for people and AI</h2>
-            <p class="section-intro">Whether you write code yourself or use an AI assistant, you can run <code>luma check</code> to catch mistakes. The compiler points to the line that needs attention and suggests a fix.</p>
-          </div>
-          <svg class="illo" viewBox="0 0 480 296" role="img" aria-labelledby="illo-title">
-            <title id="illo-title">A human and a robot pointing at the same piece of code, which has passed its checks</title>
-            <line class="ground" x1="24" y1="272" x2="456" y2="272"/>
-
-            <!-- shared code -->
-            <rect class="card" x="172" y="28" width="136" height="148" rx="10"/>
-            <line class="line" x1="172" y1="54" x2="308" y2="54"/>
-            <circle class="dot" cx="188" cy="41" r="3.5"/>
-            <circle class="dot" cx="201" cy="41" r="3.5"/>
-            <circle class="dot" cx="214" cy="41" r="3.5"/>
-            <path class="code k" d="M190 76h20M204 94h20M204 130h20"/>
-            <path class="code t" d="M220 76h46M234 94h52M220 112h42M234 130h30M190 148h10"/>
-            <circle class="ok" cx="284" cy="152" r="13"/>
-            <path class="tick" d="M278 152l4.5 4.5 8-9"/>
-
-            <!-- human -->
-            <path class="body-h" d="M48 272v-24a48 42 0 0 1 96 0v24"/>
-            <circle class="face" cx="96" cy="170" r="28"/>
-            <path class="ink" d="M68.5 166a28 28 0 0 1 55.2-1.5c-15-3-27-10-35-20-4 10-10 17-20.2 21.5z"/>
-            <circle class="ink" cx="104" cy="174" r="2.8"/>
-            <circle class="ink" cx="117" cy="174" r="2.8"/>
-            <path class="line" d="M106 186q6 4 12 0"/>
-            <path class="line" d="M128 236q22-10 34-34"/>
-            <circle class="face" cx="164" cy="198" r="6"/>
-
-            <!-- robot -->
-            <path class="body-r" d="M336 272v-40a14 14 0 0 1 14-14h68a14 14 0 0 1 14 14v40"/>
-            <circle class="accent" cx="384" cy="243" r="6"/>
-            <path class="line" d="M362 243h8M398 243h8"/>
-            <rect class="ink" x="376" y="203" width="16" height="16"/>
-            <line class="line" x1="384" y1="142" x2="384" y2="124"/>
-            <circle class="accent" cx="384" cy="118" r="7"/>
-            <rect class="face" x="343" y="160" width="8" height="22" rx="3"/>
-            <rect class="face" x="417" y="160" width="8" height="22" rx="3"/>
-            <rect class="face" x="350" y="142" width="68" height="62" rx="12"/>
-            <rect class="ink" x="358" y="158" width="52" height="26" rx="8"/>
-            <circle class="eye" cx="369" cy="171" r="4.5"/>
-            <circle class="eye" cx="387" cy="171" r="4.5"/>
-            <path class="line" d="M375 194h18"/>
-            <path class="line" d="M340 236q-22-10-34-34"/>
-            <circle class="face" cx="316" cy="198" r="6"/>
-          </svg>
+    <section class="wrap reasons" aria-labelledby="what">
+      <h2 id="what">Why Luma?</h2>
+      <div class="columns">
+        <div id="perf">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M21 3 6 21h11l-2 12 15-19H19Z"/></svg>
+          <h3>Native performance</h3>
+          <p>Compile straight to machine code. Run a single file or build a standalone executable for Linux, macOS or Windows.</p>
+          <a href="/benchmarks/">Explore benchmarks <span>→</span></a>
         </div>
-
-        <div class="principles">
-          <div>
-            <h3>Bindings and slices</h3>
-            <p>Use <code>const</code> for a fixed binding and <code>let</code> for one you can change. A function that takes <code>readonly T[]</code> can read the elements. A function that takes <code>T[]</code> can also update them.</p>
-          </div>
-          <div>
-            <h3>Loop bounds</h3>
-            <p>The range <code>1..xs.len()</code> starts at 1 and stops before the length of the slice. Use <code>..=</code> to include the upper bound.</p>
-          </div>
-          <div>
-            <h3>Compiler errors</h3>
-            <p>When a call has the wrong number of arguments, the compiler points to the call and the function declaration. You can check both without searching the project.</p>
-          </div>
-          <div>
-            <h3>Language reference</h3>
-            <p>Look up an operator in the <a href="/learn/reference/">reference</a> or follow the <a href="/learn/tour/">language tour</a>. The <a href="/llms.txt">guide for coding assistants</a> links to the grammar and command reference.</p>
-          </div>
+        <div id="clear">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 13 5v9q0 10-13 16Q5 27 5 17V8Z"/><path d="m12 17 4 4 8-8"/></svg>
+          <h3>Safety by default</h3>
+          <p>Catch array bounds errors and integer overflow, even in release builds. Use <code>unsafe</code> to work directly with memory.</p>
+          <a href="/learn/reference/">Read the reference <span>→</span></a>
         </div>
-
-        <article class="trait loop">
-          <div class="trait-text">
-            <h3>Check a file before you run it</h3>
-            <p>Run <code>luma check area.lm</code> to check the file without creating an executable.</p>
-            <p>Here, <code>area</code> takes a width and a height. The call supplies only the width. Change it to <code>area(3, 4)</code> and run the file to print <code>12</code>.</p>
-          </div>
-          <div>
-            <figure class="code">
-              <figcaption>area.lm</figcaption>
-<pre><code class="lang-luma">function area(w: i64, h: i64): i64 {
-    return w * h;
-}
-
-println(area(3));</code></pre>
-            </figure>
-            <figure class="code">
-              <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma check area.lm
-error[E0303]: wrong number of arguments in function call
-  --&gt; area.lm:5:9
-   |
- 5 | println(area(3));
-   |         ^^^^
-  caused by: the argument count passed here does not match the function parameter list
-  defined at: area.lm:1:10 ('area')
-  used by: function 'main'
-  help / what you can do: add or remove arguments so the call matches the function signature shown at 'defined at'</code></pre>
-            </figure>
-            <figure class="code">
-              <figcaption>after changing the call to area(3, 4)</figcaption>
-<pre class="out"><code class="lang-out">$ luma check area.lm
-OK: memory safety and type checks passed (0 errors)
-$ luma area.lm
-12</code></pre>
-            </figure>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="what">
-      <div class="wrap">
-        <h2 id="what">How Luma runs your code</h2>
-        <p class="section-intro">The compiler catches some mistakes while you build. Others, like an array index that depends on user input, need a check at runtime.</p>
-
-        <div class="traits">
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Integer overflow</h3>
-              <p>A <code>u8</code> can hold values from 0 to 255. Adding 100 to 200 exceeds that range. By default the program reports the source location and exits with status 101.</p>
-              <p>Use <code>+%</code> to wrap the result to 44, or <code>+|</code> to cap it at 255.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>overflow.lm</figcaption>
-<pre><code class="lang-luma">const small: u8 = 200;
-println(small +% 100);  // wraps on purpose
-println(small +| 100);  // saturates at u8.MAX
-println(small + 100);   // stops the program</code></pre>
-              </figure>
-              <figure class="code">
-                <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma overflow.lm
-44
-255
-error: integer overflow at overflow.lm:4:15</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Reassigning a constant</h3>
-              <p>The compiler rejects the second assignment to <code>total</code>. If the value should change, declare it with <code>let</code>.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>count.lm</figcaption>
-<pre><code class="lang-luma">const total = 10;
-total = total + 1;</code></pre>
-              </figure>
-              <figure class="code">
-                <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma count.lm
-error[E0201]: cannot assign to immutable binding
-  --&gt; count.lm:2:1
-   |
- 2 | total = total + 1;
-   | ^^^^^
-  caused by: variables declared with 'const' (and function parameters) are immutable
-  defined at: count.lm:1:7 ('total')
-  used by: function 'main'
-  help / what you can do: change 'const' to 'let' if you intend to mutate this variable</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Raw memory access</h3>
-              <p>Use an <code>unsafe</code> block to read or write a hardware address. Code outside the block cannot use a binding declared with <code>unsafe const</code> or <code>unsafe let</code> directly.</p>
-              <p>Check the address and access width against the device documentation before running the code.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>vga.lm</figcaption>
-<pre><code class="lang-luma">// Put a white "H" in the corner of VGA text memory.
-unsafe const vga = 0xB8000;
-
-unsafe {
-    memWrite(vga, 0x0F48);
-}</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Parallel execution on Linux x86_64</h3>
-              <p>The compiler can split some loops and recursive calls across CPU cores. For example, it can divide a sum into independent ranges and combine the partial results.</p>
-              <p>To keep everything on one thread, put <code>@singleCore</code> at the top of the file or pass <code>--single-core</code>.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>squares.lm</figcaption>
-<pre><code class="lang-luma">function sumSquares(n: i64): i64 {
-    let total = 0;
-    for (const i of 0..n) {
-        total += i * i;
-    }
-    return total;
-}
-
-println(sumSquares(1_000_000));</code></pre>
-              </figure>
-              <figure class="code">
-                <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma squares.lm
-333332833333500000</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Executables and firmware</h3>
-              <p>Luma writes machine code directly into the output file and includes the runtime routines the program uses.</p>
-              <p>The same compiler can build a Linux executable, a Windows application or a macOS binary. The <a href="/learn/bare-metal/">bare-metal guide</a> covers BIOS boot sectors, UEFI and Cortex-M firmware.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ luma build hello.lm -o hello
-Compiled -&gt; hello (422 bytes, multi-core default: 32 CPUs)
-$ luma build --release examples/net_http_server.lm -o httpd
-Compiled -&gt; httpd (1486 bytes, multi-core default: 32 CPUs)
-$ luma build --target mbr boot.lm -o boot.bin
-Compiled -&gt; boot.bin (512 bytes, single-core mode)</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>Share a function across files</h3>
-              <p>Put a function in its own file and mark it <code>export</code>. Other files can import it by name. The path starts at the file that imports it.</p>
-              <p>The <a href="/learn/libraries/">library guide</a> shows how to use this function from Python and how to call a C or Rust implementation from Luma.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>area.lm</figcaption>
-<pre><code class="lang-luma">export function area(w: i32, h: i32): i64 {
-    return (w as i64) * (h as i64);
-}</code></pre>
-              </figure>
-              <figure class="code">
-                <figcaption>measure.lm</figcaption>
-<pre><code class="lang-luma">import { area } from "./area";
-println(area(6, 7));  // 42</code></pre>
-              </figure>
-            </div>
-          </article>
-
-          <article class="trait">
-            <div class="trait-text">
-              <h3>A compiler written in assembly</h3>
-              <p>The optimizing compiler is written in x86_64 assembly. On Linux, GNU <code>as</code> and <code>ld</code> build it into a single static executable.</p>
-              <p>A second compiler, written in Luma, supports a smaller set of language features. Run <code>make dist-compilers</code> to build it for 12 platforms.</p>
-            </div>
-            <div>
-              <figure class="code">
-                <figcaption>terminal</figcaption>
-<pre class="out"><code class="lang-out">$ git clone --branch v0.10.11 https://github.com/luma-lang/luma.git
-$ cd luma
-$ make
-$ ./build/luma --version
-luma 0.10.11 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
-              </figure>
-            </div>
-          </article>
+        <div>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="m10 14 5 5-5 5m10 0h6"/></svg>
+          <h3>One toolchain</h3>
+          <p>Start a project, install packages, format your code and run tests with the same <code>luma</code> command.</p>
+          <a href="/learn/get-started/">Install Luma <span>→</span></a>
         </div>
       </div>
     </section>
-
-    <section class="section" aria-labelledby="perf">
+    <section class="explore" aria-labelledby="try">
       <div class="wrap">
-        <h2 id="perf">Performance</h2>
-        <p class="section-intro">This Luma 0.8.0 benchmark counts primes and computes Fibonacci numbers, Collatz sequences, greatest common divisors and modular powers. Each program prints the same results.</p>
-        <div class="perf">
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr><th scope="col">Build</th><th scope="col" class="num">Median</th><th scope="col" class="num">Size</th><th scope="col">Notes</th></tr>
-              </thead>
-              <tbody>
-                <tr class="luma"><td>Luma, multi-core (<code>--no-overflow-checks</code>)</td><td class="num">6.87 ms</td><td class="num">4.6 KB</td><td>auto multi-core, overflow checks off</td></tr>
-                <tr class="luma"><td>Luma, multi-core (default)</td><td class="num">7.13 ms</td><td class="num">5.1 KB</td><td>auto multi-core, overflow checks on</td></tr>
-                <tr><td>Go (manual goroutines)</td><td class="num">14.61 ms</td><td class="num">2.39 MB</td><td>multi-core, wraps on overflow</td></tr>
-                <tr><td>C, <code>gcc -O3 -pthread</code></td><td class="num">23.72 ms</td><td class="num">16.2 KB</td><td>manual multi-core, no checks</td></tr>
-                <tr><td>Rust, <code>-O3</code> threads</td><td class="num">27.59 ms</td><td class="num">609 KB</td><td>manual multi-core, no checks</td></tr>
-                <tr class="luma"><td>Luma, single-core (<code>--no-overflow-checks</code>)</td><td class="num">46.35 ms</td><td class="num">2.4 KB</td><td>one thread, overflow checks off</td></tr>
-                <tr><td>C, <code>gcc -O3</code></td><td class="num">47.77 ms</td><td class="num">16.0 KB</td><td>one thread, no overflow checks</td></tr>
-                <tr class="luma"><td>Luma, single-core (checks on)</td><td class="num">48.35 ms</td><td class="num">2.7 KB</td><td>one thread, overflow checks on</td></tr>
-                <tr><td>Rust, <code>-O3</code></td><td class="num">52.69 ms</td><td class="num">519 KB</td><td>one thread, no overflow checks</td></tr>
-                <tr><td>Go (single-core)</td><td class="num">76.23 ms</td><td class="num">2.37 MB</td><td>one thread, wraps on overflow</td></tr>
-                <tr><td>Python 3</td><td class="num">2638 ms</td><td class="num">2.0 KB</td><td>one thread, arbitrary precision</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="perf-notes">
-            <p>Measured on an AMD Ryzen 9 5950X (16 cores, 32 threads) against GCC 16.2, Rust 1.99.1, Go 1.27.4 and Python 3.14.10.</p>
-            <p>With overflow checks enabled, Luma took 48.35&nbsp;ms on one core and 7.13&nbsp;ms using multiple cores. The threaded versions differ in how they divide work and start workers.</p>
-            <p><a href="/benchmarks/">See the test conditions and results for sorting, HTTP and runtime checks.</a></p>
-          </div>
+        <h2 id="try">Build with Luma</h2>
+        <div class="columns">
+          <div><h3><a href="/learn/get-started/#watch">Monitor a service <span>→</span></a></h3><p>Read configuration files, watch for changes and serve a health report over HTTP.</p></div>
+          <div><h3><a href="/learn/libraries/">Use a library <span>→</span></a></h3><p>Share code between projects, add a package or connect to SQLite.</p></div>
+          <div><h3><a href="/learn/bare-metal/">Boot a kernel <span>→</span></a></h3><p>Write a 512-byte boot sector, then try UEFI firmware in QEMU.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="try">
-      <div class="wrap">
-        <h2 id="try">Try it</h2>
-        <p class="section-intro">See the <a href="/learn/get-started/#requirements">build requirements</a> for Linux, macOS and Windows.</p>
-        <ol class="steps">
-          <li>
-            <p>Get the source and build the compiler.</p>
-<pre><code class="lang-sh">git clone --branch v0.10.11 https://github.com/luma-lang/luma.git
-cd luma
-make</code></pre>
-          </li>
-          <li>
-            <p>Run the example. It prints a greeting and the answer to <code>20 + 22</code>.</p>
-<pre><code class="lang-sh">./build/luma examples/scripts/hello.lm</code></pre>
-          </li>
-          <li>
-            <p>Read <a href="/learn/get-started/">Getting started</a> to set up a project, then <a href="/learn/tour/">take the tour</a> of the language.</p>
-          </li>
-        </ol>
       </div>
     </section>
   </main>

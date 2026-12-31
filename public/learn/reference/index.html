@@ -14,29 +14,13 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Luma home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="10" stroke-width="2.4"/><path class="half" d="M12 3.2a8.8 8.8 0 0 0 0 17.6z"/></svg>
-        luma
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="/learn/" aria-current="page">Learn</a></li>
-          <li><a href="/learn/get-started/">Install</a></li>
-          <li><a href="/benchmarks/">Benchmarks</a></li>
-          <li><a href="/roadmap/">Roadmap</a></li>
-          <li><a href="https://github.com/luma-lang/luma">GitHub</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- site-header -->
 
   <main id="main" class="wrap">
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Reference</h1>
-      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.11. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
+      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.12. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -90,7 +74,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
         <h3 id="editor">Editor setup</h3>
         <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. After <code>import * as sockets from "net";</code>, typing <code>sockets.</code> lists the functions in <code>net</code>. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
 
-        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.11 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
+        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.12 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
 
         <h3>Templates</h3>
         <div class="table-scroll">
@@ -117,7 +101,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
 name = "hello_app"
 version = "0.1.0"
 edition = "2026"
-luma_version = "0.10.11"
+luma_version = "0.10.12"
 
 [build]
 target = "x86_64"
@@ -239,7 +223,7 @@ import * as net from "net";</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.10.11")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
+              <tr><td><code>@luma("0.10.12")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
               <tr><td><code>@packed</code></td><td>Pack fields of the following <code>struct</code> with 1-byte alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Turn off automatic parallelism.</td></tr>

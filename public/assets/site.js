@@ -84,3 +84,80 @@
     if (langs[lang]) el.innerHTML = langs[lang](el.textContent);
   }
 })();
+
+(function () {
+  "use strict";
+  const theme = document.querySelector(".theme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  function updateTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+    theme.setAttribute("aria-checked", String(dark));
+    theme.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  }
+  theme.addEventListener("click", () => {
+    const mode = theme.getAttribute("aria-checked") === "true" ? "light" : "dark";
+    root.dataset.theme = mode;
+    try { localStorage.setItem("luma-theme", mode); } catch {}
+    updateTheme();
+  });
+  system.addEventListener("change", updateTheme);
+  window.addEventListener("storage", event => {
+    if (event.key !== "luma-theme") return;
+    if (event.newValue) root.dataset.theme = event.newValue;
+    else delete root.dataset.theme;
+    updateTheme();
+  });
+  updateTheme();
+  theme.hidden = false;
+
+  const menu = document.querySelector(".menu");
+  const navigation = document.getElementById("navigation");
+  function expand(open) {
+    navigation.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  menu.hidden = false;
+  navigation.classList.add("collapsible");
+  menu.addEventListener("click", () => expand(!navigation.classList.contains("open")));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && navigation.classList.contains("open")) {
+      expand(false);
+      menu.focus();
+    }
+  });
+
+  const files = document.querySelector(".files");
+  if (!files) return;
+  const options = files.querySelector('[role="group"]');
+  const buttons = [...options.querySelectorAll("button")];
+  const copy = files.querySelector(".copy");
+  const feedback = files.querySelector('[role="status"]');
+  let timer;
+  options.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      feedback.textContent = "";
+      for (const item of buttons) {
+        item.setAttribute("aria-pressed", String(item === button));
+        document.getElementById(item.getAttribute("aria-controls")).hidden = item !== button;
+      }
+    });
+  }
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      const code = document.querySelector(".editor > div:not([hidden]) .lang-luma");
+      try {
+        await navigator.clipboard.writeText(code.textContent + "\n");
+        feedback.textContent = "Copied";
+      } catch {
+        const selection = getSelection();
+        selection.selectAllChildren(code);
+        feedback.textContent = "Code selected";
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { feedback.textContent = ""; }, 1800);
+    });
+  }
+})();
