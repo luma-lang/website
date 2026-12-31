@@ -1,6 +1,6 @@
 # Luma website
 
-Source for [luma.mindhas403.dev](https://luma.mindhas403.dev). The HTML, styles, scripts and fonts live in `public/`. The `luma` submodule pins the compiler version used for the language reference.
+Source for [luma-lang.org](https://luma-lang.org/). The HTML, styles, scripts and fonts live in `public/`. The `luma` submodule pins the compiler version used for the language reference.
 
 ## Build and preview
 
@@ -22,3 +22,5 @@ Edit the reference in [luma/docs/ai](https://github.com/luma-lang/luma/tree/main
 ## Deploy
 
 Maintainers with SSH access can run `make site-deploy SITE_HOST=user@host SITE_DIR=/path/to/site`. This checks the build and mirrors the output with rsync, removing obsolete files in the destination. Use a directory dedicated to the site.
+
+The build sets canonical URLs for `https://luma-lang.org`. Keep the previous host serving the site until HTTPS works on the new domain, including nested pages and the reference files. Then redirect requests from `luma.mindhas403.dev` and `www.luma-lang.org` to the same path and query on `luma-lang.org`.

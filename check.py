@@ -1,10 +1,12 @@
 """Check published page links and fragments without contacting external sites."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
+
+from build import BASE, PREVIOUS
 
 ROOT = Path("build/site")
-BASE = "https://luma.mindhas403.dev"
+HOST = urlsplit(BASE).hostname
 
 
 class Page(HTMLParser):
@@ -12,10 +14,15 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.canonicals = []
         self.feed(file.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        if tag == "link":
+            link = dict(attrs)
+            if link.get("rel") == "canonical":
+                self.canonicals.append(link.get("href"))
         for key, value in attrs:
             if key == "id":
                 self.ids.add(value)
@@ -26,9 +33,13 @@ class Page(HTMLParser):
 pages = {file: Page(file) for file in ROOT.rglob("*.html")}
 errors = []
 for file, page in pages.items():
+    address = f"{BASE}/{quote(file.relative_to(ROOT).as_posix())}"
+    expected = [urljoin(address, "./")] if file.name == "index.html" else []
+    if page.canonicals != expected:
+        errors.append(f"{file}: expected canonical URLs {expected}, got {page.canonicals}")
     for link in page.links:
-        url = urlsplit(urljoin(f"{BASE}/{file.relative_to(ROOT)}", link))
-        if url.hostname != "luma.mindhas403.dev":
+        url = urlsplit(urljoin(address, link))
+        if url.hostname != HOST:
             continue
         dest = ROOT / unquote(url.path).lstrip("/")
         if dest.is_dir():
@@ -36,6 +47,9 @@ for file, page in pages.items():
         if not dest.is_file() or (url.fragment and dest in pages
                                   and unquote(url.fragment) not in pages[dest].ids):
             errors.append(f"{file}: broken link {link}")
+for file in ROOT.rglob("*"):
+    if file.suffix in (".html", ".md", ".txt") and PREVIOUS.encode() in file.read_bytes():
+        errors.append(f"{file}: contains a link to {PREVIOUS}")
 for name in ("index.html", "404.html", "ai/README.md", "llms.txt", "llms-full.txt"):
     if not (ROOT / name).is_file():
         errors.append(f"Missing {name}")
