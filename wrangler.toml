@@ -12,7 +12,10 @@ not_found_handling = "404-page"
 # Keep the wildcard redirect off the main site.
 [env.www]
 name = "luma-website-www"
-routes = [{ pattern = "www.luma-lang.org", custom_domain = true }]
+routes = [
+  { pattern = "www.luma-lang.org", custom_domain = true },
+  { pattern = "http://luma-lang.org/*", zone_name = "luma-lang.org" }
+]
 
 [env.www.assets]
 directory = "./www"
