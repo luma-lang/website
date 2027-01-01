@@ -126,13 +126,14 @@ greet("world");</code></pre>
         </details>
         <p><a href="/learn/tour/">Continue to the language tour →</a></p>
 
-        <h2 id="editor"><a class="anchor" href="#editor">Set up VS Code</a></h2>
-        <p>Install <a href="https://marketplace.visualstudio.com/items?itemName=luma-lang.luma-vscode">Luma Language Support</a> from the Marketplace or run the command below if you have the VS Code CLI.</p>
+        <h2 id="editor"><a class="anchor" href="#editor">Set up VS Code or VSCodium</a></h2>
+        <p>In VS Code, install <a href="https://marketplace.visualstudio.com/items?itemName=luma-lang.luma-vscode">Luma Language Support</a> from the Marketplace or use the VS Code CLI.</p>
         <figure class="code">
           <figcaption>Terminal</figcaption>
 <pre><code class="lang-sh">code --install-extension luma-lang.luma-vscode</code></pre>
         </figure>
-        <p>Open <code>hello.lm</code>. Highlighting and completions work immediately. To run the file, open the Command Palette and select <strong>Luma: Run Current File</strong>. If VS Code can’t find the compiler, set <code>luma.compilerPath</code> to the full path of <code>luma</code> or <code>luma.exe</code> in Settings.</p>
+        <p id="vsix">For VSCodium or an offline install, <a href="https://github.com/luma-lang/luma-vscode/releases/download/v0.9.0/luma-vscode-0.9.0.vsix">download the VSIX for extension version 0.9.0</a> (<a href="https://github.com/luma-lang/luma-vscode/releases/download/v0.9.0/SHA256SUMS.txt">SHA-256 checksum</a>). In the Extensions view, choose <strong>… → Install from VSIX…</strong> and select the file. Check for updates on <a href="https://github.com/luma-lang/luma-vscode/releases">GitHub Releases</a>.</p>
+        <p>Open <code>hello.lm</code>. Highlighting and completions work immediately. To run the file, open the Command Palette and select <strong>Luma: Run Current File</strong>. If your editor can’t find the compiler, set <code>luma.compilerPath</code> to the full path of <code>luma</code> or <code>luma.exe</code> in Settings.</p>
         <p>For other editors, see <a href="/learn/reference/#editor">language server setup</a>.</p>
 
         <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
@@ -302,7 +303,7 @@ luma run -- --check sample.conf</code></pre>
         <ol>
           <li><a href="#download">Download and install</a></li>
           <li><a href="#first-program">Run your first program</a></li>
-          <li><a href="#editor">Set up VS Code</a></li>
+          <li><a href="#editor">VS Code and VSCodium</a></li>
           <li><a href="#project">Start a project</a></li>
           <li><a href="#troubleshooting">Troubleshooting</a></li>
           <li><a href="#other-builds">Other architectures</a></li>
