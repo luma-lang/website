@@ -19,13 +19,14 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Benchmarks &amp; safety checks</h1>
-      <p class="lede">Start with the Luma 0.11.0 compiler comparison. The historical math and sorting tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
+      <p class="lede">Compare the 0.12 development build with Luma 0.11.0. The historical math and sorting tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
     </div>
 
     <div class="with-toc">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#linux-012">0.12 development build</a></li>
           <li><a href="#linux-011">Luma 0.11.0 on Linux</a></li>
           <li><a href="#http-107">HTTP health checks in 0.10.7</a></li>
           <li><a href="#http-106">TCP polling in 0.10.6</a></li>
@@ -42,6 +43,25 @@
       </nav>
 
       <div class="prose">
+        <h2 id="linux-012">0.12 development build</h2>
+        <p>These changes are under review in <a href="https://github.com/luma-lang/luma/pull/52">PR #52</a>. For the current release, see <a href="#linux-011">Luma 0.11.0</a>.</p>
+        <p>On January 1, 2027, the compiler written in Luma rebuilt itself in <strong>42.57 ms</strong>. The assembly compiler built the same source in 57.35 ms. These are medians over 40 rounds on logical CPU 12 of a Ryzen 9 5950X.</p>
+        <h3>Time to run eleven workloads</h3>
+        <p>The assembly compiler still produced the fastest programs overall. The self-hosted compiler finished ahead of Rust, GCC and Go on both cores in this test. Each total sums the median time for each workload. Lower times are better.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Compiler</th><th scope="col" class="num">CPU 12</th><th scope="col" class="num">CPU 4</th></tr></thead>
+            <tbody>
+              <tr><td>Luma assembly</td><td class="num"><strong>7.337 ms</strong></td><td class="num"><strong>7.129 ms</strong></td></tr>
+              <tr><td>Luma self-hosted</td><td class="num">10.066 ms</td><td class="num">9.914 ms</td></tr>
+              <tr><td>Rust</td><td class="num">10.504 ms</td><td class="num">10.163 ms</td></tr>
+              <tr><td>C (GCC)</td><td class="num">10.992 ms</td><td class="num">10.939 ms</td></tr>
+              <tr><td>Go</td><td class="num">13.777 ms</td><td class="num">13.352 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We checked 154 answers per launch across five launches per compiler on each core. See the <a href="https://github.com/luma-lang/luma/tree/048a27f6e12f646ad267a848bb41d3b177d81abe/bench/compare/linux-2027-01-01/development/">compiler flags, individual timings and reproduction steps</a>.</p>
+
         <h2 id="linux-011">Luma 0.11.0 on Linux</h2>
         <p>The compiler written in Luma rebuilt itself faster than the assembly compiler on both logical CPUs we tested. The assembly compiler produced the fastest programs across eleven shared workloads. It remains the default.</p>
         <h3>Time to rebuild a compiler</h3>
