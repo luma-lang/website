@@ -18,7 +18,7 @@
 
   <main id="main" class="wrap">
     <div class="page-head">
-      <p class="crumbs"><a href="/learn/">Learn</a> /</p>
+      <p class="crumbs"><a href="/learn/">Docs</a> /</p>
       <h1>Reference</h1>
       <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.11.0. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
     </div>
@@ -72,6 +72,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
         <p>On Linux x86_64, <code>--lib</code> builds a shared library. For standalone executables, <code>--tcp-spin N</code> tries up to <code>N</code> nonblocking TCP reads before waiting. The default is 0 and the maximum is 128. Use <code>--tcp-spin auto</code> for bursts on a dedicated CPU. It can reduce keep-alive latency at the cost of extra CPU time. After 48 empty attempts, it skips extra probes for 256 µs from the start of the burst. See the <a href="/benchmarks/#http-106">CPU measurements</a>.</p>
 
         <h3 id="editor">Editor setup</h3>
+        <p>For VS Code, install <a href="https://marketplace.visualstudio.com/items?itemName=luma-lang.luma-vscode">Luma Language Support</a>. Follow the <a href="/learn/get-started/#editor">setup guide</a> to connect it to the compiler.</p>
         <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. After <code>import * as sockets from "net";</code>, typing <code>sockets.</code> lists the functions in <code>net</code>. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
 
         <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.11.0 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
@@ -306,8 +307,8 @@ error: index out of bounds (index 5, length 3) at main.lm:9:13</code></pre>
     <div class="wrap">
       <p><a href="https://github.com/luma-lang/luma/blob/main/NOTICE">Compiler on main</a> (GPL-3.0-or-later) · <a href="https://github.com/luma-lang/luma/blob/main/LICENSES/MIT.txt">Runtime and standard library</a> (MIT) · <a href="/LICENSE.txt">Website</a> (MIT)</p>
       <ul>
-        <li><a href="/learn/">Learn</a></li>
-        <li><a href="/learn/get-started/">Install</a></li>
+        <li><a href="/learn/">Docs</a></li>
+        <li><a href="/learn/get-started/">Download</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="https://github.com/luma-lang/luma">Source code</a></li>

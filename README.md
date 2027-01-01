@@ -24,6 +24,12 @@ The build inlines `theme.js` before loading styles so a saved theme applies
 on the first paint. Run `make check` before opening a pull request.
 After pulling a change to the compiler revision, run `git submodule update --init`.
 
+When updating the compiler downloads in [Getting started](public/learn/get-started/index.html),
+compare the filenames, sizes and checksums with the tagged GitHub release.
+Update the expected assets in [check.py](check.py) if the release changes them.
+The offline check catches missing files and mixed release tags. It cannot verify
+the contents on GitHub. Test the install commands in a fresh directory.
+
 For reference changes, edit [docs/ai in the compiler repository](https://github.com/luma-lang/luma/tree/main/docs/ai).
 Preview a sibling checkout with `make serve LUMA_DIR=../luma`. To include a
 merged change, fetch and check out its commit in the `luma` submodule, run

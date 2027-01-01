@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Getting started · Luma</title>
-  <meta name="description" content="Build the Luma compiler from source, run your first program and create a project.">
+  <title>Download Luma and get started</title>
+  <meta name="description" content="Download Luma 0.11.0 for Linux, macOS or Windows. Install the compiler, run your first program and set up VS Code.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/install.css">
   <link rel="license" href="/LICENSE.txt">
 </head>
 <body>
@@ -17,127 +18,137 @@
   <!-- site-header -->
 
   <main id="main" class="wrap">
-    <div class="page-head">
-      <p class="crumbs"><a href="/learn/">Learn</a> /</p>
-      <h1>Getting started</h1>
-      <p class="lede">Build Luma 0.11.0 from the tagged source below or check <a href="https://github.com/luma-lang/luma/releases/tag/v0.11.0">available downloads</a> for your platform. Choose the full compiler to follow this guide. The self-hosted builds support a smaller set of language features.</p>
+    <div class="page-head" id="download">
+      <p class="crumbs"><a href="/learn/">Docs</a> / Getting started</p>
+      <h1>Download Luma <span>0.11.0</span></h1>
+      <p>Choose your operating system. Already installed? <a href="#first-program">Run your first program</a>.</p>
     </div>
 
-    <div class="prose">
-      <h2 id="requirements"><a class="anchor" href="#requirements">What you need</a></h2>
-      <ul>
-        <li><strong>Linux x86_64</strong> requires Git, Make and GNU binutils (<code>as</code> and <code>ld</code>).</li>
-        <li><strong>macOS</strong> requires the Xcode Command Line Tools. On Apple Silicon the full compiler runs under Rosetta and generates ARM64 programs by default.</li>
-        <li><strong>Windows x64</strong> requires Git, Make, GNU binutils and GCC in the MSYS2 UCRT64 shell.</li>
-      </ul>
-      <p>On Linux, choose the command for your distribution.</p>
-<pre><code class="lang-sh"># Debian, Ubuntu
-sudo apt install git make binutils
+    <div class="guide">
+      <div class="prose">
+        <div class="installer">
+          <div class="platforms" role="group" aria-label="Operating system" hidden>
+            <button type="button" aria-controls="linux"><svg width="23" height="23" aria-hidden="true"><use href="/assets/platforms.svg#linux"/></svg>Linux</button>
+            <button type="button" aria-controls="macos"><svg width="23" height="23" aria-hidden="true"><use href="/assets/platforms.svg#macos"/></svg>macOS</button>
+            <button type="button" aria-controls="windows"><svg width="23" height="23" aria-hidden="true"><use href="/assets/platforms.svg#windows"/></svg>Windows</button>
+          </div>
+          <section id="linux" class="platform" aria-label="Linux installation">
+            <div class="package">
+              <a class="button" href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-x86_64">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download for Linux
+              </a>
+              <div><strong>x86-64 · 2.03 MB</strong><small>luma-linux-x86_64</small></div>
+            </div>
+            <p>Open a terminal in the download folder. Run these commands to install Luma and check its version.</p>
+            <figure class="code">
+              <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">mkdir -p "$HOME/.local/bin"
+install -m 755 luma-linux-x86_64 "$HOME/.local/bin/luma"
+export PATH="$HOME/.local/bin:$PATH"
+luma --version</code></pre>
+            </figure>
+            <p class="persist">For future terminals, add the <code>export PATH</code> line above to <code>~/.bashrc</code> (Bash) or <code>~/.zshrc</code> (Zsh).</p>
+          </section>
+          <section id="macos" class="platform" aria-label="macOS installation">
+            <div class="package">
+              <a class="button" href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-macos-intel">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download for macOS
+              </a>
+              <div><strong>Intel &amp; Apple Silicon · 1.05 MB</strong><small>luma-macos-intel</small></div>
+            </div>
+            <p>On Apple Silicon, the full compiler needs Rosetta. It generates ARM64 programs by default.</p>
+            <p>Open a terminal in the download folder. Run these commands to install Luma and check its version.</p>
+            <figure class="code">
+              <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">mkdir -p "$HOME/.local/bin"
+install -m 755 luma-macos-intel "$HOME/.local/bin/luma"
+export PATH="$HOME/.local/bin:$PATH"
+luma --version</code></pre>
+            </figure>
+            <p class="persist">For future terminals, add the <code>export PATH</code> line above to <code>~/.zshrc</code> (Zsh) or <code>~/.bash_profile</code> (Bash).</p>
+          </section>
+          <section id="windows" class="platform" aria-label="Windows installation">
+            <div class="package">
+              <a class="button" href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-windows-x86_64.exe">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download for Windows
+              </a>
+              <div><strong>x64 · 1.77 MB</strong><small>luma-windows-x86_64.exe</small></div>
+            </div>
+            <p>Open PowerShell in the download folder. Run these commands to install Luma and check its version.</p>
+            <figure class="code">
+              <figcaption>PowerShell</figcaption>
+<pre><code class="lang-sh">$bin = "$env:LOCALAPPDATA\Luma\bin"
+New-Item -ItemType Directory -Force -Path $bin | Out-Null
+Copy-Item .\luma-windows-x86_64.exe "$bin\luma.exe"
+$env:Path = "$bin;$env:Path"
+luma --version</code></pre>
+            </figure>
+            <p class="persist">For future terminals, copy the folder path printed by <code>echo $bin</code>. Open <strong>Edit environment variables for your account</strong>, select <strong>Path → Edit → New</strong>, paste the path and confirm. Reopen PowerShell.</p>
+          </section>
+          <div class="supply">
+            <a href="#other-builds">Other architectures</a>
+            <a href="#requirements">Build from source</a>
+            <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/SHA256SUMS-corrected.txt">SHA-256 checksums</a>
+            <a href="https://github.com/luma-lang/luma/releases/tag/v0.11.0">Release notes</a>
+          </div>
+        </div>
+        <p>The last command should print <samp>luma 0.11.0</samp> followed by the build details. If your terminal can’t find <code>luma</code>, <a href="#troubleshooting">check your PATH</a>.</p>
 
-# Fedora
-sudo dnf install git make binutils
+        <h2 id="first-program"><a class="anchor" href="#first-program">Run your first program</a></h2>
+        <p>Save this code as <code>hello.lm</code> in a new folder. Use a plain text editor or <a href="#editor">set up VS Code</a>.</p>
+        <figure class="code">
+          <figcaption>hello.lm</figcaption>
+<pre><code class="lang-luma">function greet(name: str) {
+    println(`Hello, ${name}!`);
+}
 
-# Arch
-sudo pacman -S git make binutils</code></pre>
-      <p>If you want to try the boot sector example later, also install QEMU (<code>qemu-system-x86</code>).</p>
+greet("world");</code></pre>
+        </figure>
+        <p>In the same terminal, change to the folder containing <code>hello.lm</code> and run it.</p>
+        <figure class="code">
+          <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">luma hello.lm</code></pre>
+        </figure>
+        <p class="output">Expected output <samp>Hello, world!</samp></p>
+        <p>Change <code>"world"</code> to your name and run it again. Luma compiles the file in memory each time.</p>
+        <details>
+          <summary>Build a standalone executable</summary>
+          <figure class="code">
+            <figcaption>Linux and macOS</figcaption>
+<pre><code class="lang-sh">luma build hello.lm -o hello
+./hello</code></pre>
+          </figure>
+          <figure class="code">
+            <figcaption>Windows PowerShell</figcaption>
+<pre><code class="lang-sh">luma build hello.lm -o hello.exe
+.\hello.exe</code></pre>
+          </figure>
+        </details>
+        <p><a href="/learn/tour/">Continue to the language tour →</a></p>
 
-      <h2 id="build"><a class="anchor" href="#build">Build the compiler</a></h2>
-<pre><code class="lang-sh">git clone --branch v0.11.0 https://github.com/luma-lang/luma.git
-cd luma
-make</code></pre>
-      <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
-<pre class="out"><code class="lang-out">$ ./build/luma --version
-luma 0.11.0 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
-      <p>The commit and date depend on your checkout. Run <code>luma -vV</code> for the host architecture and CPU count.</p>
+        <h2 id="editor"><a class="anchor" href="#editor">Set up VS Code</a></h2>
+        <p>Install <a href="https://marketplace.visualstudio.com/items?itemName=luma-lang.luma-vscode">Luma Language Support</a> from the Marketplace or run the command below if you have the VS Code CLI.</p>
+        <figure class="code">
+          <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">code --install-extension luma-lang.luma-vscode</code></pre>
+        </figure>
+        <p>Open <code>hello.lm</code>. Highlighting and completions work immediately. To run the file, open the Command Palette and select <strong>Luma: Run Current File</strong>. If VS Code can’t find the compiler, set <code>luma.compilerPath</code> to the full path of <code>luma</code> or <code>luma.exe</code> in Settings.</p>
+        <p>For other editors, see <a href="/learn/reference/#editor">language server setup</a>.</p>
 
-      <h3 id="path">Put it on your <code>PATH</code></h3>
-      <p>The compiler doesn't depend on any other files, so you can copy it wherever you like. The rest of these pages just write <code>luma</code>.</p>
-<pre><code class="lang-sh">mkdir -p ~/.local/bin
-cp build/luma ~/.local/bin/
-# make sure ~/.local/bin is in your PATH, then:
-luma --help</code></pre>
-
-      <h2 id="first-program"><a class="anchor" href="#first-program">Your first program</a></h2>
-      <p>Create a file called <code>hello.lm</code>:</p>
-      <figure class="code">
-        <figcaption>hello.lm</figcaption>
-<pre><code class="lang-luma">const name = "Luma";
-const answer = 21 * 2;
-print("Hello from ");
-println(name);
-println(answer);</code></pre>
-      </figure>
-      <p>Run it:</p>
-<pre class="out"><code class="lang-out">$ luma hello.lm
-Hello from Luma
-42</code></pre>
-      <p>That's a complete program. Statements at the top level of a file run from top to bottom, like a script. Luma compiled it to native machine code in memory and ran it straight away; nothing was written to disk.</p>
-      <p>To get an executable you can keep, use <code>build</code>:</p>
-<pre class="out"><code class="lang-out">$ luma build hello.lm -o hello
-Compiled -&gt; hello (399 bytes, multi-core default: 32 CPUs)
-$ ./hello
-Hello from Luma
-42</code></pre>
-
-      <h2 id="scripts"><a class="anchor" href="#scripts">Pass arguments to a script</a></h2>
-      <p>Save this as <code>greet.lm</code>. Argument zero is the script path. Argument one is the first word or quoted string after it.</p>
-      <figure class="code">
-        <figcaption>greet.lm</figcaption>
-<pre><code class="lang-luma">import * as os from "os";
-
-const name = os.arg(1) ?? "world";
-println("Hello, " + name);</code></pre>
-      </figure>
-<pre class="out"><code class="lang-out">$ luma greet.lm "Ada Lovelace"
-Hello, Ada Lovelace
-$ luma greet.lm
-Hello, world</code></pre>
-      <p>For a local HTTP test, download <a href="https://github.com/luma-lang/luma/blob/v0.11.0/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
-      <p>To keep the server running, use <code>luma http_server.lm 8080 --timeout-ms 1500 --stop-file stop.txt</code>. Clients have 1.5 seconds to send the entire header. Create <code>stop.txt</code> in the working directory to stop after the current client. Remove it before restarting.</p>
-      <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
-      <p>To check a service’s error budget, try <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
-      <h2 id="watch"><a class="anchor" href="#watch">Watch a Linux worker</a></h2>
-      <p>From a Luma source checkout, open the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck">Healthcheck project</a> and run its tests. Use the full compiler on Linux x86-64.</p>
-      <figure class="code">
-        <figcaption>Terminal</figcaption>
-<pre><code class="lang-sh">cd examples/healthcheck
-luma test
-luma run -- --check sample.conf</code></pre>
-      </figure>
-      <p>Three tests should pass. The last command prints <code>valid config, 4 checks</code>. Try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#exercise-a-stalled-worker">stalled worker exercise</a> to add a fourth test.</p>
-      <p>To keep checking every five seconds, run the command below. The sample reports missing files until you create the worker’s status files. Stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
-<pre><code class="lang-sh">luma run -- --watch-ms 5000 --timeout-ms 4000 --json sample.conf</code></pre>
-      <p>The watcher reports a malformed replacement config and keeps the last valid checks. The timeout is cooperative. It cannot interrupt a blocked filesystem call.</p>
-
-      <p>Try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#serve-a-health-report">local HTTP walkthrough</a>. Start the watcher with <code>--state-dir</code> and give the HTTP reader the same directory. Change the worker’s readiness file and watch <code>GET /health</code> switch from 200 to 503. Stop the watcher and the last report will expire.</p>
-      <p>To keep a history, run the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck/history">SQLite sampler</a> alongside the watcher. It uses a <a href="/learn/libraries/#transaction">transaction</a> to save the latest counts and prune old rows. The watcher and HTTP reader can run on their own.</p>
-
-      <p>To cross-build the one-shot command from Linux x86-64, use the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#cross-build-the-command">Healthcheck build script</a>. Run <code>python3 build_targets.py</code> in <code>examples/healthcheck</code>. It puts the Linux, Windows and macOS executables in separate target directories and checks their headers.</p>
-
-      <h2 id="more-examples"><a class="anchor" href="#more-examples">Try a desktop app or boot a kernel</a></h2>
-      <p>From a <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples">source checkout</a> on Linux x86-64, run <code>make</code> at the repository root first.</p>
-      <ul>
-        <li>With GTK 3 development files installed, run <code>make -C examples/chat run</code> to open <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/chat">Luma Chat</a>. The demo keeps messages and drafts in the window. It works offline.</li>
-        <li>With GTK 3 and libsoup 3, open the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/chat/live">shared chat room</a>. Run a local server and connect two windows. Send a message, close one window and reconnect to see the last 100 messages. The project uses the <a href="/learn/libraries/#websocket">WebSocket package</a>.</li>
-        <li>With QEMU installed, run <code>make -C examples/mini_os run</code> to <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/mini_os">boot a standalone kernel</a>. The kernel checks a pool of sixteen pages and updates a spinner on each fourth timer tick. Use <code>make -C examples/mini_os test</code> to check the serial port, clock and VGA screen without opening a window.</li>
-      </ul>
-
-      <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
-      <p>For anything bigger than one file, create a project. If you've used Cargo, this will feel familiar.</p>
-<pre class="out"><code class="lang-out">$ luma new hello_app
-Created Luma project 'hello_app' (template: app)
-  src/main.lm
-  luma.toml
-  libs/
-  tests/
-  build/{debug,release}/
-$ cd hello_app
-$ luma run
-Hello from Luma!
-42</code></pre>
-      <p>The project settings live in <code>luma.toml</code>:</p>
-      <figure class="code">
-        <figcaption>luma.toml</figcaption>
+        <h2 id="project"><a class="anchor" href="#project">Start a project</a></h2>
+        <p>When you’re ready to use multiple files, create a project with the full compiler.</p>
+        <figure class="code">
+          <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">luma new hello_app
+cd hello_app
+luma run</code></pre>
+        </figure>
+        <p>The sample app prints <samp>Hello from Luma!</samp> and <samp>42</samp> on separate lines.</p>
+        <details>
+          <summary>Project settings and common commands</summary>
+          <p>Open <code>src/main.lm</code> to edit the program. Project settings live in <code>luma.toml</code>. Keep the target Luma chose for your platform. This example shows Linux on x86-64.</p>
+          <figure class="code">
+            <figcaption>luma.toml</figcaption>
 <pre><code class="lang-toml">[package]
 name = "hello_app"
 version = "0.1.0"
@@ -147,41 +158,172 @@ luma_version = "0.11.0"
 [build]
 target = "x86_64"
 multicore = true</code></pre>
-      </figure>
-      <p>New projects use Edition 2027. You can keep an existing Edition 2026 manifest unchanged. Run <code>luma -vV</code> with the full compiler to check its version and default edition.</p>
-      <p><code>luma_version</code> is the oldest compiler that can build the project. An older compiler refuses with error <code>E0502</code> instead of failing in a confusing way.</p>
-      <p>Inside a project, these are the commands you'll use:</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          </figure>
+          <p>New projects use Edition 2027. You can keep an existing Edition 2026 manifest unchanged. Run <code>luma -vV</code> with the full compiler to check its version and default edition.</p>
+          <p><code>luma_version</code> is the oldest compiler that can build the project. An older compiler refuses with error <code>E0502</code> instead of failing in a confusing way.</p>
+          <p>Run these commands from the project folder.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>luma run</code></td><td>Compile and run the project.</td></tr>
+                <tr><td><code>luma build</code></td><td>Write the executable to <code>build/debug/</code>.</td></tr>
+                <tr><td><code>luma build --release</code></td><td>Write a smaller executable to <code>build/release/</code>. Overflow and bounds checks stay on. Runtime errors name the function instead of the exact line.</td></tr>
+                <tr><td><code>luma check</code></td><td>Type and safety checks only, no output file. Fast feedback while you edit.</td></tr>
+                <tr><td><code>luma test</code></td><td>Run tests marked <code>@test</code> or named <code>test_*</code>.</td></tr>
+                <tr><td><code>luma fmt --check</code></td><td>Check formatting without rewriting files.</td></tr>
+                <tr><td><code>luma lsp</code></td><td>Start the <a href="/learn/reference/#editor">language server</a> for your editor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>To share code between projects, follow <a href="/learn/libraries/">Using and writing libraries</a>. The <a href="/learn/reference/#cli">command reference</a> lists all templates, including <code>mbr</code> for a boot sector.</p>
+        </details>
+
+        <h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">If the command isn’t found</a></h2>
+        <p>In Bash or Zsh, run <code>command -v luma</code>. In PowerShell, run <code>Get-Command luma</code>. Check that the result points to the file you installed.</p>
+        <p>If the command fails, check that your <code>PATH</code> includes the <em>folder</em> containing the compiler. Follow the <a href="#download">instructions for your system</a> to save that change for new terminals. Restart your terminal and editor, then run <code>luma --version</code> again.</p>
+
+        <h3 id="errors"><a class="anchor" href="#errors">Reading compiler errors</a></h3>
+        <p>Compile errors show the file, line and column, the source with the problem underlined, the cause, and a suggested fix. Runtime problems such as overflow or a bad array index stop the program with a single line and exit code 101.</p>
+<pre class="out"><code class="lang-out">error: index out of bounds (index 3, length 3) at bounds.lm:3:13</code></pre>
+        <p>The <a href="/learn/reference/#errors">error reference</a> lists every error code and what to do about it.</p>
+
+        <h2 id="other-builds"><a class="anchor" href="#other-builds">Other architectures</a></h2>
+        <p>These smaller, self-hosted compilers support a subset of the language and commands. For the project and editor steps above, choose the <a href="#download">full compiler</a> when available.</p>
+        <table class="targets">
+          <thead><tr><th scope="col">System</th><th scope="col">Download by CPU</th></tr></thead>
           <tbody>
-            <tr><td><code>luma run</code></td><td>Compile and run the project.</td></tr>
-            <tr><td><code>luma build</code></td><td>Write the executable to <code>build/debug/</code>.</td></tr>
-            <tr><td><code>luma build --release</code></td><td>Write a smaller executable to <code>build/release/</code>. Keeps every overflow and bounds check; runtime errors name the function instead of the exact line.</td></tr>
-            <tr><td><code>luma check</code></td><td>Type and safety checks only, no output file. Fast feedback while you edit.</td></tr>
-            <tr><td><code>luma test</code></td><td>Run tests marked <code>@test</code> or named <code>test_*</code>.</td></tr>
-            <tr><td><code>luma fmt --check</code></td><td>Check formatting without rewriting files.</td></tr>
-            <tr><td><code>luma lsp</code></td><td>Start the <a href="/learn/reference/#editor">language server</a> for your editor.</td></tr>
+            <tr><th scope="row">Linux</th><td>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-arm64" aria-label="Linux ARM64">ARM64</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-arm32" aria-label="Linux ARM32">ARM32</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-x86" aria-label="Linux x86 (32-bit)">x86 (32-bit)</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-riscv64" aria-label="Linux RISC-V 64">RISC-V 64</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-linux-riscv32" aria-label="Linux RISC-V 32">RISC-V 32</a>
+            </td></tr>
+            <tr><th scope="row">macOS</th><td>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-macos-arm64" aria-label="macOS Apple Silicon (ARM64)">Apple Silicon (ARM64)</a>
+            </td></tr>
+            <tr><th scope="row">Windows</th><td>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-windows-arm64.exe" aria-label="Windows ARM64">ARM64</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-windows-arm32.exe" aria-label="Windows ARM32">ARM32</a>
+              <a href="https://github.com/luma-lang/luma/releases/download/v0.11.0/luma-windows-x86.exe" aria-label="Windows x86 (32-bit)">x86 (32-bit)</a>
+            </td></tr>
           </tbody>
         </table>
-      </div>
-      <p>To share code between projects, follow <a href="/learn/libraries/">Using and writing libraries</a>. The <a href="/learn/reference/#cli">command reference</a> lists all templates, including <code>mbr</code> for a boot sector.</p>
+        <p>Substitute the downloaded filename in the installation commands for your system. Save <code>println("Hello");</code> as <code>hello.lm</code> and compile it with <code>luma build hello.lm -o hello</code>. Run <code>./hello</code> or, on Windows, build with <code>-o hello.exe</code> and run <code>.\hello.exe</code>.</p>
 
-      <h2 id="errors"><a class="anchor" href="#errors">When something goes wrong</a></h2>
-      <p>Compile errors show the file, line and column, the source with the problem underlined, the cause, and a suggested fix. Runtime problems such as overflow or a bad array index stop the program with a single line and exit code 101:</p>
-<pre class="out"><code class="lang-out">error: index out of bounds (index 3, length 3) at bounds.lm:3:13</code></pre>
-      <p>The <a href="/learn/reference/#errors">error reference</a> lists every error code and what to do about it.</p>
+        <h2 id="requirements"><a class="anchor" href="#requirements">Build from source</a></h2>
+        <p>To compile Luma itself, install the tools listed here. The <a href="#download">prebuilt compiler</a> can run the examples above on its own.</p>
+        <ul>
+          <li><strong>Linux x86_64</strong> requires Git, Make and GNU binutils (<code>as</code> and <code>ld</code>).</li>
+          <li><strong>macOS</strong> requires the Xcode Command Line Tools. On Apple Silicon the full compiler runs under Rosetta and generates ARM64 programs by default.</li>
+          <li><strong>Windows x64</strong> requires Git, Make, GNU binutils and GCC in the MSYS2 UCRT64 shell.</li>
+        </ul>
+        <p>On Linux, choose the command for your distribution.</p>
+<pre><code class="lang-sh"># Debian, Ubuntu
+sudo apt install git make binutils
 
-      <h2 id="contributing"><a class="anchor" href="#contributing">Working on Luma itself</a></h2>
-      <p>If you want to hack on the compiler, the repository has a test suite and benchmarks:</p>
+# Fedora
+sudo dnf install git make binutils
+
+# Arch
+sudo pacman -S git make binutils</code></pre>
+        <p>If you want to try the boot sector example later, also install QEMU (<code>qemu-system-x86</code>).</p>
+
+        <h3 id="build">Compile the tagged release</h3>
+<pre><code class="lang-sh">git clone --branch v0.11.0 https://github.com/luma-lang/luma.git
+cd luma
+make</code></pre>
+        <p>Make writes the compiler to <code>build/luma</code> on Linux and macOS or <code>build/luma.exe</code> on Windows. Check the version from the repository root.</p>
+<pre class="out"><code class="lang-out">$ ./build/luma --version
+luma 0.11.0 (&lt;commit&gt; &lt;build date&gt;)</code></pre>
+        <p>The commit and date depend on your checkout. Run <code>luma -vV</code> for the host architecture and CPU count.</p>
+
+        <h3 id="path">Put it on your <code>PATH</code></h3>
+        <p>On Linux or macOS, run the following from the repository root. For Windows, use <code>build/luma.exe</code> in place of the downloaded file in the <a href="#windows">PowerShell instructions</a>.</p>
+<pre><code class="lang-sh">mkdir -p ~/.local/bin
+install -m 755 build/luma ~/.local/bin/luma
+export PATH="$HOME/.local/bin:$PATH"
+luma --help</code></pre>
+
+        <h3 id="contributing"><a class="anchor" href="#contributing">Working on Luma itself</a></h3>
+        <p>Run the compiler tests and benchmarks from the repository root.</p>
 <pre><code class="lang-sh">make test
 make bench</code></pre>
-      <p>The <a href="https://github.com/luma-lang/luma/blob/main/docs/architecture/overview.md">architecture overview</a> explains how the compiler is put together.</p>
-    </div>
+        <p>The <a href="https://github.com/luma-lang/luma/blob/main/docs/architecture/overview.md">architecture overview</a> explains how the compiler is put together.</p>
 
+        <h2 id="scripts"><a class="anchor" href="#scripts">Pass arguments to a script</a></h2>
+        <p>Save this as <code>greet.lm</code>. Argument zero is the script path. Argument one is the first word or quoted string after it.</p>
+        <figure class="code">
+          <figcaption>greet.lm</figcaption>
+<pre><code class="lang-luma">import * as os from "os";
+
+const name = os.arg(1) ?? "world";
+println("Hello, " + name);</code></pre>
+        </figure>
+<pre class="out"><code class="lang-out">$ luma greet.lm "Ada Lovelace"
+Hello, Ada Lovelace
+$ luma greet.lm
+Hello, world</code></pre>
+        <p>For a local HTTP test, download <a href="https://github.com/luma-lang/luma/blob/v0.11.0/examples/scripts/http_server.lm">http_server.lm</a> and run <code>luma http_server.lm 8080 --once</code>. Open <a href="http://127.0.0.1:8080/health"><code>http://127.0.0.1:8080/health</code></a> to see <code>{"ok":true}</code>. The server handles one local client at a time and exits after the first connection with <code>--once</code>.</p>
+        <p>To keep the server running, use <code>luma http_server.lm 8080 --timeout-ms 1500 --stop-file stop.txt</code>. Clients have 1.5 seconds to send the entire header. Create <code>stop.txt</code> in the working directory to stop after the current client. Remove it before restarting.</p>
+        <p>On Linux x86_64 or ARM64, run <code>luma examples/http_epoll/main.lm 8080</code> from a checkout to try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/http_epoll">concurrent server</a>. It serves <code>/health</code> while other clients are still sending headers. Stop the first server before reusing its port.</p>
+        <p>To check a service’s error budget, try <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/logwatch">Logwatch</a>. It reads Nginx status codes and request times from standard input. A slow request that also returns a server error counts once against the budget.</p>
+        <h2 id="watch"><a class="anchor" href="#watch">Watch a Linux worker</a></h2>
+        <p>From a Luma source checkout, open the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck">Healthcheck project</a> and run its tests. Use the full compiler on Linux x86-64.</p>
+        <figure class="code">
+          <figcaption>Terminal</figcaption>
+<pre><code class="lang-sh">cd examples/healthcheck
+luma test
+luma run -- --check sample.conf</code></pre>
+        </figure>
+        <p>Three tests should pass. The last command prints <code>valid config, 4 checks</code>. Try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#exercise-a-stalled-worker">stalled worker exercise</a> to add a fourth test.</p>
+        <p>To keep checking every five seconds, run the command below. The sample reports missing files until you create the worker’s status files. Stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+<pre><code class="lang-sh">luma run -- --watch-ms 5000 --timeout-ms 4000 --json sample.conf</code></pre>
+        <p>The watcher reports a malformed replacement config and keeps the last valid checks. The timeout is cooperative. It cannot interrupt a blocked filesystem call.</p>
+
+        <p>Try the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#serve-a-health-report">local HTTP walkthrough</a>. Start the watcher with <code>--state-dir</code> and give the HTTP reader the same directory. Change the worker’s readiness file and watch <code>GET /health</code> switch from 200 to 503. Stop the watcher and the last report will expire.</p>
+        <p>To keep a history, run the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck/history">SQLite sampler</a> alongside the watcher. It uses a <a href="/learn/libraries/#transaction">transaction</a> to save the latest counts and prune old rows. The watcher and HTTP reader can run on their own.</p>
+
+        <p>To cross-build the one-shot command from Linux x86-64, use the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/healthcheck#cross-build-the-command">Healthcheck build script</a>. Run <code>python3 build_targets.py</code> in <code>examples/healthcheck</code>. It puts the Linux, Windows and macOS executables in separate target directories and checks their headers.</p>
+
+        <h2 id="more-examples"><a class="anchor" href="#more-examples">Try a desktop app or boot a kernel</a></h2>
+        <p>From a <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples">source checkout</a> on Linux x86-64, run <code>make</code> at the repository root first.</p>
+        <ul>
+          <li>With GTK 3 development files installed, run <code>make -C examples/chat run</code> to open <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/chat">Luma Chat</a>. The demo keeps messages and drafts in the window. It works offline.</li>
+          <li>With GTK 3 and libsoup 3, open the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/chat/live">shared chat room</a>. Run a local server and connect two windows. Send a message, close one window and reconnect to see the last 100 messages. The project uses the <a href="/learn/libraries/#websocket">WebSocket package</a>.</li>
+          <li>With QEMU installed, run <code>make -C examples/mini_os run</code> to <a href="https://github.com/luma-lang/luma/tree/v0.11.0/examples/mini_os">boot a standalone kernel</a>. The kernel checks a pool of sixteen pages and updates a spinner on each fourth timer tick. Use <code>make -C examples/mini_os test</code> to check the serial port, clock and VGA screen without opening a window.</li>
+        </ul>
+
+      </div>
+
+      <nav class="toc" aria-label="Getting started">
+        <p>Getting started</p>
+        <ol>
+          <li><a href="#download">Download and install</a></li>
+          <li><a href="#first-program">Run your first program</a></li>
+          <li><a href="#editor">Set up VS Code</a></li>
+          <li><a href="#project">Start a project</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#other-builds">Other architectures</a></li>
+          <li><a href="#requirements">Build from source</a></li>
+        </ol>
+        <p>Examples</p>
+        <ol>
+          <li><a href="#scripts">Script arguments</a></li>
+          <li><a href="#watch">Monitor a Linux worker</a></li>
+          <li><a href="#more-examples">Desktop apps and kernels</a></li>
+        </ol>
+        <p>More docs</p>
+        <ol>
+          <li><a href="/learn/tour/">Language tour</a></li>
+          <li><a href="/learn/reference/">Reference</a></li>
+        </ol>
+      </nav>
+    </div>
     <nav class="pager" aria-label="Next page">
-      <a href="/learn/">Back to Learn</a>
-      <a href="/learn/tour/">Next: A tour of Luma</a>
+      <a href="/learn/">Back to docs</a>
+      <a href="/learn/tour/">Take the language tour →</a>
     </nav>
   </main>
 
@@ -189,8 +331,8 @@ make bench</code></pre>
     <div class="wrap">
       <p><a href="https://github.com/luma-lang/luma/blob/main/NOTICE">Compiler on main</a> (GPL-3.0-or-later) · <a href="https://github.com/luma-lang/luma/blob/main/LICENSES/MIT.txt">Runtime and standard library</a> (MIT) · <a href="/LICENSE.txt">Website</a> (MIT)</p>
       <ul>
-        <li><a href="/learn/">Learn</a></li>
-        <li><a href="/learn/get-started/">Install</a></li>
+        <li><a href="/learn/">Docs</a></li>
+        <li><a href="/learn/get-started/">Download</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="https://github.com/luma-lang/luma">Source code</a></li>

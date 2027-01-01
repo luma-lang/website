@@ -127,13 +127,73 @@
     }
   });
 
+  // All three guides are visible until the controls work.
+  const platforms = document.querySelector(".platforms");
+  if (platforms) {
+    const buttons = [...platforms.querySelectorAll("button")];
+    const target = button => button.getAttribute("aria-controls");
+    function choose(id) {
+      for (const button of buttons) {
+        const selected = target(button) === id;
+        button.setAttribute("aria-pressed", String(selected));
+        document.getElementById(target(button)).hidden = !selected;
+      }
+    }
+    function fromLink() {
+      const id = location.hash.slice(1);
+      if (!buttons.some(button => target(button) === id)) return false;
+      choose(id);
+      document.getElementById(id).scrollIntoView();
+      return true;
+    }
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        choose(target(button));
+        history.replaceState(null, "", "#" + target(button));
+      });
+    }
+    platforms.hidden = false;
+    if (!fromLink()) {
+      const os = navigator.userAgentData?.platform || navigator.platform;
+      choose(/^Win/.test(os) ? "windows" : /^mac/i.test(os) ? "macos" : "linux");
+    }
+    window.addEventListener("hashchange", fromLink);
+  }
+
+  function setupCopy(button, feedback, getCode) {
+    const label = feedback.textContent;
+    let timer;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const code = getCode();
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        feedback.textContent = "Copied";
+      } catch {
+        getSelection().selectAllChildren(code);
+        feedback.textContent = "Code selected";
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { feedback.textContent = label; }, 1800);
+    });
+  }
+
+  for (const caption of document.querySelectorAll(".guide figure.code figcaption")) {
+    const code = caption.parentNode.querySelector("pre code");
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Copy";
+    copy.setAttribute("aria-live", "polite");
+    caption.append(copy);
+    setupCopy(copy, copy, () => code);
+  }
+
   const files = document.querySelector(".files");
   if (!files) return;
   const options = files.querySelector('[role="group"]');
   const buttons = [...options.querySelectorAll("button")];
   const copy = files.querySelector(".copy");
   const feedback = files.querySelector('[role="status"]');
-  let timer;
   options.hidden = false;
   for (const button of buttons) {
     button.addEventListener("click", () => {
@@ -144,20 +204,5 @@
       }
     });
   }
-  if (navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener("click", async () => {
-      const code = document.querySelector(".editor > div:not([hidden]) .lang-luma");
-      try {
-        await navigator.clipboard.writeText(code.textContent + "\n");
-        feedback.textContent = "Copied";
-      } catch {
-        const selection = getSelection();
-        selection.selectAllChildren(code);
-        feedback.textContent = "Code selected";
-      }
-      clearTimeout(timer);
-      timer = setTimeout(() => { feedback.textContent = ""; }, 1800);
-    });
-  }
+  setupCopy(copy, feedback, () => document.querySelector(".editor > div:not([hidden]) .lang-luma"));
 })();

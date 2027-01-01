@@ -25,7 +25,10 @@ jobs:
           persist-credentials: false
       - run: make check
       - name: Check the published JavaScript
-        run: node --check build/site/assets/site.js
+        run: |
+          for script in build/site/assets/*.js; do
+            node --check "$script"
+          done
       - name: Check reference links and bundled documentation
         run: python3 tests/reference.py
       - name: Save the checked site and redirect configuration

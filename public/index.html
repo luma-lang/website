@@ -21,12 +21,20 @@
       <div class="wrap hero">
         <div class="hero-text">
           <h1>Luma</h1>
-          <p>A systems programming language with TypeScript-style syntax that compiles directly to native code.</p>
+          <p>A systems language with TypeScript-style syntax. Compile directly to native code for Linux, macOS and Windows.</p>
           <div class="actions">
-            <a class="button" href="/learn/get-started/">Get started <span aria-hidden="true">→</span></a>
-            <a class="button quiet" href="/learn/tour/">Take the tour</a>
+            <a class="button" href="/learn/get-started/">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Luma
+            </a>
+            <a class="button quiet" href="/learn/">Read the docs</a>
           </div>
-          <div class="release"><a href="https://github.com/luma-lang/luma/releases/tag/v0.11.0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download v0.11.0</a><span>·</span><a href="/roadmap/#v0-11-0">Edition 2027 notes</a></div>
+          <div class="release">
+            <a href="/roadmap/#v0-11-0">v0.11.0 release notes</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://marketplace.visualstudio.com/items?itemName=luma-lang.luma-vscode">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="m17.4 1 5.5 2.4v17.2L17.4 23 7 14.7l-4 3-2-1.3L5.5 12 1 7.6l2-1.3 4 3L17.4 1Zm-.5 6.1-6.2 4.9 6.2 4.9Z"/></svg>VS Code extension
+            </a>
+          </div>
         </div>
         <div class="editor" aria-label="Luma examples" role="group">
           <div class="files">
@@ -72,34 +80,32 @@ println(p.x * p.x + p.y * p.y);</code></pre>
         </div>
       </div>
     </div>
-    <section class="wrap reasons" aria-labelledby="what">
-      <h2 id="what">Why Luma?</h2>
-      <div class="columns">
-        <div id="perf">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M21 3 6 21h11l-2 12 15-19H19Z"/></svg>
-          <h3>Native performance</h3>
-          <p>Compile straight to machine code. Run a single file or build a standalone executable for Linux, macOS or Windows.</p>
-          <a href="/benchmarks/">Explore benchmarks <span>→</span></a>
-        </div>
-        <div>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 13 5v9q0 10-13 16Q5 27 5 17V8Z"/><path d="m12 17 4 4 8-8"/></svg>
-          <h3>Safety by default</h3>
-          <p>Catch array bounds errors and integer overflow, even in release builds. Use <code>unsafe</code> to work directly with memory.</p>
-          <a href="/learn/reference/">Read the reference <span>→</span></a>
-        </div>
-        <div>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="m10 14 5 5-5 5m10 0h6"/></svg>
-          <h3>One toolchain</h3>
-          <p>Start a project, install packages, format your code and run tests with the same <code>luma</code> command.</p>
-          <a href="/learn/get-started/">Install Luma <span>→</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="wrap collaboration" aria-labelledby="clear">
+    <section class="wrap setup" aria-labelledby="what">
       <div>
-        <h2 id="clear">Built for people and AI</h2>
-        <p>Read the <a href="/learn/tour/">language tour</a> as you write your first program. If you use a coding assistant, give it the <a href="/llms.txt">Luma guide for AI</a> or the <a href="/llms-full.txt">full reference</a> with the grammar and examples.</p>
-        <p>Use <code>luma check</code> to catch mistakes in code you write or generate. The compiler points to the line that needs attention.</p>
+        <h2 id="what">Installation guides</h2>
+        <a href="/learn/get-started/#other-builds">Other architectures <span aria-hidden="true">→</span></a>
+      </div>
+      <nav aria-label="Installation guides">
+        <a href="/learn/get-started/#linux">
+          <svg width="30" height="30" aria-hidden="true"><use href="/assets/platforms.svg#linux"/></svg>
+          <span>Linux<small>x86-64</small></span>
+        </a>
+        <a href="/learn/get-started/#macos">
+          <svg width="30" height="30" aria-hidden="true"><use href="/assets/platforms.svg#macos"/></svg>
+          <span>macOS<small>Intel &amp; Apple Silicon</small></span>
+        </a>
+        <a href="/learn/get-started/#windows">
+          <svg width="30" height="30" aria-hidden="true"><use href="/assets/platforms.svg#windows"/></svg>
+          <span>Windows<small>x64</small></span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="wrap walkthrough" aria-labelledby="clear">
+      <div>
+        <h2 id="clear">Start with one file</h2>
+        <p>Save the greeting above as <code>hello.lm</code>. Run it with <code>luma hello.lm</code>. You can change the name and run it again without setting up a project.</p>
+        <p>To catch mistakes before running code, use <code>luma check hello.lm</code>. Luma shows you the line that needs attention and suggests a fix.</p>
         <details>
           <summary>See how to fix a missing argument</summary>
           <p>Save this as <code>area.lm</code>. The function needs a width and a height, but the call only supplies the width.</p>
@@ -114,48 +120,14 @@ println(area(3));</code></pre>
           <p>Change the call to <code>area(3, 4)</code> and check it again. Now <code>luma area.lm</code> prints <code>12</code>.</p>
         </details>
       </div>
-      <svg class="illo" viewBox="0 0 480 296" role="img" aria-labelledby="illo-title">
-        <title id="illo-title">A human and a robot pointing at the same piece of code, which has passed its checks</title>
-        <line class="ground" x1="24" y1="272" x2="456" y2="272"/>
-
-        <!-- shared code -->
-        <rect class="card" x="172" y="28" width="136" height="148" rx="10"/>
-        <line class="line" x1="172" y1="54" x2="308" y2="54"/>
-        <circle class="dot" cx="188" cy="41" r="3.5"/>
-        <circle class="dot" cx="201" cy="41" r="3.5"/>
-        <circle class="dot" cx="214" cy="41" r="3.5"/>
-        <path class="code k" d="M190 76h20M204 94h20M204 130h20"/>
-        <path class="code t" d="M220 76h46M234 94h52M220 112h42M234 130h30M190 148h10"/>
-        <circle class="ok" cx="284" cy="152" r="13"/>
-        <path class="tick" d="M278 152l4.5 4.5 8-9"/>
-
-        <!-- human -->
-        <path class="body-h" d="M48 272v-24a48 42 0 0 1 96 0v24"/>
-        <circle class="face" cx="96" cy="170" r="28"/>
-        <path class="ink" d="M68.5 166a28 28 0 0 1 55.2-1.5c-15-3-27-10-35-20-4 10-10 17-20.2 21.5z"/>
-        <circle class="ink" cx="104" cy="174" r="2.8"/>
-        <circle class="ink" cx="117" cy="174" r="2.8"/>
-        <path class="line" d="M106 186q6 4 12 0"/>
-        <path class="line" d="M128 236q22-10 34-34"/>
-        <circle class="face" cx="164" cy="198" r="6"/>
-
-        <!-- robot -->
-        <path class="body-r" d="M336 272v-40a14 14 0 0 1 14-14h68a14 14 0 0 1 14 14v40"/>
-        <circle class="accent" cx="384" cy="243" r="6"/>
-        <path class="line" d="M362 243h8M398 243h8"/>
-        <rect class="ink" x="376" y="203" width="16" height="16"/>
-        <line class="line" x1="384" y1="142" x2="384" y2="124"/>
-        <circle class="accent" cx="384" cy="118" r="7"/>
-        <rect class="face" x="343" y="160" width="8" height="22" rx="3"/>
-        <rect class="face" x="417" y="160" width="8" height="22" rx="3"/>
-        <rect class="face" x="350" y="142" width="68" height="62" rx="12"/>
-        <rect class="ink" x="358" y="158" width="52" height="26" rx="8"/>
-        <circle class="eye" cx="369" cy="171" r="4.5"/>
-        <circle class="eye" cx="387" cy="171" r="4.5"/>
-        <path class="line" d="M375 194h18"/>
-        <path class="line" d="M340 236q-22-10-34-34"/>
-        <circle class="face" cx="316" cy="198" r="6"/>
-      </svg>
+      <nav aria-label="Language guides">
+        <a href="/learn/get-started/#first-program">Run your first program</a>
+        <a href="/learn/tour/">Take the language tour</a>
+        <a href="/learn/reference/#cli">Look up a compiler command</a>
+        <a href="/learn/reference/#errors">Find an error code</a>
+        <a id="perf" href="/benchmarks/">Compare native performance</a>
+        <a href="/learn/#ai">Use Luma with an AI assistant</a>
+      </nav>
     </section>
     <section class="explore" aria-labelledby="try">
       <div class="wrap">
@@ -173,8 +145,8 @@ println(area(3));</code></pre>
     <div class="wrap">
       <p><a href="https://github.com/luma-lang/luma/blob/main/NOTICE">Compiler on main</a> (GPL-3.0-or-later) · <a href="https://github.com/luma-lang/luma/blob/main/LICENSES/MIT.txt">Runtime and standard library</a> (MIT) · <a href="/LICENSE.txt">Website</a> (MIT)</p>
       <ul>
-        <li><a href="/learn/">Learn</a></li>
-        <li><a href="/learn/get-started/">Install</a></li>
+        <li><a href="/learn/">Docs</a></li>
+        <li><a href="/learn/get-started/">Download</a></li>
         <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="https://github.com/luma-lang/luma">Source code</a></li>

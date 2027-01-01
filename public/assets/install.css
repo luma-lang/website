@@ -1,0 +1,116 @@
+#download { padding-block: var(--space-2xl) var(--space-lg); gap: .8rem; }
+#download h1 span {
+  display: inline-block;
+  vertical-align: middle;
+  font: 400 .47em var(--font-mono);
+  letter-spacing: 0;
+  color: var(--color-ink-3);
+}
+#download p:last-child { color: var(--color-ink-2); }
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 8%;
+  align-items: start;
+}
+.guide .prose { max-width: none; }
+.guide .toc { border-left: var(--rule); padding-left: 1.6rem; font-size: .96rem; }
+.guide .toc ol + p { margin-top: 1.4rem; }
+
+.installer { border: var(--rule); border-radius: .65rem; }
+.platforms:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--color-paper-2);
+  border-radius: .65rem .65rem 0 0;
+  border-bottom: var(--rule);
+}
+.platforms button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  color: var(--color-ink-2);
+  background: transparent;
+  border: 0;
+  padding: .95rem 0;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+.platforms button:hover { color: var(--color-accent); }
+.platforms button[aria-pressed=true] {
+  color: var(--color-accent);
+  border-bottom-color: currentColor;
+}
+.platform { padding: 1.5rem; scroll-margin-top: 26rem; }
+.platforms[hidden] ~ .platform { scroll-margin-top: 0; }
+.platforms[hidden] ~ .platform + .platform { border-top: var(--rule); }
+.platform > * + * { margin-top: var(--space-md); }
+.package {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem 1.25rem;
+}
+.package .button { gap: .6rem; min-height: 3rem; }
+.package strong { display: block; font-size: .97rem; }
+.package small { display: block; font: var(--text-xs)/1.6 var(--font-mono); color: var(--color-ink-3); }
+.persist, .supply { color: var(--color-ink-2); font-size: .96rem; }
+.supply {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  border-top: var(--rule);
+  padding: .9rem 1.5rem;
+}
+.guide figure.code { gap: 0; }
+.guide figcaption {
+  border: var(--rule);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-paper-2);
+  display: flex;
+  align-items: center;
+  padding: .5rem 1.1rem;
+  color: var(--color-ink-2);
+}
+.guide figcaption button {
+  margin-left: auto;
+  border: 0;
+  color: var(--color-accent);
+  font: 600 var(--text-sm) var(--font-sans);
+  background: transparent;
+  padding: .12rem .3rem;
+}
+.guide figcaption button:hover { text-decoration: underline; }
+.guide figure.code pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-paper);
+}
+.guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide .output { font-size: var(--text-sm); color: var(--color-ink-2); }
+.output samp { margin-left: .6rem; color: var(--color-ok); font-size: 1rem; }
+.guide summary { font-weight: 600; color: var(--color-accent); cursor: pointer; }
+.guide summary:hover { text-decoration: underline; }
+.guide details > * + * { margin-top: 1rem; }
+.targets a { display: inline-block; margin-right: 1rem; padding-bottom: .25rem; }
+
+@media (max-width: 60rem) {
+  .guide { display: block; }
+  .guide .toc { display: none; }
+  .guide .prose, #download { max-width: 46rem; margin-inline: auto; }
+}
+@media (max-width: 40rem) {
+  #download { padding-block: 1.6rem 1.2rem; }
+  .platforms button { flex-direction: column; gap: .35rem; font-size: .95rem; padding: .75rem 0; }
+  .platform { padding: 1rem; }
+  .package .button { padding-inline: .85rem; }
+  .supply { padding: .8rem 1rem; gap: .35rem 1rem; }
+  .guide figcaption, .guide figure.code pre { padding-inline: .7rem; }
+}

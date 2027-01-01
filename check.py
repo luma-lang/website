@@ -25,13 +25,13 @@ class Page(HTMLParser):
             button = dict(attrs)
             if button.get("role") == "switch" and button.get("aria-label") == "Dark mode":
                 self.themes += 1
-            if button.get("aria-controls"):
-                self.controls.add(button["aria-controls"])
         if tag == "link":
             link = dict(attrs)
             if link.get("rel") == "canonical":
                 self.canonicals.append(link.get("href"))
         for key, value in attrs:
+            if key == "aria-controls" and value:
+                self.controls.update(value.split())
             if key == "id":
                 self.ids.add(value)
             if key in ("src", "href") and value:
@@ -59,6 +59,32 @@ for file, page in pages.items():
         if not dest.is_file() or (url.fragment and dest in pages
                                   and unquote(url.fragment) not in pages[dest].ids):
             errors.append(f"{file}: broken link {link}")
+
+# External links aren't crawled. Check the download set against the release
+# linked from the guide so a version bump can't silently mix two releases.
+guide = ROOT / "learn/get-started/index.html"
+releases = "https://github.com/luma-lang/luma/releases/"
+links = pages[guide].links if guide in pages else []
+tags = {link.removeprefix(releases + "tag/") for link in links if link.startswith(releases + "tag/")}
+if len(tags) != 1:
+    errors.append(f"{guide}: expected a single release tag, got {tags}")
+else:
+    tag = tags.pop()
+    # v0.11.0's original macos-x86_64 file contains ARM64 code.
+    assets = {
+        "luma-macos-intel", "luma-macos-arm64", "SHA256SUMS-corrected.txt",
+        "luma-linux-x86_64", "luma-windows-x86_64.exe",
+        "luma-linux-arm64", "luma-linux-arm32", "luma-linux-x86",
+        "luma-linux-riscv64", "luma-linux-riscv32",
+        "luma-windows-arm64.exe", "luma-windows-arm32.exe", "luma-windows-x86.exe",
+    }
+    expected = {f"{releases}download/{tag}/{asset}" for asset in assets}
+    actual = {link for link in links if link.startswith(releases + "download/")}
+    for link in expected - actual:
+        errors.append(f"{guide}: missing download {link}")
+    for link in actual - expected:
+        errors.append(f"{guide}: unexpected download {link}")
+
 for file in ROOT.rglob("*"):
     if file.suffix in (".html", ".md", ".txt") and PREVIOUS.encode() in file.read_bytes():
         errors.append(f"{file}: contains a link to {PREVIOUS}")

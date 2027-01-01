@@ -10,7 +10,8 @@ PREVIOUS = "https://luma.mindhas403.dev"
 PARTS = ("README.md", "skills.md", "parts/syntax.md", "parts/modules.md",
          "parts/errors.md", "parts/cli.md", "parts/safety.md",
          "parts/baremetal.md", "parts/ffi.md")
-ASSETS = ("/assets/style.css", "/assets/site.js")
+ASSETS = ("/assets/style.css", "/assets/site.js", "/assets/platforms.svg",
+          "/assets/install.css", "/assets/docs.css", "/assets/docs.js")
 
 
 def build(compiler):
@@ -47,12 +48,12 @@ def build(compiler):
         current = "/" + page.relative_to(out).as_posix().removesuffix("index.html")
         link = f'href="{current}"'
         html = html.replace("<!-- site-header -->", header.replace(link, link + ' aria-current="page"'))
-        html = html.replace('<link rel="stylesheet"', f'<script>{theme}</script>\n  <link rel="stylesheet"')
+        html = html.replace('<link rel="stylesheet"', f'<script>{theme}</script>\n  <link rel="stylesheet"', 1)
         if page.name == "index.html":
             canonical = f'<link rel="canonical" href="{BASE}{quote(current)}">'
             html = html.replace("</head>", f"  {canonical}\n</head>")
         for asset in ASSETS:
-            html = html.replace(f'{asset}"', f'{asset}?v={key}"')
+            html = html.replace(f'"{asset}', f'"{asset}?v={key}')
         page.write_text(html, encoding="utf-8")
     with (out / "llms-full.txt").open("wb") as combined:
         combined.write(f"# Luma {version}: complete reference for AI models\n\n".encode())
