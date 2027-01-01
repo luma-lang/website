@@ -29,7 +29,9 @@ Preview a sibling checkout with `make serve LUMA_DIR=../luma`. To include a
 merged change, fetch and check out its commit in the `luma` submodule, run
 `make check` and commit the updated submodule pointer.
 
-See the [deployment guide](DEPLOYMENT.md) for Cloudflare Workers and SSH.
+Each push to this repository's `main` branch publishes the checked site to
+[luma-lang.org](https://luma-lang.org/) through GitHub Actions. Pull requests
+run checks only. See the [deployment guide](DEPLOYMENT.md) for details.
 
 ## License
 
