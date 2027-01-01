@@ -19,13 +19,14 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Benchmarks &amp; safety checks</h1>
-      <p class="lede">The cross-language tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
+      <p class="lede">The historical math and sorting tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
     </div>
 
     <div class="with-toc">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
+          <li><a href="#linux-011">Linux in 0.11.0 development</a></li>
           <li><a href="#http-107">HTTP health checks in 0.10.7</a></li>
           <li><a href="#http-106">TCP polling in 0.10.6</a></li>
           <li><a href="#http-105">HTTP in 0.10.5</a></li>
@@ -41,6 +42,24 @@
       </nav>
 
       <div class="prose">
+        <h2 id="linux-011">Linux benchmarks for 0.11.0 development</h2>
+        <p>On January 1, 2027, the compiler written in Luma rebuilt itself faster than the assembly compiler on both machines. The assembly compiler still produced faster programs across eleven compute tasks. It remains the default. These measurements come from a development build.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Host and workload</th><th scope="col" class="num">Assembly</th><th scope="col" class="num">Self-hosted</th></tr></thead>
+            <tbody>
+              <tr><td>Ryzen 9 5950X · compiler rebuild</td><td class="num">50.38 ms</td><td class="num"><strong>42.80 ms</strong></td></tr>
+              <tr><td>Tensor G4 · compiler rebuild</td><td class="num">74.75 ms</td><td class="num"><strong>70.82 ms</strong></td></tr>
+              <tr><td>Ryzen 9 5950X · generated programs</td><td class="num"><strong>7.15 ms</strong></td><td class="num">12.79 ms</td></tr>
+              <tr><td>Tensor G4 · generated programs</td><td class="num"><strong>9.09 ms</strong></td><td class="num">19.21 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Rebuild times are medians of 40 interleaved rounds on Linux x86-64 and 30 on Linux ARM64. Program times sum eleven medians from three launches. Each launch checked 154 results. The desktop self-hosted total fell from 20.57 to 12.79 ms. Prime testing, radix sort and nested loops account for just over half of the remaining gap.</p>
+        <h3>What changed on x86-64</h3>
+        <p>Reusing space in a 4 KiB file cut the time for 1,000 self-hosted writes from 110.34 to 4.39 ms in 40 paired rounds. The wider suite measured 4.58 ms. Both tests used a warm ext4 file without <code>fsync</code>. Peak memory for 200,000 temporary strings fell from 18,688 to 788 KiB in the paired run, close to the measurement floor.</p>
+        <p>The CRC32 batch took 7.55 ms, down from 964.93 ms. Lumora led all five single-core web tests, serving 115,105 verified JSON replies per second on 64 local connections. The web figures are medians from three short runs on the Ryzen desktop.</p>
+        <p><a href="https://github.com/luma-lang/luma/tree/e42a7405af1277e024686d74b97f98fb1e89cab6/bench/compare/linux-2027-01-01/verified/">Read the seven benchmark groups, raw samples and reproduction steps</a>. The <a href="https://github.com/luma-lang/luma/tree/e42a7405af1277e024686d74b97f98fb1e89cab6/compiler_selfhost/">bootstrap guide</a> covers the self-hosted compiler’s current limits.</p>
         <h2 id="http-107">HTTP health checks in 0.10.7</h2>
         <p>The Linux health server used to register every client with epoll. It now tries one nonblocking read first. When a complete request is ready, it can parse the header in place and reply immediately. Clients that pause or reuse the connection still go through epoll.</p>
         <p>We built each release’s example with its own compiler. Clients opened a new loopback connection for each GET and checked the whole JSON reply and EOF. These are medians over 40 pairs on a Ryzen 9 5950X running Linux x86_64.</p>
