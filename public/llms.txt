@@ -1,8 +1,8 @@
 # Luma
 
-Luma 0.11.0 (Edition 2027) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
+Luma 0.12.0 (Edition 2027) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
 
-This reference describes the [0.11.0 release](https://github.com/luma-lang/luma/blob/v0.11.0/NOTICE). The compiler uses GPL-3.0-or-later. The runtime and standard library use MIT.
+This reference describes the [0.12.0 release](https://github.com/luma-lang/luma/blob/v0.12.0/NOTICE). The compiler uses GPL-3.0-or-later. The runtime and standard library use MIT.
 The full compiler is the default. The experimental self-hosted compiler supports a subset of Luma. Existing Edition 2026 manifests still work.
 For the development compiler, see [licensing and runtime terms](https://github.com/luma-lang/luma/blob/main/NOTICE).
 
@@ -16,16 +16,18 @@ Key facts for generating correct Luma code:
 - Integer overflow, division by zero, bad shifts and out-of-bounds array/`Vec`/string indexing stop the program with `error: ... at file:line:col` and exit code 101 (both debug and `--release`). Use `+%` to wrap, `+|` to saturate, or `--no-overflow-checks` to opt out of overflow traps while keeping bounds/div0/shift checks ON. Convert types with `as`.
 - `memRead`/`memWrite` (8/16/32/64), inline `asm("...")`, x86 `inb`/`outb`, `addrOf(x)`, `fnPtr(f)`, `unsafe const`/`let`, `unsafe function`, and `extern "C" function` calls must be inside `unsafe { ... }`.
 - Modules: one per file; mark functions `export function` and import them with `import { a, b as c } from "./file.lm";` or `import * as ns from ...;`. Built-in modules: `"fs"` (`readFile`, `writeFile`, `readBytes`, `writeBytes`, `writeExec`, `exists`, `remove`, `readLine`, `mkdir`, `rmdir`, `isDir`, `isFile`, `fileSize`, `rename`, `listDir`), `"os"` (`argc`, `arg`, `argStr`, `env`, `nowMs`, `exit`, `pid`, `sleepMs`, `cwd`, `chdir`, `exec`, `execOutput`), `"net"` (`tcpListen`, `tcpAccept`, `tcpConnect`, `send`, `recv`, `close`, `udpBind`, `udpSendTo`, `udpRecv` — Linux, macOS, and Windows WinSock2), and freestanding `"uefi"`.
-- Targets: `x86_64` (Linux ELF64), `linux-arm64` (AArch64 Linux ELF64), `linux-arm32` (ARMv7-A Linux ELF32 EABI5), `linux-x86` (Linux i386 ELF32), `riscv64` (RV64IMFD static Linux ELF64), `riscv32` (RV32IM static Linux ELF32), `arm-cortex-m` / `pico` (ARMv7-M Thumb-2 RP2040 UF2 firmware), `macos-arm64` / `macos-x86_64` (ad-hoc signed Mach-O 64-bit), `windows-x86_64` & `windows-arm64` (`0xAA64`, Windows PE32+ `.exe`), `windows-x86` & `windows-arm32` (ARMNT `0x01C4` Thumb-2, Windows 32-bit PE32 `.exe`), `obj` / `linux-kernel` (relocatable ELF64 `.o` with `.bss` & C ABI floats), `--lib` (native `.so` shared libraries), `uefi` / `uefi-arm64` (x86_64 & AArch64 PE32+ `.efi`), `mbr` (512-byte boot sector).
-- The optimizing compiler runs on Linux x86_64, Windows x64 and macOS. On Apple Silicon it runs under Rosetta and emits ARM64 code by default. The self-hosted compiler supports a subset of the language. Run `make dist-compilers` to build it for 12 platforms.
+- Targets: `x86_64` (Linux ELF64), `linux-arm64` (AArch64 Linux ELF64), `linux-arm32` (ARMv7-A Linux ELF32 EABI5), `linux-x86` (Linux i386 ELF32), `freebsd-x86_64` and `freebsd-arm64` (FreeBSD ELF64), `riscv64` (RV64IMFD static Linux ELF64), `riscv32` (RV32IM static Linux ELF32), `arm-cortex-m` / `pico` (Cortex-M3 UART demo for QEMU only, do not flash to a Pico or Pico 2), `esp32s3-c` (GNU C component for ESP-IDF), `linux-kernel-c` (GNU C for Kbuild), `macos-arm64` / `macos-x86_64` (ad-hoc signed Mach-O 64-bit), `windows-x86_64` & `windows-arm64` (`0xAA64`, Windows PE32+ `.exe`), `windows-x86` & `windows-arm32` (ARMNT `0x01C4` Thumb-2, Windows 32-bit PE32 `.exe`), `obj` / `linux-kernel` (relocatable ELF64 `.o` with `.bss` & C ABI floats), `--lib` (native `.so` shared libraries), `uefi` / `uefi-arm64` (x86_64 & AArch64 PE32+ `.efi`), `mbr` (512-byte boot sector).
+- The optimizing compiler runs on Linux x86_64, FreeBSD amd64, Windows x64 and macOS. On Apple Silicon it runs under Rosetta and emits ARM64 code by default. The self-hosted compiler supports a subset of the language. Run `make dist-compilers` to build it for 12 platforms.
 - Linux x86_64 native linking: `extern "C"` (16 int/float System V args in `rdi..r9` + `xmm0..xmm7` + stack, `xmm0` float return), `export "C"` callbacks, `luma build --lib` (`.so` shared libraries), `addrOf(lvalue): ptr`, `fnPtr(funcName): ptr`, CLI `-l<lib>` / `-L<dir>` / `--link helper.o`, and declarative `[dependencies.native]` in `luma.toml`.
 - Tooling: `luma test [file.lm]` (`@test` / `test_*` isolated unit test runner with `assert()`), `luma fmt [--check | --stdout] [file.lm...]` or `luma fmt --stdin` (formatter), `luma new NAME [--template app|lib|mbr|uefi|kernel|embedded]`, `luma build`, `luma run`, `luma check`.
 - Use generic functions and structs, methods in a struct or an `impl` block, and template strings. Use `mut self` for a method that changes its receiver.
 - On x86_64 and ARM64, use `(T) => U` for function types and `(x: i64) => x * 2` for a closure. Captures are by value. The pipe `x |> f` calls `f(x)`. Collections support `map`, `filter` and `reduce`. Vectors and optionals can hold structs, enums and closures.
-- Linux x86_64 and ARM64 support threads, channels, atomics and mutexes in `"sync"` and nonblocking sockets with `epoll` in `"net"`.
+- On x86-64 and ARM64 for Linux, FreeBSD, macOS and Windows, use `"sync"` for threads, channels, atomics and mutexes. Linux also supports nonblocking sockets with `epoll` in `"net"`.
 - `luma lsp` starts the editor language server over standard input and output.
 - Import local `.lm` files by path. In the full compiler, use `luma install --path DIR` to add an editable local dependency to a project. Use `luma install sqlite` or `luma install sqlite@0.2.0` for a catalog package. SQLite 0.2.0 supports scalar integer queries and transactional writes with bound integer, text and null values on Linux x86-64. See /learn/libraries/#transaction. For a Git URL choose one of `--tag TAG`, `--branch BRANCH` or `--rev COMMIT` after `luma install --git URL`. Add `--subdir DIR` if needed. Commit `luma.toml` and `luma.lock` and restore with `luma install --locked`. Use `export function` for Luma imports. Use `export "C" function` for native exports. Luma cannot read C headers. On Linux x86_64, declare C functions with `extern "C"` and link the compiled library. On Windows x64, name the DLL in the declaration.
-- Unsupported in 0.11.0 are `char`, binary literals, nested fixed arrays, returning fixed arrays, trait bounds, public registry publishing and Xtensa targets.
+- Both compilers accept binary and octal integers such as `0b1000` and `0o10`. With the full compiler, direct calls can omit trailing parameters that have literal defaults. Calls through a function value need every argument.
+- On hosted x86-64 and ARM64, the full compiler supports `defer` and fixed-array returns from named synchronous Luma functions. Bind the result before indexing it. Deferred cleanups run in reverse order on scope exit. A panic, trap or process exit skips them.
+- Unsupported in 0.12.0 are `char`, nested fixed arrays, borrowed slice returns, trait bounds, public registry publishing and direct Xtensa code generation.
 
 ## Docs
 
@@ -39,10 +41,10 @@ Key facts for generating correct Luma code:
 
 ## Guides
 
-- [Bare metal](/ai/parts/baremetal.md): the 512-byte MBR boot sector, UEFI PE32+, kernel `.o`, `riscv64`/`riscv32`, ARM Cortex-M UF2, inline `asm()`, and x86 `inb`/`outb`
+- [Bare metal](/ai/parts/baremetal.md): the 512-byte MBR boot sector, UEFI PE32+, kernel `.o`, `riscv64`/`riscv32`, Cortex-M3 in QEMU, ESP32-S3 components, inline `asm()`, and x86 `inb`/`outb`
 - [A tour of Luma](/learn/tour/): the same material written for humans, with runnable examples (HTML)
 - [Using and writing libraries](/learn/libraries/): local modules, Git dependencies, C headers, Rust, Python and Windows DLLs (HTML)
-- [Roadmap](/roadmap/): release history through 0.11.0 and proposals (HTML)
+- [Roadmap](/roadmap/): release history through 0.12.0 and proposals (HTML)
 
 ## Optional
 
