@@ -20,7 +20,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Docs</a> /</p>
       <h1>A tour of Luma</h1>
-      <p class="lede">Learn the basics of Luma 0.11.0 with short programs. Start with a single line, then pass functions as arguments, share code between files and handle errors.</p>
+      <p class="lede">Learn the basics of Luma 0.12.0 with short programs. Start with a single line, then pass functions as arguments, share code between files and handle errors.</p>
     </div>
 
     <div class="with-toc">
@@ -87,7 +87,7 @@ println(i32.MIN);        // -2147483648
 const wide: i64 = c;     // i16 to i64 can't lose anything, so it's allowed
 const low = 300 as u8;   // narrowing needs `as`, and truncates
 println(low);            // 44</code></pre>
-        <p>Numbers can be written as <code>1_000_000</code> or in hex as <code>0xFF</code>. A literal that doesn't fit its type, like <code>const a: u8 = 300;</code>, is rejected when you compile.</p>
+        <p>Write integers in decimal, binary, octal or hexadecimal. For example, <code>255</code>, <code>0b1111_1111</code>, <code>0o377</code> and <code>0xFF</code> all have the same value. A literal that doesn't fit its type, like <code>const a: u8 = 300;</code>, is rejected when you compile.</p>
         <p>Conversions that could lose information never happen silently. Going from a wider type to a narrower one, or from signed to unsigned, needs an explicit <code>as</code>:</p>
         <figure class="code">
           <figcaption>bytes.lm</figcaption>
@@ -189,7 +189,16 @@ function main() {
     double(nums);
     println(sum(nums));   // 20
 }</code></pre>
-        <p>Functions can accept arrays as slices. They cannot return fixed-size arrays.</p>
+        <p>With the full compiler, direct calls can leave out trailing arguments that have literal defaults. Here <code>width</code> defaults to eight. Run this example on a hosted x86-64 or ARM64 target to try fixed-array returns and <code>defer</code>.</p>
+<pre><code class="lang-luma">function endpoints(start: i64, width: i64 = 0b1000): i64[2] {
+    defer println("range ready");
+    return [start, start + width];
+}
+
+const bounds = endpoints(0o10);
+println(bounds[0]);
+println(bounds[1]);</code></pre>
+        <p>The function copies the two values into the result before running the deferred call. The program prints <code>range ready</code>, <code>8</code> and <code>16</code> on separate lines. If you register several cleanups in a block, they run in reverse order when you leave it. A panic, trap or process exit skips them.</p>
 
         <h2 id="closures"><a class="anchor" href="#closures">Generics and closures</a></h2>
         <p>Suppose a rectangle starts at the origin and its opposite corner is the last point in a list. This program uses a closure to calculate its area. Run it on x86_64 or ARM64.</p>
@@ -345,7 +354,7 @@ function main() {
         <p>Breaking any of these rules is compile error <code>E0101</code>. Inside the block, you're responsible: a bad address will crash the program, and <code>luma</code> reports which signal it died from.</p>
 
         <h2 id="parallel"><a class="anchor" href="#parallel">Running in parallel</a></h2>
-        <p>On Linux x86_64 and ARM64, the <code>sync</code> module provides threads, channels, mutexes and atomics. For network servers, <code>net</code> also exposes <code>epoll</code> on these targets.</p>
+        <p>The <code>sync</code> module provides threads, channels, mutexes and atomics on x86-64 and ARM64 for Linux, FreeBSD, macOS and Windows. On Linux, <code>net</code> also exposes <code>epoll</code> for network servers.</p>
         <p>On Linux x86_64, the compiler can also split two kinds of work across cores automatically.</p>
         <ul>
           <li>a <code>for .. of</code> loop whose only effect is adding into one accumulator, and</li>
@@ -368,20 +377,19 @@ println(fib(30));   // 832040</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.11.0")</code></td><td>This file needs at least this compiler version.</td></tr>
+              <tr><td><code>@luma("0.12.0")</code></td><td>This file needs at least this compiler version.</td></tr>
               <tr><td><code>@packed</code></td><td>Pack the following <code>struct</code> with 1-byte field alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Disable automatic parallelism for this file.</td></tr>
-              <tr><td><code>@target("...")</code></td><td>Pick an output target: <code>x86_64</code>, <code>linux-arm64</code>, <code>riscv64</code>, <code>riscv32</code>, <code>arm-cortex-m</code>/<code>pico</code>, <code>macos-arm64</code>, <code>macos-x86_64</code>, <code>windows-x86_64</code>, <code>uefi</code>, <code>linux-kernel</code> or <code>mbr</code>. See the <a href="/learn/bare-metal/">bare-metal guide</a>.</td></tr>
+              <tr><td><code>@target("...")</code></td><td>Pick an output target: <code>x86_64</code>, <code>linux-arm64</code>, <code>riscv64</code>, <code>riscv32</code>, <code>arm-cortex-m</code>/<code>pico</code>, <code>macos-arm64</code>, <code>macos-x86_64</code>, <code>windows-x86_64</code>, <code>uefi</code>, <code>linux-kernel</code>, <code>esp32s3-c</code> or <code>mbr</code>. See the <a href="/learn/bare-metal/">bare-metal guide</a>.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="missing"><a class="anchor" href="#missing">Current limitations</a></h2>
         <ul>
-          <li>Generics have no trait bounds. Functions cannot return fixed-size arrays.</li>
-          <li>The <code>sync</code> module is unavailable on Windows and macOS.</li>
-          <li>The full compiler supports <a href="/learn/libraries/#local">local packages</a>. <a href="/roadmap/packages/">Remote package installation</a> is still a proposal.</li>
+          <li>Generics have no trait bounds. Functions cannot return borrowed slices.</li>
+          <li>The full compiler supports <a href="/learn/libraries/#local">local packages</a>. It can also install <a href="/learn/libraries/#git">catalog and Git packages</a>.</li>
         </ul>
         <p>See the <a href="/roadmap/">roadmap</a> for planned work and the <a href="/learn/reference/">reference</a> for the features available today.</p>
 

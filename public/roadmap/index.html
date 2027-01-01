@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.11.0 features, supported platforms, release history and a proposal for a package registry.">
+  <meta name="description" content="Luma 0.12.0 features, supported platforms, release history and a proposal for a package registry.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-11-0">what changed in 0.11.0</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
+      <p class="lede">Read <a href="#v0-12-0">what changed in 0.12.0</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -28,7 +28,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-11-0">Luma 0.11.0</a></li>
+          <li><a href="#v0-12-0">Luma 0.12.0</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -51,7 +51,7 @@
               <tr><td>TCP and UDP sockets in <code>net</code></td><td class="status-yes">Done</td></tr>
               <tr><td>Automatic parallelism for some loops and recursive functions on Linux x86_64</td><td class="status-yes">Done</td></tr>
               <tr><td><code>luma new</code>, <code>install</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code> and <a href="/learn/reference/#editor"><code>lsp</code></a></td><td class="status-yes">Done</td></tr>
-              <tr><td>Linux x86_64/ARM64/RISC-V 64 ELF64 &amp; 32-bit x86/ARM32/RISC-V 32 ELF32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64/ARM64 (<code>0xAA64</code>) PE32+ &amp; 32-bit x86/ARM32 (<code>0x01C4</code> Thumb-2) PE32 (<code>.exe</code>), ARM Cortex-M Thumb-2 UF2 (<code>pico</code>), UEFI x86_64 &amp; AArch64 PE32+ (<code>.efi</code> + <code>"uefi"</code> runtime), 512-byte MBR, C FFI / <code>linux-kernel</code> <code>.o</code> &amp; <code>.so</code> (<code>--lib</code>)</td><td class="status-yes">Done</td></tr>
+              <tr><td>Linux x86_64/ARM64/RISC-V 64 ELF64 &amp; 32-bit x86/ARM32/RISC-V 32 ELF32, signed macOS ARM64/x86_64 Mach-O, Windows x86_64/ARM64 (<code>0xAA64</code>) PE32+ &amp; 32-bit x86/ARM32 (<code>0x01C4</code> Thumb-2) PE32 (<code>.exe</code>), Cortex-M3 UF2 for QEMU, ESP32-S3 components for ESP-IDF, UEFI x86_64 &amp; AArch64 PE32+ (<code>.efi</code> + <code>"uefi"</code> runtime), 512-byte MBR, C FFI / <code>linux-kernel</code> <code>.o</code> &amp; <code>.so</code> (<code>--lib</code>)</td><td class="status-yes">Done</td></tr>
               <tr><td>The optimizing compiler runs on Linux x86_64, macOS and Windows x64. <code>make dist-compilers</code> builds the self-hosted compiler for 12 platforms.</td><td class="status-yes">Done</td></tr>
               <tr><td>Native <code>f32</code>/<code>f64</code> floats, <code>struct</code> (C-ABI + <code>@packed</code> + <code>mut</code> params), tagged-union <code>enum</code>, exhaustive <code>switch</code></td><td class="status-yes">Done</td></tr>
               <tr><td>Optional values (<code>T?</code>) with narrowing, <code>??</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>try</code>/<code>catch</code>, <code>assert</code>, <code>panic</code></td><td class="status-yes">Done</td></tr>
@@ -112,6 +112,11 @@
         <h3 id="v0-10-12">0.10.12 · Error recovery and native builds</h3>
         <p>Rebuild programs that recover from errors in loops or return borrowed containers by value on x86-64 and ARM64. This release also adds multi-target builds and more checks for integer overflow.</p>
         <p><a href="https://github.com/luma-lang/luma/releases/tag/v0.10.12">Read the full notes and download Luma 0.10.12</a>. This release created Edition 2026 projects.</p>
+
+        <h3 id="v0-12-0">0.12.0 · Argument defaults, array returns and cleanup</h3>
+        <p>Both compilers accept binary and octal integers. The full compiler supports trailing literal defaults on direct calls. On hosted x86-64 and ARM64, try <a href="/learn/tour/#functions">returning an array and running a deferred cleanup</a>.</p>
+        <p>Find All References searches the current file and its imports. Linux RISC-V 64 passes extra arguments on the stack. Rebuild x86-64 objects that export C functions with narrow integers or mixed integer and floating-point parameters.</p>
+        <p>Generate an <a href="/learn/bare-metal/#next">ESP32-S3 component</a> for ESP-IDF or <a href="https://github.com/luma-lang/luma/releases/tag/v0.12.0">read the full release notes</a>.</p>
 
         <h3 id="v0-11-0">0.11.0 · Edition 2027</h3>
         <p>New projects use Edition 2027. Edition 2026 projects still build with their existing manifests. Linux ARM64 programs now run on kernels with 4, 16 and 64 KiB pages. Rebuild older binaries to pick up this change and the fix for nested calls to C on x86-64.</p>

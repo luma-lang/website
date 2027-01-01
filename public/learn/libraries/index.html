@@ -20,7 +20,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Docs</a> /</p>
       <h1>Using and writing libraries</h1>
-      <p class="lede">Share a function between files, install a package by name or from Git or call a compiled library through its C interface. These examples use the full Luma 0.11.0 compiler.</p>
+      <p class="lede">Share a function between files, install a package by name or from Git or call a compiled library through its C interface. These examples use the full Luma 0.12.0 compiler.</p>
     </div>
 
     <div class="with-toc">
@@ -163,7 +163,7 @@ export function rectangleArea(w: i32, h: i32): i64 {
     }
 }</code></pre>
         </figure>
-        <p>In Luma 0.11.0, ordinary package exports stay local when linking native code. Use <code>export "C" function</code> for a symbol that a native caller must resolve by name. Direct <code>--obj</code> and <code>--target linux-kernel</code> builds also expose plain exports from the entry file.</p>
+        <p>In Luma 0.12.0, ordinary package exports stay local when linking native code. Use <code>export "C" function</code> for a symbol that a native caller must resolve by name. Direct <code>--obj</code> and <code>--target linux-kernel</code> builds also expose plain exports from the entry file.</p>
         <p>The module keeps the <code>unsafe</code> call in one place. Other files can import <code>rectangleArea</code> like any other Luma function.</p>
         <figure class="code">
           <figcaption>native.lm</figcaption>

@@ -70,9 +70,8 @@ if len(tags) != 1:
     errors.append(f"{guide}: expected a single release tag, got {tags}")
 else:
     tag = tags.pop()
-    # v0.11.0's original macos-x86_64 file contains ARM64 code.
     assets = {
-        "luma-macos-intel", "luma-macos-arm64", "SHA256SUMS-corrected.txt",
+        "luma-macos-x86_64", "luma-macos-arm64", "SHA256SUMS.txt",
         "luma-linux-x86_64", "luma-windows-x86_64.exe",
         "luma-linux-arm64", "luma-linux-arm32", "luma-linux-x86",
         "luma-linux-riscv64", "luma-linux-riscv32",

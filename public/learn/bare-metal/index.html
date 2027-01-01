@@ -73,11 +73,14 @@ luma build</code></pre>
             <tr><td><code>uefi</code></td><td>x86_64 PCs (<code>make uefi-demo</code>)</td><td>PE32+ <code>.efi</code></td><td class="status-yes">Works today</td></tr>
             <tr><td><code>uefi-arm64</code></td><td>ARM64 systems (<code>make uefi-arm64-demo</code>)</td><td>PE32+ <code>.efi</code></td><td class="status-yes">Works today</td></tr>
             <tr><td><code>linux-kernel</code> / <code>obj</code></td><td>x86_64 C ABI / kernel modules</td><td>Relocatable ELF64 <code>.o</code></td><td class="status-yes">Works today</td></tr>
-            <tr><td><code>arm-cortex-m</code> / <code>pico</code></td><td>Raspberry Pi Pico (RP2040) / Cortex-M</td><td>Thumb-2 RP2040 UF2 (<code>.uf2</code>)</td><td class="status-yes">Works today</td></tr>
+            <tr><td><code>arm-cortex-m</code> / <code>pico</code></td><td>Cortex-M3 in QEMU</td><td>UART demo (<code>.uf2</code>)</td><td class="status-yes">Works today</td></tr>
+            <tr><td><code>esp32s3-c</code></td><td>ESP32-S3</td><td>GNU C component for ESP-IDF</td><td class="status-yes">Works today</td></tr>
             <tr><td><code>xtensa</code></td><td>ESP32 classic</td><td>To be decided</td><td class="status-no">Planned</td></tr>
           </tbody>
         </table>
       </div>
+      <p>The legacy alias <code>pico</code> selects the Cortex-M3 demo for QEMU. <strong>Do not flash it to a Raspberry Pi Pico or Pico 2.</strong></p>
+      <p>For an ESP32-S3, compile the generated C file with ESP-IDF, which supplies startup code and drivers. See the <a href="https://github.com/luma-lang/luma/tree/v0.12.0/bench/esp32s3">audio benchmark</a> for a complete project.</p>
       <p>For Linux targets, including 32-bit x86, ARM and RISC-V, see the <a href="/learn/reference/#project-file">target list</a>.</p>
 
       <nav class="pager" aria-label="More pages">
