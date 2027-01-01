@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap · Luma</title>
-  <meta name="description" content="Luma 0.10.12 features, supported platforms, release history and a proposal for a package registry.">
+  <meta name="description" content="Luma 0.11.0 features, supported platforms, release history and a proposal for a package registry.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" href="/llms.txt" type="text/plain" title="Luma reference for AI models">
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Roadmap</h1>
-      <p class="lede">Read <a href="#v0-10-12">what changed in 0.10.12</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
+      <p class="lede">Read <a href="#v0-11-0">what changed in 0.11.0</a>, check platform support or explore the <a href="/roadmap/packages/">proposal for a package registry</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -28,7 +28,7 @@
         <ol>
           <li><a href="#today">Works today</a></li>
           <li><a href="#versions">Release history and plans</a></li>
-          <li><a href="#v0-10-12">Luma 0.10.12</a></li>
+          <li><a href="#v0-11-0">Luma 0.11.0</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#preview">Handling errors</a></li>
           <li><a href="#decisions">Settled decisions</a></li>
@@ -111,7 +111,12 @@
 
         <h3 id="v0-10-12">0.10.12 · Error recovery and native builds</h3>
         <p>Rebuild programs that recover from errors in loops or return borrowed containers by value on x86-64 and ARM64. This release also adds multi-target builds and more checks for integer overflow.</p>
-        <p><a href="https://github.com/luma-lang/luma/releases/tag/v0.10.12">Read the full notes and download Luma 0.10.12</a>. New projects use Edition 2026.</p>
+        <p><a href="https://github.com/luma-lang/luma/releases/tag/v0.10.12">Read the full notes and download Luma 0.10.12</a>. This release created Edition 2026 projects.</p>
+
+        <h3 id="v0-11-0">0.11.0 · Edition 2027</h3>
+        <p>New projects use Edition 2027. Edition 2026 projects still build with their existing manifests. Linux ARM64 programs now run on kernels with 4, 16 and 64 KiB pages. Rebuild older binaries to pick up this change and the fix for nested calls to C on x86-64.</p>
+        <p>On Linux x86-64, run <code>make bootstrap</code> in a source checkout to build the experimental compiler written in Luma. Run <code>make selfhost-parity</code> to check its output and error handling. The assembly compiler remains the default.</p>
+        <p><a href="https://github.com/luma-lang/luma/releases/tag/v0.11.0">Download Luma 0.11.0</a> or <a href="/benchmarks/#linux-011">compare the compilers</a>.</p>
 
         <h3 id="v0-10-10">0.10.10 · Temporary strings in nested loops</h3>
         <p>Rebuild with the full compiler to pick up the memory fix. A Linux x86-64 program that made a million request labels in ten batches used 28 KiB of resident memory after the loop, down from 47,720 KiB with 0.10.9. Both versions counted 13,888,890 bytes.</p>

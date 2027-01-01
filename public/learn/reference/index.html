@@ -20,7 +20,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/learn/">Learn</a> /</p>
       <h1>Reference</h1>
-      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.10.12. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
+      <p class="lede">Look up commands, types, operators and diagnostics for Luma 0.11.0. For worked examples, start with the <a href="/learn/tour/">tour</a>.</p>
     </div>
 
     <div class="with-toc">
@@ -74,7 +74,7 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
         <h3 id="editor">Editor setup</h3>
         <p>In an editor that supports the Language Server Protocol, associate <code>.lm</code> files with the command <code>luma</code> and the argument <code>lsp</code>. Choose standard input and output for communication. The server reports errors as you type, shows types on hover and supports completion, document symbols, formatting and go to definition across files. Completion after a dot uses the type of the value. After <code>import * as sockets from "net";</code>, typing <code>sockets.</code> lists the functions in <code>net</code>. When an imported file is open, the server uses your unsaved edits. Closing the file restores the version on disk.</p>
 
-        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.10.12 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
+        <p class="note">If you use format on save, upgrade the compiler your editor runs to 0.11.0 and restart the language server. In 0.10.0, formatting one file could return the contents of another open file.</p>
 
         <h3>Templates</h3>
         <div class="table-scroll">
@@ -100,8 +100,8 @@ luma help [COMMAND]            # short help, or help for one command</code></pre
 <pre><code class="lang-toml">[package]
 name = "hello_app"
 version = "0.1.0"
-edition = "2026"
-luma_version = "0.10.12"
+edition = "2027"
+luma_version = "0.11.0"
 
 [build]
 target = "x86_64"
@@ -115,7 +115,7 @@ paths = ["./libs"]</code></pre>
             <thead><tr><th scope="col">Key</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
               <tr><td><code>name</code>, <code>version</code></td><td>Name of the project and its own version.</td></tr>
-              <tr><td><code>edition</code></td><td>Language edition. The current one is <code>2026</code>.</td></tr>
+              <tr><td><code>edition</code></td><td>New projects use <code>2027</code>. Existing <code>2026</code> manifests still work. Both editions currently use the same language rules.</td></tr>
               <tr><td><code>luma_version</code></td><td>Oldest compiler that may build this project (<code>E0502</code> otherwise).</td></tr>
               <tr><td><code>target</code></td><td><code>x86_64</code>, <code>linux-arm64</code>, <code>linux-arm32</code>, <code>linux-x86</code>, <code>riscv64</code>, <code>riscv32</code>, <code>arm-cortex-m</code>/<code>pico</code>, <code>macos-arm64</code>, <code>macos-x86_64</code>, <code>windows-x86_64</code>, <code>windows-x86</code>, <code>windows-arm64</code>, <code>windows-arm32</code>, <code>obj</code>, <code>linux-kernel</code>, <code>uefi</code>, <code>uefi-arm64</code> or <code>mbr</code>.</td></tr>
               <tr><td><code>[dependencies.native]</code></td><td>On Linux x86_64, <code>libs</code> names libraries and <code>paths</code> adds search directories for <code>luma build</code> and <code>luma run</code>. Supply the <a href="/learn/libraries/#project">compiled libraries</a> yourself.</td></tr>
@@ -223,7 +223,7 @@ import * as net from "net";</code></pre>
           <table>
             <thead><tr><th scope="col">Directive</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><code>@luma("0.10.12")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
+              <tr><td><code>@luma("0.11.0")</code></td><td>Minimum compiler version for this file (<code>E0502</code> otherwise).</td></tr>
               <tr><td><code>@packed</code></td><td>Pack fields of the following <code>struct</code> with 1-byte alignment.</td></tr>
               <tr><td><code>@test</code></td><td>Mark a zero-argument function as a unit test discovered by <code>luma test</code>.</td></tr>
               <tr><td><code>@singleCore</code></td><td>Turn off automatic parallelism.</td></tr>

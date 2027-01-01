@@ -19,14 +19,14 @@
   <main id="main" class="wrap">
     <div class="page-head">
       <h1>Benchmarks &amp; safety checks</h1>
-      <p class="lede">The historical math and sorting tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
+      <p class="lede">Start with the Luma 0.11.0 compiler comparison. The historical math and sorting tables use Luma 0.8.0. We ran the same workloads in C (GCC 16.2), Rust (1.99.1), Go (1.27.4) and Python (3.14.10) on an AMD Ryzen 9 5950X with 16 cores and 32 threads running Linux x86_64. Each benchmark checks the output.</p>
     </div>
 
     <div class="with-toc">
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
-          <li><a href="#linux-011">Linux in 0.11.0 development</a></li>
+          <li><a href="#linux-011">Luma 0.11.0 on Linux</a></li>
           <li><a href="#http-107">HTTP health checks in 0.10.7</a></li>
           <li><a href="#http-106">TCP polling in 0.10.6</a></li>
           <li><a href="#http-105">HTTP in 0.10.5</a></li>
@@ -42,8 +42,37 @@
       </nav>
 
       <div class="prose">
-        <h2 id="linux-011">Linux benchmarks for 0.11.0 development</h2>
-        <p>On January 1, 2027, the compiler written in Luma rebuilt itself faster than the assembly compiler on both machines. The assembly compiler still produced faster programs across eleven compute tasks. It remains the default. These measurements come from a development build.</p>
+        <h2 id="linux-011">Luma 0.11.0 on Linux</h2>
+        <p>The compiler written in Luma rebuilt itself faster than the assembly compiler on both logical CPUs we tested. The assembly compiler produced the fastest programs across eleven shared workloads. It remains the default.</p>
+        <h3>Time to rebuild a compiler</h3>
+        <p>We measured 40 rounds on each of two logical CPUs of a Ryzen 9 5950X on January 1, 2027. The two Luma compilers built the same source. TinyCC rebuilt its own C source with a prebuilt runtime. The self-hosted builds reproduced their own executables byte for byte. Each column gives the median.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Compiler</th><th scope="col" class="num">CPU 5</th><th scope="col" class="num">CPU 12</th></tr></thead>
+            <tbody>
+              <tr><td>Luma self-hosted</td><td class="num">84.07 ms</td><td class="num"><strong>49.31 ms</strong></td></tr>
+              <tr><td>Luma assembly</td><td class="num">86.68 ms</td><td class="num">54.42 ms</td></tr>
+              <tr><td>TinyCC</td><td class="num"><strong>83.35 ms</strong></td><td class="num">54.69 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Time to run the generated programs</h3>
+        <p>Each compiler built the same eleven workloads. We ran each program five times on each CPU, checked 154 answers per launch and summed the median times for each workload. Lower times are better.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Compiler</th><th scope="col" class="num">CPU 5</th><th scope="col" class="num">CPU 12</th></tr></thead>
+            <tbody>
+              <tr><td>Luma assembly</td><td class="num"><strong>7.20 ms</strong></td><td class="num"><strong>7.32 ms</strong></td></tr>
+              <tr><td>Rust</td><td class="num">10.81 ms</td><td class="num">10.57 ms</td></tr>
+              <tr><td>C (GCC)</td><td class="num">10.63 ms</td><td class="num">10.90 ms</td></tr>
+              <tr><td>Luma self-hosted</td><td class="num">13.71 ms</td><td class="num">13.33 ms</td></tr>
+              <tr><td>Go</td><td class="num">13.57 ms</td><td class="num">13.82 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>CPU 5 shared a physical core with a busy thread during a spot check, so we repeated the measurements on CPU 12. See the <a href="https://github.com/luma-lang/luma/tree/v0.11.0/bench/compare/linux-2027-01-01/selfhost/">raw samples and reproduction commands</a> for both runs.</p>
+        <h3>Earlier development builds on x86-64 and ARM64</h3>
+        <p>These results came from earlier development builds on a Ryzen desktop and a Tensor G4. They predate the additional runtime checks in the self-hosted compiler.</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th scope="col">Host and workload</th><th scope="col" class="num">Assembly</th><th scope="col" class="num">Self-hosted</th></tr></thead>

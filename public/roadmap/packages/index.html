@@ -20,7 +20,7 @@
     <div class="page-head">
       <p class="crumbs"><a href="/roadmap/">Roadmap</a> /</p>
       <h1>Registry and script proposal</h1>
-      <p class="lede">Luma 0.10.12 supports <a href="/learn/libraries/#git">catalog releases, Git dependencies and lockfiles</a>. Public registry publishing and single-file script installation are proposals.</p>
+      <p class="lede">Luma 0.11.0 supports <a href="/learn/libraries/#git">catalog releases, Git dependencies and lockfiles</a>. Public registry publishing and single-file script installation are proposals.</p>
     </div>
 
     <div class="with-toc">
@@ -80,7 +80,7 @@ geometry = { path = "../geometry" }</code></pre>
         <p>A native package would expose an ordinary Luma module. Its author would maintain the <code>extern "C"</code> declarations, include a C wrapper for macros or inline functions when needed, and provide a compiled library or name a required system library for each supported target.</p>
         <p>The installer would check the target OS, architecture and ABI before linking a binary. The lockfile would include its checksum. Installing a package would never run arbitrary build scripts. A missing native requirement should name the component and the target that needs it.</p>
         <p>Header translation could be a separate, optional authoring tool. It would produce reviewable declarations, flag unsupported C constructs and leave ownership and pointer lifetimes to the author. People using the package would import its Luma module.</p>
-        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.10.12.</a></p>
+        <p><a href="/learn/libraries/#headers">Try the manual C header workflow in 0.11.0.</a></p>
       </div>
     </div>
   </main>

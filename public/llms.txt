@@ -1,8 +1,9 @@
 # Luma
 
-Luma 0.10.12 (edition 2026) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
+Luma 0.11.0 (Edition 2027) is a systems programming language with TypeScript-style syntax. Source files use the `.lm` extension. The compiler checks integer arithmetic and array bounds by default.
 
-This reference describes the [0.10.12 release](https://github.com/luma-lang/luma/blob/v0.10.12/NOTICE). The compiler uses GPL-3.0-or-later. The runtime and standard library use MIT.
+This reference describes the [0.11.0 release](https://github.com/luma-lang/luma/blob/v0.11.0/NOTICE). The compiler uses GPL-3.0-or-later. The runtime and standard library use MIT.
+The full compiler is the default. The experimental self-hosted compiler supports a subset of Luma. Existing Edition 2026 manifests still work.
 For the development compiler, see [licensing and runtime terms](https://github.com/luma-lang/luma/blob/main/NOTICE).
 
 Key facts for generating correct Luma code:
@@ -24,7 +25,7 @@ Key facts for generating correct Luma code:
 - Linux x86_64 and ARM64 support threads, channels, atomics and mutexes in `"sync"` and nonblocking sockets with `epoll` in `"net"`.
 - `luma lsp` starts the editor language server over standard input and output.
 - Import local `.lm` files by path. In the full compiler, use `luma install --path DIR` to add an editable local dependency to a project. Use `luma install sqlite` or `luma install sqlite@0.2.0` for a catalog package. SQLite 0.2.0 supports scalar integer queries and transactional writes with bound integer, text and null values on Linux x86-64. See /learn/libraries/#transaction. For a Git URL choose one of `--tag TAG`, `--branch BRANCH` or `--rev COMMIT` after `luma install --git URL`. Add `--subdir DIR` if needed. Commit `luma.toml` and `luma.lock` and restore with `luma install --locked`. Use `export function` for Luma imports. Use `export "C" function` for native exports. Luma cannot read C headers. On Linux x86_64, declare C functions with `extern "C"` and link the compiled library. On Windows x64, name the DLL in the declaration.
-- Unsupported in 0.10.12 are `char`, binary literals, nested fixed arrays, returning fixed arrays, trait bounds, public registry publishing and Xtensa targets.
+- Unsupported in 0.11.0 are `char`, binary literals, nested fixed arrays, returning fixed arrays, trait bounds, public registry publishing and Xtensa targets.
 
 ## Docs
 
@@ -41,7 +42,7 @@ Key facts for generating correct Luma code:
 - [Bare metal](/ai/parts/baremetal.md): the 512-byte MBR boot sector, UEFI PE32+, kernel `.o`, `riscv64`/`riscv32`, ARM Cortex-M UF2, inline `asm()`, and x86 `inb`/`outb`
 - [A tour of Luma](/learn/tour/): the same material written for humans, with runnable examples (HTML)
 - [Using and writing libraries](/learn/libraries/): local modules, Git dependencies, C headers, Rust, Python and Windows DLLs (HTML)
-- [Roadmap](/roadmap/): release history through 0.10.12 and proposals (HTML)
+- [Roadmap](/roadmap/): release history through 0.11.0 and proposals (HTML)
 
 ## Optional
 
